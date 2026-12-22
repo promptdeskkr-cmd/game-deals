@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>무료·초특가 게임 달력 · 효율주의</title>
+  <meta name="description" content="효율주의가 매일 확인한 스팀·에픽게임즈 무료 배포와 80~90% 초특가 게임을 마감 D-day, 판정 배지(지금 사기 추천·역대 최저가·취향 타면 추천·보류·거르기)와 함께 정리한 게임 할인 달력입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="효율주의">
+  <meta property="og:title" content="무료·초특가 게임 달력 · 효율주의">
+  <meta property="og:description" content="스팀·에픽게임즈 무료 배포와 80~90% 초특가 게임을 마감 D-day와 판정 배지로 한눈에. 효율주의(@promptdeskkr)가 매일 오전 10시 갱신합니다.">
+  <meta property="og:url" content="https://promptdeskkr-cmd.github.io/game-deals/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --red: #C62828;
+      --red-soft: rgba(198, 40, 40, .10);
+      --amber: #A15C00;
+      --amber-soft: rgba(161, 92, 0, .12);
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, .11);
+      --blue: #1D4ED8;
+      --blue-soft: rgba(29, 78, 216, .10);
+    }
+    :root[data-theme="dark"] {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FF8A80;
+      --red-soft: rgba(255, 138, 128, .15);
+      --amber: #FFD180;
+      --amber-soft: rgba(255, 209, 128, .15);
+      --green: #86EFAC;
+      --green-soft: rgba(134, 239, 172, .14);
+      --blue: #93C5FD;
+      --blue-soft: rgba(147, 197, 253, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --red: #FF8A80;
+        --red-soft: rgba(255, 138, 128, .15);
+        --amber: #FFD180;
+        --amber-soft: rgba(255, 209, 128, .15);
+        --green: #86EFAC;
+        --green-soft: rgba(134, 239, 172, .14);
+        --blue: #93C5FD;
+        --blue-soft: rgba(147, 197, 253, .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      transition: background 160ms ease-out, color 160ms ease-out;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero {
+      background:
+        radial-gradient(120% 130% at 0% 0%, rgba(124, 58, 237, .85) 0%, rgba(124, 58, 237, 0) 55%),
+        radial-gradient(110% 120% at 100% 0%, rgba(37, 99, 235, .80) 0%, rgba(37, 99, 235, 0) 55%),
+        linear-gradient(135deg, #1B1035 0%, #171A3A 50%, #0F1C3F 100%);
+      border-radius: 20px;
+      padding: 20px;
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .14);
+      color: #FFFFFF;
+    }
+    .hero-icon .glyph { width: 24px; height: 24px; }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .74);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+    }
+    .stat-val {
+      margin-top: 2px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .stat-val small {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .75);
+      margin-left: 2px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      background: rgba(255, 255, 255, .10);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .theme-btn:active { transform: scale(.97); }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #111214;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-btn:active { transform: scale(.97); }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-meta {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .calendar-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .cal-item {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cal-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .cal-item-date {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .dday {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .dday.urgent {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .dday.soon {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      appearance: none;
+      border: 0;
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .chip:active { transform: scale(.97); }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 0 14px;
+      outline: none;
+    }
+    .search::placeholder { color: var(--faint); }
+    .search:focus { box-shadow: 0 0 0 2px var(--key); }
+    .deals {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .deals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .deal {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      transition: opacity 160ms ease-out;
+    }
+    .deal.is-blocked { opacity: .72; }
+    .deal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .deal-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .deal-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      color: var(--text);
+    }
+    .badge.free { background: var(--green-soft); color: var(--green); }
+    .badge.epic { background: var(--blue-soft); color: var(--blue); }
+    .badge.steam { background: var(--card); color: var(--text); }
+    .badge.warn { background: var(--red-soft); color: var(--red); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .discount {
+      flex: 0 0 auto;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: -0.02em;
+    }
+    .discount.free { color: var(--green); }
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .price-now {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .price-orig {
+      font-size: 13px;
+      color: var(--quiet);
+      text-decoration: line-through;
+    }
+    .verdict {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .deal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .toggle-btn {
+      appearance: none;
+      border: 0;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .toggle-btn:active { transform: scale(.97); }
+    .toggle-btn.on {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .store-link {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .store-link:active { transform: scale(.97); }
+    .empty {
+      padding: 28px 12px;
+      text-align: center;
+      color: var(--quiet);
+      font-size: 14px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      padding-top: 4px;
+    }
+    .footer-note a {
+      color: inherit;
+      font-weight: 600;
+    }
+    .glyph {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title">
+          <span class="hero-icon" aria-hidden="true">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="11" x2="10" y2="11"></line>
+              <line x1="8" y1="9" x2="8" y2="13"></line>
+              <line x1="15" y1="12" x2="15.01" y2="12"></line>
+              <line x1="18" y1="10" x2="18.01" y2="10"></line>
+              <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
+            </svg>
+          </span>
+          <div>
+            <h1>무료·초특가 게임 달력</h1>
+            <p class="hero-sub">효율주의 · 스팀 겨울 할인 &amp; 에픽 홀리데이 세일</p>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">진행 중 딜</div>
+          <div class="stat-val" id="stat-total">0<small>개</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">마감 임박</div>
+          <div class="stat-val" id="stat-urgent">0<small>개</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">찜·수령 체크</div>
+          <div class="stat-val" id="stat-saved">0<small>개</small></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <span class="hero-note">기준: 2026-12-23 00:05 KST 확인</span>
+        <div class="hero-buttons">
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
+            <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+            <span id="theme-label">다크 모드</span>
+          </button>
+          <a class="hero-btn" href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">
+            <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"></path>
+            </svg>
+            효율주의 유튜브
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>핵심 마감 일정</h2>
+        <span class="section-meta">KST 기준</span>
+      </div>
+      <div class="calendar-list" id="calendar-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>할인·무료 목록</h2>
+        <span class="section-meta" id="list-count">0개</span>
+      </div>
+      <div class="chips" id="filter-chips">
+        <button class="chip active" type="button" data-filter="all">전체</button>
+        <button class="chip" type="button" data-filter="free">무료</button>
+        <button class="chip" type="button" data-filter="epic">에픽</button>
+        <button class="chip" type="button" data-filter="steam">스팀</button>
+        <button class="chip" type="button" data-filter="urgent">마감 임박</button>
+        <button class="chip" type="button" data-filter="saved">찜·수령</button>
+      </div>
+      <div class="search-row">
+        <input id="search-input" class="search" type="search" placeholder="게임명, 장르, 판정으로 검색">
+      </div>
+      <div class="deals" id="deals-grid"></div>
+    </section>
+
+    <p class="footer-note">가격·마감·지역 제한 여부는 각 스토어 결제 전 다시 확인해 주세요.<br>매일 오전 10시 자동 갱신 · <a href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">효율주의 유튜브</a></p>
+  </div>
+
+  <script>
+    const EVENTS = [
+      { id: "epic-m6", title: "에픽 미스터리 무료 6탄 마감 (7탄 공개)", date: "2026-12-23T01:00:00+09:00", label: "12월 23일 (수) 01:00" },
+      { id: "steam-winter", title: "스팀 겨울 할인 · 무료 DLC 마감", date: "2027-01-05T03:00:00+09:00", label: "1월 5일 (화) 03:00" },
+      { id: "epic-holiday", title: "에픽 홀리데이 세일 마감", date: "2027-01-08T01:00:00+09:00", label: "1월 8일 (금) 01:00" }
+    ];
+
+    const DEALS = [
+      {
+        id: "demonic-mahjong",
+        title: "Demonic Mahjong",
+        store: "epic",
+        type: "free",
+        discount: "-100%",
+        origPrice: "US$16.99",
+        nowPrice: "한국 수령 불가",
+        rating: "국내 차단",
+        verdict: "보류·거르기",
+        note: "한국 스토어 지역 제한으로 '받기' 버튼 없음 · 다음 7탄 12/23 01:00 공개",
+        deadline: "2026-12-23T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/demonic-mahjong-b2778d",
+        blocked: true,
+        added: "12/22"
+      },
+      {
+        id: "the-holiday-express",
+        title: "The Holiday Express",
+        store: "steam",
+        type: "free",
+        discount: "-100%",
+        origPrice: "₩7,500",
+        nowPrice: "무료 소장",
+        rating: "스팀 겨울 무료",
+        verdict: "지금 사기 추천",
+        note: "스팀 영구 소장 무료 (Train Simulator Classic 본편 없이도 플레이·수령 안내 확인)",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/search/?term=The+Holiday+Express",
+        added: "12/23"
+      },
+      {
+        id: "dying-light-2",
+        title: "다잉 라이트 2 리로디드 에디션",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩66,000",
+        nowPrice: "₩6,600",
+        rating: "Epic 4.6",
+        verdict: "역대 최저가",
+        note: "한국어 자막 · Bloody Ties DLC 포함 · 파쿠르 오픈월드",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/dying-light-2-stay-human",
+        added: "12/22"
+      },
+      {
+        id: "rise-tomb-raider",
+        title: "라이즈 오브 더 툼 레이더: 20주년 기념판",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩59,900",
+        nowPrice: "₩5,990",
+        rating: "Epic 4.7 · OC 88%",
+        verdict: "지금 사기 추천",
+        note: "액션 어드벤처 명작 · 가성비 최상",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/rise-of-the-tomb-raider",
+        added: "12/22"
+      },
+      {
+        id: "lego-skywalker",
+        title: "레고 스타워즈: 스카이워커 사가",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩59,000",
+        nowPrice: "₩5,900",
+        rating: "Epic 4.7 · OC 89%",
+        verdict: "지금 사기 추천",
+        note: "한국어 자막 · 영화 9편 볼륨 수록",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/lego-star-wars-the-skywalker-saga",
+        added: "12/22"
+      },
+      {
+        id: "shadow-tomb-raider",
+        title: "섀도우 오브 더 툼 레이더: 디피니티브",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩44,400",
+        nowPrice: "₩4,440",
+        rating: "Epic 4.6",
+        verdict: "지금 사기 추천",
+        note: "한국어 자막 · 리부트 완결편",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/shadow-of-the-tomb-raider",
+        added: "12/22"
+      },
+      {
+        id: "nobody-wants-to-die",
+        title: "Nobody Wants to Die",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩25,400",
+        nowPrice: "₩2,540",
+        rating: "Epic 4.2",
+        verdict: "취향 타면 추천",
+        note: "한국어 자막 · 사이버펑크 추리 스토리",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/nobody-wants-to-die-fe21cd",
+        added: "12/22"
+      },
+      {
+        id: "portal",
+        title: "Portal",
+        store: "steam",
+        type: "sale",
+        discount: "-80%",
+        origPrice: "₩11,000",
+        nowPrice: "₩2,200",
+        rating: "스팀 98%",
+        verdict: "지금 사기 추천",
+        note: "압도적으로 긍정적 · 1인칭 퍼즐 클래식",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/400/",
+        added: "12/22"
+      },
+      {
+        id: "cruelty-squad",
+        title: "Cruelty Squad",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩20,500",
+        nowPrice: "₩2,050",
+        rating: "스팀 96%",
+        verdict: "취향 타면 추천",
+        note: "독특한 비주얼 · 하드코어 FPS",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1388770/",
+        added: "12/22"
+      },
+      {
+        id: "gris",
+        title: "GRIS",
+        store: "steam",
+        type: "sale",
+        discount: "-80%",
+        origPrice: "₩16,500",
+        nowPrice: "₩3,300",
+        rating: "스팀 91%",
+        verdict: "지금 사기 추천",
+        note: "감성 수채화 아트 · 힐링 플랫포머",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/683320/",
+        added: "12/22"
+      },
+      {
+        id: "broforce",
+        title: "Broforce",
+        store: "steam",
+        type: "sale",
+        discount: "-80%",
+        origPrice: "₩16,500",
+        nowPrice: "₩3,300",
+        rating: "스팀 92%",
+        verdict: "지금 사기 추천",
+        note: "호쾌한 도트 협동 액션",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/274190/",
+        added: "12/22"
+      },
+      {
+        id: "will-you-snail",
+        title: "Will You Snail?",
+        store: "steam",
+        type: "sale",
+        discount: "-80%",
+        origPrice: "₩12,500",
+        nowPrice: "₩2,500",
+        rating: "스팀 97%",
+        verdict: "취향 타면 추천",
+        note: "AI가 움직임 예측하는 플랫포머",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1115050/",
+        added: "12/22"
+      },
+      {
+        id: "vampires-melody",
+        title: "Vampires' Melody",
+        store: "steam",
+        type: "sale",
+        discount: "-80%",
+        origPrice: "₩4,500",
+        nowPrice: "₩900",
+        rating: "스팀 97%",
+        verdict: "취향 타면 추천",
+        note: "900원 초저가 비주얼 노벨",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1377360/",
+        added: "12/22"
+      },
+      {
+        id: "ac-valhalla",
+        title: "어쌔신 크리드 발할라",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩65,000",
+        nowPrice: "₩6,500",
+        rating: "Epic 4.6",
+        verdict: "지금 사기 추천",
+        note: "대볼륨 바이킹 오픈월드 RPG",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/assassins-creed-valhalla",
+        added: "12/21"
+      },
+      {
+        id: "a-way-out",
+        title: "A Way Out",
+        store: "epic",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩33,000",
+        nowPrice: "₩3,300",
+        rating: "Epic 4.6",
+        verdict: "지금 사기 추천",
+        note: "2인 전용 협동 탈옥 어드벤처",
+        deadline: "2027-01-08T01:00:00+09:00",
+        url: "https://store.epicgames.com/ko/p/a-way-out-635680",
+        added: "12/21"
+      },
+      {
+        id: "twd-definitive",
+        title: "워킹데드 텔테일 디피니티브 시리즈",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩53,000",
+        nowPrice: "₩5,300",
+        rating: "스팀 96%",
+        verdict: "지금 사기 추천",
+        note: "전 시즌 합본 · 압도적으로 긍정적",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1449690/",
+        added: "12/21"
+      },
+      {
+        id: "undertale",
+        title: "Undertale",
+        store: "steam",
+        type: "sale",
+        discount: "-80%",
+        origPrice: "₩10,500",
+        nowPrice: "₩2,100",
+        rating: "스팀 96%",
+        verdict: "지금 사기 추천",
+        note: "인디 RPG 전설 · 아직 안 해 봤다면 필수",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/391540/",
+        added: "12/21"
+      },
+      {
+        id: "detroit",
+        title: "Detroit: Become Human",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩45,500",
+        nowPrice: "₩4,550",
+        rating: "스팀 96%",
+        verdict: "지금 사기 추천",
+        note: "인터랙티브 드라마 명작",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1222140/",
+        added: "12/18"
+      },
+      {
+        id: "against-the-storm",
+        title: "Against the Storm",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "₩29,900",
+        nowPrice: "₩2,990",
+        rating: "스팀 95%",
+        verdict: "역대 최저가",
+        note: "로그라이트 도시건설 명작",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1336490/",
+        added: "12/19"
+      },
+      {
+        id: "two-point-hospital",
+        title: "Two Point Hospital",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "US 기준",
+        nowPrice: "US$2.99",
+        rating: "스팀 90%",
+        verdict: "역대 최저가",
+        note: "병원 경영 시뮬레이션 · 12/22 SteamDB 신 역대 최저가 (결제 전 원화 가격 확인)",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/535930/",
+        added: "12/23"
+      },
+      {
+        id: "car-mechanic-2021",
+        title: "Car Mechanic Simulator 2021",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "US 기준",
+        nowPrice: "US$2.49",
+        rating: "스팀 94%",
+        verdict: "지금 사기 추천",
+        note: "자동차 정비 시뮬레이션 · 12/22 SteamDB 확인 (결제 전 원화 가격 확인)",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/1190000/",
+        added: "12/23"
+      },
+      {
+        id: "grim-dawn",
+        title: "Grim Dawn",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "US 기준",
+        nowPrice: "US$2.49",
+        rating: "스팀 92%",
+        verdict: "지금 사기 추천",
+        note: "다크 판타지 핵앤슬래시 RPG · 12/22 SteamDB 확인 (결제 전 원화 가격 확인)",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/219990/",
+        added: "12/23"
+      },
+      {
+        id: "payday-2",
+        title: "PAYDAY 2",
+        store: "steam",
+        type: "sale",
+        discount: "-90%",
+        origPrice: "US 기준",
+        nowPrice: "US$0.99",
+        rating: "스팀 89%",
+        verdict: "취향 타면 추천",
+        note: "초저가 협동 하이스트 FPS · 12/22 SteamDB 확인 (결제 전 원화 가격 확인)",
+        deadline: "2027-01-05T03:00:00+09:00",
+        url: "https://store.steampowered.com/app/218620/",
+        added: "12/23"
+      }
+    ];
+
+    const ICON_CHECK = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    const ICON_BOOKMARK = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>';
+    const ICON_SUN = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+    const ICON_MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+    function hoursLeft(iso) {
+      return (new Date(iso).getTime() - Date.now()) / 3600000;
+    }
+
+    function ddayLabel(iso) {
+      const h = hoursLeft(iso);
+      if (h <= 0) return { text: "마감", cls: "" };
+      if (h <= 24) return { text: Math.ceil(h) + "시간 남음", cls: "urgent" };
+      const d = Math.ceil(h / 24);
+      return { text: "D-" + d, cls: d <= 3 ? "soon" : "" };
+    }
+
+    function isSaved(id) {
+      return localStorage.getItem("saved:" + id) === "1";
+    }
+
+    function toggleSaved(id) {
+      if (isSaved(id)) localStorage.removeItem("saved:" + id);
+      else localStorage.setItem("saved:" + id, "1");
+      render();
+    }
+
+    function verdictBadgeClass(verdict) {
+      if (verdict.includes("거르기") || verdict.includes("보류")) return "warn";
+      if (verdict.includes("최저가") || verdict.includes("지금 사기")) return "free";
+      return "amber";
+    }
+
+    function effectiveTheme() {
+      const explicit = document.documentElement.getAttribute("data-theme");
+      if (explicit === "light" || explicit === "dark") return explicit;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    function applyThemeLabel() {
+      const isDark = effectiveTheme() === "dark";
+      document.getElementById("theme-icon").innerHTML = isDark ? ICON_SUN : ICON_MOON;
+      document.getElementById("theme-label").textContent = isDark ? "라이트 모드" : "다크 모드";
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("gdc_theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+      applyThemeLabel();
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const next = effectiveTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("gdc_theme", next);
+        applyThemeLabel();
+      });
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onChange = () => applyThemeLabel();
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+
+    let currentFilter = sessionStorage.getItem("gdc_filter") || "all";
+    let searchTerm = "";
+
+    function renderCalendar() {
+      const box = document.getElementById("calendar-list");
+      box.innerHTML = EVENTS.map(ev => {
+        const dd = ddayLabel(ev.date);
+        return `
+          <div class="cal-item">
+            <div>
+              <div class="cal-item-title">${ev.title}</div>
+              <div class="cal-item-date">${ev.label}</div>
+            </div>
+            <span class="dday ${dd.cls}">${dd.text}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      const activeDeals = DEALS.filter(d => hoursLeft(d.deadline) > -12);
+      const urgentCount = activeDeals.filter(d => {
+        const h = hoursLeft(d.deadline);
+        return h > 0 && h <= 24;
+      }).length;
+      const savedCount = DEALS.filter(d => isSaved(d.id)).length;
+
+      document.getElementById("stat-total").innerHTML = activeDeals.length + "<small>개</small>";
+      document.getElementById("stat-urgent").innerHTML = urgentCount + "<small>개</small>";
+      document.getElementById("stat-saved").innerHTML = savedCount + "<small>개</small>";
+
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = activeDeals.filter(d => {
+        if (currentFilter === "free" && d.type !== "free") return false;
+        if (currentFilter === "epic" && d.store !== "epic") return false;
+        if (currentFilter === "steam" && d.store !== "steam") return false;
+        if (currentFilter === "urgent") {
+          const h = hoursLeft(d.deadline);
+          if (!(h > 0 && h <= 24)) return false;
+        }
+        if (currentFilter === "saved" && !isSaved(d.id)) return false;
+        if (q) {
+          const hay = (d.title + " " + d.verdict + " " + d.note + " " + d.rating).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("list-count").textContent = filtered.length + "개 표시";
+
+      const grid = document.getElementById("deals-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">조건에 맞는 게임이 없어요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => {
+        const dd = ddayLabel(d.deadline);
+        const saved = isSaved(d.id);
+        const storeLabel = d.store === "epic" ? "에픽" : "스팀";
+        const storeCls = d.store === "epic" ? "epic" : "steam";
+        return `
+          <article class="deal ${d.blocked ? "is-blocked" : ""}">
+            <div class="deal-top">
+              <div>
+                <h3 class="deal-title">${d.title}</h3>
+                <div class="deal-meta">
+                  <span class="badge ${storeCls}">${storeLabel}</span>
+                  <span class="badge ${verdictBadgeClass(d.verdict)}">${d.verdict}</span>
+                  <span class="badge ${dd.cls === "urgent" ? "warn" : ""}">${dd.text}</span>
+                  <span>${d.rating}</span>
+                </div>
+              </div>
+              <span class="discount ${d.type === "free" ? "free" : ""}">${d.discount}</span>
+            </div>
+            <div class="price-line">
+              <span class="price-now">${d.nowPrice}</span>
+              <span class="price-orig">${d.origPrice}</span>
+            </div>
+            <p class="verdict" style="margin:0">${d.note}</p>
+            <div class="deal-foot">
+              <button class="toggle-btn ${saved ? "on" : ""}" type="button" data-id="${d.id}">
+                ${saved ? ICON_CHECK : ICON_BOOKMARK}
+                ${saved ? "찜·수령 완료" : "찜·수령 체크"}
+              </button>
+              <a class="store-link" href="${d.url}" target="_blank" rel="noopener">스토어 열기</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleSaved(btn.dataset.id));
+      });
+    }
+
+    document.querySelectorAll("#filter-chips .chip").forEach(chip => {
+      if (chip.dataset.filter === currentFilter) chip.classList.add("active");
+      else chip.classList.remove("active");
+      chip.addEventListener("click", () => {
+        currentFilter = chip.dataset.filter;
+        sessionStorage.setItem("gdc_filter", currentFilter);
+        document.querySelectorAll("#filter-chips .chip").forEach(c => {
+          c.classList.toggle("active", c.dataset.filter === currentFilter);
+        });
+        render();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      render();
+    });
+
+    initTheme();
+    renderCalendar();
+    render();
+  </script>
+</body>
+</html>
