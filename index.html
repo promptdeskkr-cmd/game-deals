@@ -552,6 +552,8 @@
         <button class="chip" type="button" data-filter="free">무료</button>
         <button class="chip" type="button" data-filter="epic">에픽</button>
         <button class="chip" type="button" data-filter="steam">스팀</button>
+        <button class="chip" type="button" data-filter="gog">GOG</button>
+        <button class="chip" type="button" data-filter="kr">다겜·스토브</button>
         <button class="chip" type="button" data-filter="urgent">마감 임박</button>
         <button class="chip" type="button" data-filter="saved">찜·수령</button>
       </div>
@@ -1019,6 +1021,8 @@
         if (currentFilter === "free" && d.type !== "free") return false;
         if (currentFilter === "epic" && d.store !== "epic") return false;
         if (currentFilter === "steam" && d.store !== "steam") return false;
+        if (currentFilter === "gog" && d.store !== "gog") return false;
+        if (currentFilter === "kr" && d.store !== "directg" && d.store !== "stove") return false;
         if (currentFilter === "urgent") {
           const h = hoursLeft(d.deadline);
           if (!(h > 0 && h <= 24)) return false;
@@ -1042,8 +1046,8 @@
       grid.innerHTML = filtered.map(d => {
         const dd = ddayLabel(d.deadline);
         const saved = isSaved(d.id);
-        const storeLabel = d.store === "epic" ? "에픽" : "스팀";
-        const storeCls = d.store === "epic" ? "epic" : "steam";
+        const storeLabel = d.store === "epic" ? "에픽" : d.store === "gog" ? "GOG" : d.store === "directg" ? "다이렉트게임즈" : d.store === "stove" ? "스토브" : "스팀";
+        const storeCls = d.store === "epic" ? "epic" : d.store === "gog" || d.store === "directg" || d.store === "stove" ? "amber" : "steam";
         return `
           <article class="deal ${d.blocked ? "is-blocked" : ""}">
             <div class="deal-top">
