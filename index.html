@@ -527,7 +527,7 @@
         </div>
       </div>
       <div class="hero-actions">
-        <span class="hero-note">기준: 2026-12-23 10:00 KST 확인</span>
+        <span class="hero-note">기준: 2026-12-24 10:00 KST 확인</span>
         <div class="hero-buttons">
           <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
             <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
@@ -577,13 +577,193 @@
 
   <script>
     const EVENTS = [
-      { id: "epic-m7", title: "에픽 미스터리 무료 7탄(Dungeon Clawler) 마감 · 8탄 공개", date: "2026-12-24T01:00:00+09:00", label: "12월 24일 (목) 01:00" },
+      { id: "epic-m8", title: "에픽 미스터리 무료 8탄(Fortune Seller) 마감 · 9탄 공개", date: "2026-12-25T01:00:00+09:00", label: "12월 25일 (금) 01:00" },
       { id: "ff7r", title: "FF7 리메이크 인터그레이드 할인 마감", date: "2027-01-01T01:00:00+09:00", label: "1월 1일 (금) 01:00" },
       { id: "steam-winter", title: "스팀 겨울 할인 · 무료 DLC 마감", date: "2027-01-05T03:00:00+09:00", label: "1월 5일 (화) 03:00" },
       { id: "epic-holiday", title: "에픽 홀리데이 세일 마감", date: "2027-01-08T01:00:00+09:00", label: "1월 8일 (금) 01:00" }
     ];
 
     const DEALS = [
+{
+        "id": "fortune-seller",
+        "title": "Fortune Seller",
+        "store": "epic",
+        "type": "free",
+        "discount": "-100%",
+        "origPrice": "₩7,200",
+        "nowPrice": "무료",
+        "rating": "에픽 무료 · 한국어 지원",
+        "verdict": "지금 사기 추천",
+        "note": "한국 계정 수령 가능 · 카드 덱빌딩 로그라이크 · 12/25 01:00 마감",
+        "deadline": "2026-12-25T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/fortune-seller-218103",
+        "added": "12/24"
+      },
+{
+        "id": "control",
+        "title": "Control",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩36,000",
+        "nowPrice": "₩3,600",
+        "rating": "Epic 4.6 · OC 90%",
+        "verdict": "지금 사기 추천",
+        "note": "한국어 텍스트 · 초능력 3인칭 액션",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/control",
+        "added": "12/24"
+      },
+{
+        "id": "immortals-fenyx-rising",
+        "title": "Immortals Fenyx Rising",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩45,500",
+        "nowPrice": "₩4,550",
+        "rating": "Epic 4.6 · OC 77%",
+        "verdict": "지금 사기 추천",
+        "note": "한국어 텍스트 · 그리스 신화 오픈월드",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/immortals-fenyx-rising",
+        "added": "12/24"
+      },
+{
+        "id": "wild-hearts",
+        "title": "WILD HEARTS",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩77,000",
+        "nowPrice": "₩7,700",
+        "rating": "OC 73% · 78",
+        "verdict": "취향 타면 추천",
+        "note": "한국어 텍스트 · 카라쿠리 헌팅 액션",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/wild-hearts",
+        "added": "12/24"
+      },
+{
+        "id": "nfs-heat-deluxe",
+        "title": "Need for Speed Heat Deluxe Edition",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-95%",
+        "origPrice": "₩77,000",
+        "nowPrice": "₩3,850",
+        "rating": "Epic 4.7 · OC 43%",
+        "verdict": "취향 타면 추천",
+        "note": "한국어 텍스트 · 주야간 스트리트 레이싱",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/need-for-speed-heat-ccbf8d",
+        "added": "12/24"
+      },
+{
+        "id": "battlefield-v-definitive",
+        "title": "Battlefield V 디피니티브 에디션",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-95%",
+        "origPrice": "₩55,000",
+        "nowPrice": "₩2,750",
+        "rating": "OC 73% · 79",
+        "verdict": "취향 타면 추천",
+        "note": "한국어 텍스트 · 64인 제2차 세계대전 FPS",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/battlefield-v-definitive-edition",
+        "added": "12/24"
+      },
+{
+        "id": "the-forest",
+        "title": "The Forest",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-81%",
+        "origPrice": "₩20,500",
+        "nowPrice": "₩3,890",
+        "rating": "스팀 91%",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 오픈월드 생존 호러",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/242760/",
+        "added": "12/24"
+      },
+{
+        "id": "flatout-2",
+        "title": "FlatOut 2",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩11,000",
+        "nowPrice": "₩2,200",
+        "rating": "스팀 95%",
+        "verdict": "지금 사기 추천",
+        "note": "압도적으로 긍정적 · 파괴 레이싱 고전",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/2990/",
+        "added": "12/24"
+      },
+{
+        "id": "steins-gate-0",
+        "title": "STEINS;GATE 0",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩36,000",
+        "nowPrice": "₩7,200",
+        "rating": "스팀 95%",
+        "verdict": "취향 타면 추천",
+        "note": "압도적으로 긍정적 · SF 비주얼 노벨 · 한국어 미지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/825630/",
+        "added": "12/24"
+      },
+{
+        "id": "recettear",
+        "title": "Recettear: An Item Shop's Tale",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩21,000",
+        "nowPrice": "₩4,200",
+        "rating": "스팀 95%",
+        "verdict": "취향 타면 추천",
+        "note": "압도적으로 긍정적 · 아이템샵 경영 RPG · 한국어 미지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/70400/",
+        "added": "12/24"
+      },
+{
+        "id": "coma-2",
+        "title": "The Coma 2: Vicious Sisters",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩16,500",
+        "nowPrice": "₩1,650",
+        "rating": "스팀 95%",
+        "verdict": "지금 사기 추천",
+        "note": "압도적으로 긍정적 · 한국어 지원 · 국산 공포 어드벤처",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/1045720/",
+        "added": "12/24"
+      },
+{
+        "id": "distraint-2",
+        "title": "DISTRAINT 2",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩9,900",
+        "nowPrice": "₩990",
+        "rating": "스팀 95%",
+        "verdict": "지금 사기 추천",
+        "note": "압도적으로 긍정적 · 한국어 지원 · 2D 심리 공포",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/743390/",
+        "added": "12/24"
+      },
       {
         "id": "dungeon-clawler",
         "title": "Dungeon Clawler",
