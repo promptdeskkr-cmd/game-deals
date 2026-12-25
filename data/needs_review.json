@@ -1,0 +1,394 @@
+{
+  "deal:sea-of-stars-sunset": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Sea of Stars: Sunset Edition",
+    "url": "https://store.epicgames.com/ko/p/sea-of-stars-sunset-edition-c9cf97",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:18+00:00"
+  },
+  "deal:hogwarts-legacy": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Hogwarts Legacy (호그와트 레거시)",
+    "url": "https://store.epicgames.com/ko/p/hogwarts-legacy",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:18+00:00"
+  },
+  "deal:metro-exodus": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Metro Exodus (메트로 엑소더스)",
+    "url": "https://store.epicgames.com/ko/p/metro-exodus",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:18+00:00"
+  },
+  "steam:323190": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Frostpunk (프로스트펑크)",
+    "url": "https://store.steampowered.com/app/323190/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:20+00:00"
+  },
+  "steam:1426210": {
+    "reason": "OS or architecture ambiguous",
+    "title": "It Takes Two (잇 테이크 투)",
+    "url": "https://store.steampowered.com/app/1426210/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "deal:fortune-seller": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Fortune Seller",
+    "url": "https://store.epicgames.com/ko/p/fortune-seller-218103",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "deal:control": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Control",
+    "url": "https://store.epicgames.com/ko/p/control",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "deal:immortals-fenyx-rising": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Immortals Fenyx Rising",
+    "url": "https://store.epicgames.com/ko/p/immortals-fenyx-rising",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "deal:wild-hearts": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "WILD HEARTS",
+    "url": "https://store.epicgames.com/ko/p/wild-hearts",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "deal:nfs-heat-deluxe": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Need for Speed Heat Deluxe Edition",
+    "url": "https://store.epicgames.com/ko/p/need-for-speed-heat-ccbf8d",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "deal:battlefield-v-definitive": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Battlefield V 디피니티브 에디션",
+    "url": "https://store.epicgames.com/ko/p/battlefield-v-definitive-edition",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:23+00:00"
+  },
+  "steam:242760": {
+    "reason": "OS or architecture ambiguous",
+    "title": "The Forest",
+    "url": "https://store.steampowered.com/app/242760/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:25+00:00"
+  },
+  "steam:2990": {
+    "reason": "no recognizable labels",
+    "title": "FlatOut 2",
+    "url": "https://store.steampowered.com/app/2990/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:27+00:00"
+  },
+  "steam:825630": {
+    "reason": "OS or architecture ambiguous",
+    "title": "STEINS;GATE 0",
+    "url": "https://store.steampowered.com/app/825630/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:29+00:00"
+  },
+  "steam:70400": {
+    "reason": "missing core Windows fields",
+    "title": "Recettear: An Item Shop's Tale",
+    "url": "https://store.steampowered.com/app/70400/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:31+00:00"
+  },
+  "steam:1045720": {
+    "reason": "OS or architecture ambiguous",
+    "title": "The Coma 2: Vicious Sisters",
+    "url": "https://store.steampowered.com/app/1045720/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:33+00:00"
+  },
+  "steam:743390": {
+    "reason": "OS or architecture ambiguous",
+    "title": "DISTRAINT 2",
+    "url": "https://store.steampowered.com/app/743390/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "deal:dungeon-clawler": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Dungeon Clawler",
+    "url": "https://store.epicgames.com/ko/p/dungeon-clawler-e9f16f",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "deal:bf2042": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Battlefield 2042",
+    "url": "https://store.epicgames.com/ko/p/battlefield-2042",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "deal:killing-floor-2": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Killing Floor 2",
+    "url": "https://store.epicgames.com/ko/p/killing-floor-2",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "deal:mass-effect-legendary": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "매스 이펙트 레전더리 에디션",
+    "url": "https://store.epicgames.com/ko/p/mass-effect-legendary-edition",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "deal:guardians-of-the-galaxy": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "마블의 가디언즈 오브 갤럭시",
+    "url": "https://store.epicgames.com/ko/p/marvels-guardians-of-the-galaxy",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "deal:ff7r-intergrade": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "FINAL FANTASY VII REMAKE INTERGRADE",
+    "url": "https://store.epicgames.com/ko/p/final-fantasy-vii-remake-intergrade",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:35+00:00"
+  },
+  "steam:379720": {
+    "reason": "OS or architecture ambiguous",
+    "title": "DOOM",
+    "url": "https://store.steampowered.com/app/379720/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:37+00:00"
+  },
+  "steam:813630": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Supraland",
+    "url": "https://store.steampowered.com/app/813630/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:40+00:00"
+  },
+  "steam:1227690": {
+    "reason": "missing core Windows fields",
+    "title": "Severed Steel",
+    "url": "https://store.steampowered.com/app/1227690/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:42+00:00"
+  },
+  "steam:571310": {
+    "reason": "OS or architecture ambiguous",
+    "title": "SteamWorld Dig 2",
+    "url": "https://store.steampowered.com/app/571310/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:44+00:00"
+  },
+  "steam:249130": {
+    "reason": "OS or architecture ambiguous",
+    "title": "레고 마블 슈퍼 히어로즈",
+    "url": "https://store.steampowered.com/app/249130/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:46+00:00"
+  },
+  "steam:57300": {
+    "reason": "missing core Windows fields",
+    "title": "Amnesia: The Dark Descent",
+    "url": "https://store.steampowered.com/app/57300/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:star-wars-battlefront-2": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "STAR WARS Battlefront II: Celebration 에디션",
+    "url": "https://store.epicgames.com/ko/p/star-wars-battlefront-2",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:chorus": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Chorus",
+    "url": "https://store.epicgames.com/ko/p/chorus",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:this-war-of-mine": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "This War of Mine",
+    "url": "https://store.epicgames.com/ko/p/this-war-of-mine",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:old-world": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Old World",
+    "url": "https://store.epicgames.com/ko/p/old-world",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:demonic-mahjong": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Demonic Mahjong",
+    "url": "https://store.epicgames.com/ko/p/demonic-mahjong-b2778d",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:the-holiday-express": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "The Holiday Express",
+    "url": "https://store.steampowered.com/search/?term=The+Holiday+Express",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:dying-light-2": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "다잉 라이트 2 리로디드 에디션",
+    "url": "https://store.epicgames.com/ko/p/dying-light-2-stay-human",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:rise-tomb-raider": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "라이즈 오브 더 툼 레이더: 20주년 기념판",
+    "url": "https://store.epicgames.com/ko/p/rise-of-the-tomb-raider",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:lego-skywalker": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "레고 스타워즈: 스카이워커 사가",
+    "url": "https://store.epicgames.com/ko/p/lego-star-wars-the-skywalker-saga",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:shadow-tomb-raider": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "섀도우 오브 더 툼 레이더: 디피니티브",
+    "url": "https://store.epicgames.com/ko/p/shadow-of-the-tomb-raider",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "deal:nobody-wants-to-die": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Nobody Wants to Die",
+    "url": "https://store.epicgames.com/ko/p/nobody-wants-to-die-fe21cd",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:48+00:00"
+  },
+  "steam:400": {
+    "reason": "unknown tier header",
+    "title": "Portal",
+    "url": "https://store.steampowered.com/app/400/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:50+00:00"
+  },
+  "steam:1388770": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Cruelty Squad",
+    "url": "https://store.steampowered.com/app/1388770/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:52+00:00"
+  },
+  "steam:683320": {
+    "reason": "OS or architecture ambiguous",
+    "title": "GRIS",
+    "url": "https://store.steampowered.com/app/683320/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:55+00:00"
+  },
+  "steam:274190": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Broforce",
+    "url": "https://store.steampowered.com/app/274190/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:57+00:00"
+  },
+  "steam:1115050": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Will You Snail?",
+    "url": "https://store.steampowered.com/app/1115050/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:03:59+00:00"
+  },
+  "steam:1377360": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Vampires' Melody",
+    "url": "https://store.steampowered.com/app/1377360/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:01+00:00"
+  },
+  "deal:ac-valhalla": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "어쌔신 크리드 발할라",
+    "url": "https://store.epicgames.com/ko/p/assassins-creed-valhalla",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:01+00:00"
+  },
+  "deal:a-way-out": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "A Way Out",
+    "url": "https://store.epicgames.com/ko/p/a-way-out-635680",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:01+00:00"
+  },
+  "steam:1449690": {
+    "reason": "OS or architecture ambiguous",
+    "title": "워킹데드 텔테일 디피니티브 시리즈",
+    "url": "https://store.steampowered.com/app/1449690/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:03+00:00"
+  },
+  "steam:391540": {
+    "reason": "missing core Windows fields",
+    "title": "Undertale",
+    "url": "https://store.steampowered.com/app/391540/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:05+00:00"
+  },
+  "steam:1222140": {
+    "reason": "unregistered or ambiguous CPU: Intel Core i5-2300 @ 2.8 GHz",
+    "title": "Detroit: Become Human",
+    "url": "https://store.steampowered.com/app/1222140/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:07+00:00"
+  },
+  "steam:1336490": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Against the Storm",
+    "url": "https://store.steampowered.com/app/1336490/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:10+00:00"
+  },
+  "steam:535930": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Two Point Hospital",
+    "url": "https://store.steampowered.com/app/535930/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:12+00:00"
+  },
+  "steam:1190000": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Car Mechanic Simulator 2021",
+    "url": "https://store.steampowered.com/app/1190000/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:14+00:00"
+  },
+  "steam:219990": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Grim Dawn",
+    "url": "https://store.steampowered.com/app/219990/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:16+00:00"
+  },
+  "steam:218620": {
+    "reason": "additional compatibility requirements",
+    "title": "PAYDAY 2",
+    "url": "https://store.steampowered.com/app/218620/",
+    "state": "manual",
+    "first_seen": "2026-12-25T19:04:18+00:00"
+  }
+}
