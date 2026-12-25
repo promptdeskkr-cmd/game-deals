@@ -2156,6 +2156,17 @@
       return (new Date(iso).getTime() - Date.now()) / 3600000;
     }
 
+    /* 마감 상태 서명: 마감(<=0)·임박(<=24h) 전환이 생기면 값이 달라져 자동 재렌더를 유도한다 */
+    function deadlineSignature() {
+      return DEALS.map(d => {
+        const h = hoursLeft(d.deadline);
+        if (!Number.isFinite(h)) return "invalid";
+        if (h <= 0) return "expired";
+        if (h <= 24) return "urgent";
+        return "live";
+      }).join("|");
+    }
+
     /* D-N / N시간 N분 실시간 표시, 마감 지난 항목은 ended */
     function ddayLabel(iso) {
       const ms = new Date(iso).getTime() - Date.now();
@@ -2204,7 +2215,7 @@
       return "amber";
     }
 
-    /* 필터 상태: 기존 sessionStorage 키 gdc_filter 재사용(플랫폼 값은 플랫폼 필터로 이관) */
+    /* 필터 상태: gdc_filter(칩 탭) · gdc_platform(플랫폼, 독립 저장) · 구버전 gdc_filter 하위 호환 */
     let currentFilter = "all";
     let platformFilter = "all";
     let priceFilter = "all";
@@ -2216,9 +2227,13 @@
 
     (function restoreFilterState() {
       const stored = ssGet("gdc_filter") || "all";
-      if (stored === "epic" || stored === "steam" || stored === "gog") platformFilter = stored;
+      if (VALID_TABS.includes(stored)) currentFilter = stored;
+
+      /* 플랫폼 필터는 gdc_platform에서 독립 복원. 없으면(구버전) gdc_filter에 섞여 있던 값으로 하위 호환 복원 */
+      const pfStored = ssGet("gdc_platform");
+      if (pfStored === "all" || pfStored === "epic" || pfStored === "steam" || pfStored === "gog" || pfStored === "direct") platformFilter = pfStored;
+      else if (stored === "epic" || stored === "steam" || stored === "gog") platformFilter = stored;
       else if (stored === "kr") platformFilter = "direct";
-      else if (VALID_TABS.includes(stored)) currentFilter = stored;
 
       const pf = ssGet("gdc_price") || "all";
       if (["all", "free", "under5000", "under10000", "ultra"].includes(pf)) priceFilter = pf;
@@ -2360,7 +2375,7 @@
     function render() {
       const live = DEALS.filter(d => hoursLeft(d.deadline) > 0);
       const expired = DEALS.filter(d => hoursLeft(d.deadline) <= 0);
-      lastDealsSignature = DEALS.map(d => (hoursLeft(d.deadline) > 0 ? "1" : "0")).join("");
+      lastDealsSignature = deadlineSignature();
 
       const urgentCount = live.filter(d => hoursLeft(d.deadline) <= 24).length;
       const savedCount = DEALS.filter(d => isSaved(d.id)).length;
@@ -2421,6 +2436,7 @@
       genreFilter = "all";
       searchTerm = "";
       ssSet("gdc_filter", "all");
+      ssSet("gdc_platform", "all");
       ssSet("gdc_price", "all");
       ssSet("gdc_genre", "all");
       syncControls();
@@ -2571,7 +2587,7 @@
           el.className = "badge " + ddayBadgeCls(dd);
         }
       });
-      const sig = DEALS.map(d => (hoursLeft(d.deadline) > 0 ? "1" : "0")).join("");
+      const sig = deadlineSignature();
       if (sig !== lastDealsSignature) render();
     }
 
@@ -2612,8 +2628,9 @@
 
       document.getElementById("platform-filter").addEventListener("change", e => {
         platformFilter = e.target.value;
-        ssSet("gdc_filter", platformFilter === "direct" ? "kr" : platformFilter === "all" ? "all" : platformFilter);
+        ssSet("gdc_platform", platformFilter);
         if (platformFilter !== "all") currentFilter = "all";
+        ssSet("gdc_filter", currentFilter);
         syncControls();
         render();
       });
