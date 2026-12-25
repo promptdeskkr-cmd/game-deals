@@ -12,7 +12,7 @@ class Plain(HTMLParser):
 def plain(raw):
     if not isinstance(raw,str) or len(raw)>50000:raise Review('invalid requirement text')
     p=Plain();p.feed(raw);return ''.join(p.parts).replace('\xa0',' ')
-LABELS=r'Minimum|Recommended|OS(?: \*)?|Processor|Memory|Graphics|DirectX|Network|Storage|Sound Card|Additional Notes|VR Support'
+LABELS=r'Minimum|Recommended|OS(?:\s*\*)?|Processor|Memory|Graphics|DirectX|Network|Storage|Sound Card|Additional Notes|VR Support'
 def fields(raw):
     s=plain(raw)
     hits=list(re.finditer(r'(?im)(?:^|\n)\s*('+LABELS+r')\s*:\s*',s))
@@ -21,7 +21,7 @@ def fields(raw):
     if prefix and not re.fullmatch(r'Requires a 64-bit processor and operating system',prefix,re.I):raise Review('unknown requirement header')
     out={}
     for i,m in enumerate(hits):
-        k=m.group(1).lower().replace(' *','').strip()
+        k=re.sub(r'\s*\*$','',m.group(1).lower()).strip()
         if k in out:raise Review('duplicate label '+k)
         out[k]=' '.join(s[m.end():hits[i+1].start() if i+1<len(hits) else len(s)].split())
     if 'minimum' in out or 'recommended' in out:
@@ -50,7 +50,7 @@ def alternatives(text,h,kind):
     a=aliases(h,kind);result=[]
     # Explicit OR only: commas, "equivalent", laptop, clocks, generic cores and mixed conditions reviewed.
     for seg in re.split(r'\s+(?:or)\s+|\s*/\s*',text,flags=re.I):
-        seg=seg.strip();v=None
+        seg=seg.replace('®','').replace('™','').strip();v=None
         if kind=='GPU':
             match=re.search(r'\s*\(?\s*(\d+)\s*GB(?:\s+VRAM)?\s*\)?\s*$',seg,re.I)
             if match:
@@ -78,6 +78,7 @@ def amount(s,kind):
     return int(m.group(1))
 def tier(raw,h):
     f=fields(raw)
+    f['os']=f['os'].replace('®','').replace('™','')
     # Explicit Windows 10/11 only. Unsupported requirements and extra notes never auto-pass.
     if not re.fullmatch(r'Windows\s+(?:10|11)(?:\s*(?:/|or|and)\s*(?:Windows\s+)?(?:10|11))?(?:\s*\(?64[- ]?bit\)?)?',f['os'],re.I):raise Review('OS or architecture ambiguous')
     if f.get('additional notes') or f.get('vr support') or f.get('network') or f.get('sound card'):raise Review('additional compatibility requirements')

@@ -16,13 +16,15 @@
 | `gpu.html` | GPU 성능·가성비 비교 (정적 페이지 · 매일 자동 갱신 대상 아님) |
 | `pc-check.html` | 내 PC 게임 구동 진단 — 게임 공식 요구 사양과 부품 비교 (정적 페이지 · 매일 자동 갱신 대상 아님) |
 | `data/hardware.json` | `pc-check.html`의 CPU·GPU 벤치마크 배열을 추출한 기준 데이터 (수집기·검증용, UI는 페이지 내 배열 사용) |
-| `data/games.json` | 검증된 게임 6종(seed) + 자동 수집 신규 게임 요구 사양 (Steam Store 공식 Windows 표만) |
-| `data/game-index.json` | Steam App ID → 진단 게임 key 연결표 (달력 모달의 `pc-check.html?game=<key>` 자동 링크용) |
-| `data/needs_review.json` | 자동 등록하지 않은 예외(수동 확인 대상) 기록 — 사실·출처·사유만 |
-| `scripts/` | Python 표준 라이브러리만 쓰는 게임 요구 사양 수집기 (`collect_games.py`, `install_seed.py`, `parse_requirements.py`, `legacy.py`, `common.py`) |
+| `data/games.json` | 검증된 게임 6종(seed) + 자동 수집 신규 게임 요구 사양 (Steam Store 공식 Windows 표만, 전체 판정 가능한 게임만) |
+| `data/requirements-catalog.json` | 부분 진단 게임 요구 사양 자료 (Steam 공식 표에서 확인한 항목만, 전체 구동 판정 아님) |
+| `data/game-index.json` | Steam App ID → 진단 게임 key 연결표 (달력 모달의 `pc-check.html?game=<key>` 자동 링크용, 전체·부분 진단 모두 포함) |
+| `data/needs_review.json` | 자동 등록하지 않은 예외(수동 확인 대상) 기록 — `state: partial`은 부분 진단 등록, `state: manual`은 미확인 예외 |
+| `scripts/` | Python 표준 라이브러리만 쓰는 게임 요구 사양 수집기 (`collect_games.py`, `install_seed.py`, `parse_requirements.py`, `requirements_catalog.py`, `reprocess_cache.py`, `legacy.py`, `common.py`) |
 | `web/diagnosis-loader.js` | `pc-check.html`에서 `data/games.json`의 신규 게임만 검증 후 추가 (기존 6종은 페이지 내 데이터 유지) |
+| `web/partial-diagnosis.js` | `pc-check.html` 아래쪽에 별도 **추가 게임 · 부분 진단** 섹션 추가 (`data/requirements-catalog.json` 검증 후 표시, 전체 구동 판정 보류 문구) |
 | `web/diagnosis-link.js` | `index.html` 상세 모달에서 Steam App ID 정확 일치 시 `pc-check.html?game=<key>` 링크 제공 |
-| `tests/` | 오프라인 단위 테스트 (`python3 -m unittest discover -s tests -v`, `node tests/test_web.cjs`) |
+| `tests/` | 오프라인 단위 테스트 (`python3 -m unittest discover -s tests -v` 30건, `node tests/test_web.cjs` 8 assertions, `node tests/test_partial_web.cjs` 13 assertions, 실브라우저 `node tests/browser-test.cjs <경로>`) |
 | `.nojekyll` | GitHub Pages Jekyll 처리 비활성화 |
 | `README.md` | 이 문서 (보존 규칙) |
 
@@ -86,7 +88,7 @@
 - [ ] `gdc_theme` 테마 초기화 스크립트(`initTheme`, `#theme-toggle`)와 테마 CSS 변수
 - [ ] 기존 기능: `DEALS` 배열 · `EVENTS` · `UPCOMING_SALES` · `deadlineSignature()` · 검색 · 필터 (`gdc_platform`, `gdc_filter`, `gdc_price`, `gdc_genre`) · `saved:<id>` · `claimed:<id>` · 가격 이력 · 상세 모달 · `pc-check.html` 연결(`PC_CHECK_GAMES`, `pcCheckKey`, `.pc-check-link`, `attachDiagnosisLink`) · `index.html`의 `<script src="./web/diagnosis-link.js">` · `index.html` 의 `<!-- 보존 규칙(자동 갱신 필수) -->` 주석
 - [ ] `data/` (게임 요구 사양 DB) · `scripts/` · `web/` · `tests/`
-- [ ] `pc-check.html`의 `<script src="./web/diagnosis-loader.js" defer></script>` 한 줄(기존 6종 `GAMES`·`CPU`·`GPU` 배열은 그대로)
+- [ ] `pc-check.html`의 `<script src="./web/diagnosis-loader.js" defer></script>` · `<script src="./web/partial-diagnosis.js" defer></script>` 두 줄(기존 6종 `GAMES`·`CPU`·`GPU` 배열은 그대로)
 - [ ] `.nojekyll`
 - [ ] 할인 갱신 커밋 **전에** 수집기 실행: `python3 scripts/collect_games.py --root . --live --max-new 10 --apply` (신규 Steam 게임만 최대 10개, 이미 등록·예외인 게임은 재조회하지 않음; 요청 사이 2초, 실패 시 `data/` 파일을 바꾸지 않고 종료 코드 2). `data/*.json`은 **같은 커밋**에 포함
 - [ ] 커밋·푸시: `git add index.html optimize.html gpu.html pc-check.html data scripts web tests .gitignore && git commit -m "Update game deals YYYY-MM-DD" && git push origin main` 후 네 URL 모두 HTTP 200 확인
@@ -100,7 +102,14 @@
 - **대상**: 달력 `index.html`의 `DEALS`에 있는 **Steam 게임 중 아직 `data/games.json`에 없고 `data/needs_review.json`에 없는 신규 App ID만**. 에픽·GOG·스토브 등 비Steam 딜과 애매한 사양은 자동 등록하지 않고 `needs_review.json`에 사유만 기록한다. 유료 API 없음(Steam Store `appdetails` 엔드포인트만 사용).
 - **기존 6종 보존**: `data/games.json`의 첫 6개(호그와트 레거시·와일드 하츠·메트로 엑소더스·엘든 링·발더스 게이트 3·사이버펑크 2077)와 `data/hardware.json`의 CPU 23·GPU 35는 `pc-check.html`에서 추출한 검증 데이터다. **삭제·수정 금지**. 신규 게임은 `id: steam-<appid>`로 뒤에 덧붙는다.
 - **실행**: `python3 scripts/collect_games.py --root . [--live --max-new 10] [--apply]` — 기본은 dry-run(저장 없음). `--apply` 는 검증 통과한 `data/games.json`·`data/needs_review.json`·`data/game-index.json` 세 파일만 원자적으로 쓴다. 네트워크 오류·429/403이 나면 `data/` 를 바꾸지 않고 종료 코드 2로 멈춘다(우회·재시도 없음).
-- **로딩**: `pc-check.html`은 페이지 내 기존 6종과 `CPU`·`GPU`를 그대로 두고, `web/diagnosis-loader.js`가 `data/games.json`의 스키마 검증을 통과한 신규 게임(`review_state: auto_parsed`)만 추가한다. JSON이 없거나 실패하면 기존 6종만 표시된다.
-- **테스트**: `python3 -m unittest discover -s tests -v` (22건) · `node tests/test_web.cjs` (8 assertions).
+- **로딩**: `pc-check.html`은 페이지 내 기존 6종과 `CPU`·`GPU`를 그대로 두고, `web/diagnosis-loader.js`가 `data/games.json`의 스키마 검증을 통과한 신규 게임(`review_state: auto_parsed`, 전체 판정)만 추가한다. JSON이 없거나 실패하면 기존 6종만 표시된다.
+- **테스트**: `python3 -m unittest discover -s tests -v` (30건) · `node tests/test_web.cjs` (8 assertions) · `node tests/test_partial_web.cjs` (13 assertions).
+
+## 게임 사양 자동 수집기 v1.1 — 부분 진단 (2026-12-26)
+
+- **구분**: `data/games.json`(전체 판정, `review_state: auto_parsed`)과 **`data/requirements-catalog.json`(부분 진단, `status: partial`)** 을 분리한다. 부분 진단은 Steam 공식 표에서 확인한 수치(RAM·저장 공간 등)만 항목별로 비교하고, **전체 구동 판정·FPS·동급 성능은 제공하지 않는다**. `needs_review.json`의 해당 항목은 `state: partial`로 남아 전체 판정용 수동 확인 대상이다.
+- **표시**: `web/partial-diagnosis.js`가 `pc-check.html`의 기존 상세 영역 아래에 **추가 게임 · 부분 진단** 섹션을 추가한다(검색·선택·최소/권장 요구 사항·`부분 진단 · 전체 구동 판정 보류` 경고). 달력 모달의 `pc-check.html?game=steam-<appid>` 딥링크는 해당 부분 진단 항목을 선택·이동한다. `requirements-catalog.json` 로딩 실패 시 기존 6종만 표시된다.
+- **실행**: 이미 메모리에 캐시된 appdetails 응답은 `python3 scripts/reprocess_cache.py --root . --raw-dir <캐시폴더> --source-time <수집시각> --output <새 임시 폴더>`로 네트워크 없이 재처리하고, 결과 4개 파일(`games.json`·`needs_review.json`·`requirements-catalog.json`·`game-index.json`)만 검토 후 반영한다. 신규 App ID는 기존부터 `collect_games.py`가 전체 판정 → 부분 진단 → 수동 예외 순으로 처리한다(부분 진단 성공 시 `needs_review`에 `state: partial`로 기록, 재실행 시 재조회 없음).
+- **현재 상태(2026-12-26)**: 전체 판정 6종 + 부분 진단 28종(총 연결 34종), `needs_review` 56건(부분 28 + 비Steam 28). `data/hardware.json` 변경 없음.
 
 유실됐다면 위 "공유하는 것"의 마크업·규칙대로 복원한다. 스케줄·프론트매터(`meta.json`, `action.md` frontmatter)는 이 문서와 무관하게 변경하지 않는다.

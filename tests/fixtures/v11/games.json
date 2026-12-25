@@ -1,0 +1,315 @@
+[
+  {
+    "id": "hogwarts",
+    "name": "호그와트 레거시",
+    "en": "Hogwarts Legacy",
+    "url": "https://store.steampowered.com/app/990080/",
+    "min": {
+      "cpu": [
+        "i5-6600",
+        "r5-1400"
+      ],
+      "gpu": [
+        {
+          "id": "gtx960",
+          "vram": 4
+        },
+        {
+          "id": "rx470",
+          "vram": 4
+        }
+      ],
+      "ram": 16,
+      "storage": 85,
+      "disk": "preferred",
+      "target": "720p · 30 FPS · 낮음"
+    },
+    "rec": {
+      "cpu": [
+        "i7-8700",
+        "r5-3600"
+      ],
+      "gpu": [
+        {
+          "id": "gtx1080ti",
+          "vram": null
+        },
+        {
+          "id": "rx5700xt",
+          "vram": null
+        },
+        {
+          "id": "a770",
+          "vram": null
+        }
+      ],
+      "ram": 16,
+      "storage": 85,
+      "disk": "ssd",
+      "target": "1080p · 60 FPS · 높음"
+    },
+    "note": "공식 권장 대상은 1080p 높음 설정. 더 높은 해상도와 RT는 별도 실측이 필요해요."
+  },
+  {
+    "id": "wildhearts",
+    "name": "와일드 하츠",
+    "en": "WILD HEARTS",
+    "url": "https://store.steampowered.com/app/1938010/",
+    "min": {
+      "cpu": [
+        "i5-8400",
+        "r5-2600"
+      ],
+      "gpu": [
+        {
+          "id": "gtx1060-6",
+          "vram": 6
+        },
+        {
+          "id": "rx5500xt",
+          "vram": 8
+        }
+      ],
+      "ram": 12,
+      "storage": 80,
+      "disk": "any",
+      "target": "1080p · 30 FPS · 가장 낮음"
+    },
+    "rec": {
+      "cpu": [
+        "i7-8700k",
+        "r5-3600"
+      ],
+      "gpu": [
+        {
+          "id": "rtx2070",
+          "vram": 8
+        },
+        {
+          "id": "rx5700xt",
+          "vram": 8
+        }
+      ],
+      "ram": 16,
+      "storage": 80,
+      "disk": "any",
+      "target": "1080p · 60 FPS · 일반"
+    },
+    "note": "공식 네트워크 및 사운드 요구 사항도 확인해 주세요."
+  },
+  {
+    "id": "metro",
+    "name": "메트로 엑소더스",
+    "en": "Metro Exodus (기본판)",
+    "url": "https://store.steampowered.com/app/412020/",
+    "min": {
+      "cpu": [
+        "i5-4440"
+      ],
+      "gpu": [
+        {
+          "id": "gtx670",
+          "vram": null
+        },
+        {
+          "id": "gtx1050",
+          "vram": null
+        },
+        {
+          "id": "hd7870",
+          "vram": null
+        }
+      ],
+      "ram": 8,
+      "storage": 59,
+      "disk": "any",
+      "target": ""
+    },
+    "rec": {
+      "cpu": [
+        "i7-4770k"
+      ],
+      "gpu": [
+        {
+          "id": "gtx1070",
+          "vram": null
+        },
+        {
+          "id": "rtx2060",
+          "vram": null
+        },
+        {
+          "id": "vega56",
+          "vram": null
+        }
+      ],
+      "ram": 8,
+      "storage": 59,
+      "disk": "any",
+      "target": ""
+    },
+    "note": "기본판 전용. Enhanced Edition은 별도 RT GPU 요구 사양이므로 이 결과를 적용하지 마세요."
+  },
+  {
+    "id": "elden",
+    "name": "엘든 링",
+    "en": "ELDEN RING",
+    "url": "https://store.steampowered.com/app/1245620/",
+    "min": {
+      "cpu": [
+        "i5-8400",
+        "r3-3300x"
+      ],
+      "gpu": [
+        {
+          "id": "gtx1060-3",
+          "vram": 3
+        },
+        {
+          "id": "rx580",
+          "vram": 4
+        }
+      ],
+      "ram": 12,
+      "storage": 60,
+      "disk": "any",
+      "target": ""
+    },
+    "rec": {
+      "cpu": [
+        "i7-8700k",
+        "r5-3600x"
+      ],
+      "gpu": [
+        {
+          "id": "gtx1070",
+          "vram": 8
+        },
+        {
+          "id": "vega56",
+          "vram": 8
+        }
+      ],
+      "ram": 16,
+      "storage": 60,
+      "disk": "any",
+      "target": ""
+    },
+    "note": "공식 표에 해상도·FPS 목표가 명시되어 있지 않아 예측값을 제공하지 않아요."
+  },
+  {
+    "id": "bg3",
+    "name": "발더스 게이트 3",
+    "en": "Baldur's Gate 3",
+    "url": "https://store.steampowered.com/app/1086940/",
+    "min": {
+      "cpu": [
+        "i5-4690",
+        "fx8350",
+        "snapdragon"
+      ],
+      "gpu": [
+        {
+          "id": "gtx970",
+          "vram": 4
+        },
+        {
+          "id": "rx480",
+          "vram": 4
+        },
+        {
+          "id": "a380",
+          "vram": 4
+        },
+        {
+          "id": "adreno",
+          "vram": 4
+        }
+      ],
+      "ram": 8,
+      "storage": 150,
+      "disk": "ssd",
+      "target": ""
+    },
+    "rec": {
+      "cpu": [
+        "i7-8700k",
+        "r5-3600"
+      ],
+      "gpu": [
+        {
+          "id": "rtx2060s",
+          "vram": 8
+        },
+        {
+          "id": "rx5700xt",
+          "vram": 8
+        },
+        {
+          "id": "a580",
+          "vram": 8
+        }
+      ],
+      "ram": 16,
+      "storage": 150,
+      "disk": "ssd",
+      "target": ""
+    },
+    "note": "SSD 필수. 이 도구는 x86 데스크톱만 판정하며 공식 표의 ARM 기기는 참고 표기만 해요."
+  },
+  {
+    "id": "cyberpunk",
+    "name": "사이버펑크 2077",
+    "en": "Cyberpunk 2077",
+    "url": "https://store.steampowered.com/app/1091500/",
+    "min": {
+      "cpu": [
+        "i7-6700",
+        "r5-1600"
+      ],
+      "gpu": [
+        {
+          "id": "gtx1060-6",
+          "vram": 6
+        },
+        {
+          "id": "rx580",
+          "vram": 8
+        },
+        {
+          "id": "a380",
+          "vram": null
+        }
+      ],
+      "ram": 12,
+      "storage": 70,
+      "disk": "ssd",
+      "target": ""
+    },
+    "rec": {
+      "cpu": [
+        "i7-12700",
+        "r7-7800x3d"
+      ],
+      "gpu": [
+        {
+          "id": "rtx2060s",
+          "vram": null
+        },
+        {
+          "id": "rx5700xt",
+          "vram": null
+        },
+        {
+          "id": "a770",
+          "vram": null
+        }
+      ],
+      "ram": 16,
+      "storage": 70,
+      "disk": "ssd",
+      "target": ""
+    },
+    "note": "기본 공식 Windows 표 기준. RT·패스 트레이싱 및 고해상도 별도 사양은 여기에서 판정하지 않아요."
+  }
+]

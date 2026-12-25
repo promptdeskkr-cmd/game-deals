@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "steam-1045720",
+    "name": "The Coma 2: Vicious Sisters",
+    "url": "https://store.steampowered.com/app/1045720/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows XP (64Bit)",
+          "processor": "Core2Duo",
+          "memory": "3 GB RAM",
+          "graphics": "Any with hardware 3D acceleration",
+          "directx": "Version 7.0",
+          "storage": "2 GB available space",
+          "sound": "Soundblaster / equivalent",
+          "notes": "Earphones! x64, .Net 3.5"
+        },
+        "ram_mb": 3072,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows10 (64Bit)",
+          "processor": "i5 or above",
+          "memory": "4 GB RAM",
+          "graphics": "Nvidia 7900 / equivalent",
+          "directx": "Version 9.0",
+          "storage": "3 GB available space",
+          "sound": "Soundblaster / equivalent",
+          "notes": "Earphones! x64, .Net 3.5"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 3000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1115050",
+    "name": "Will You Snail?",
+    "url": "https://store.steampowered.com/app/1115050/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 (or newer)",
+          "processor": "Intel Core i3 4th generation or similar",
+          "memory": "4 GB RAM",
+          "graphics": "Intel HD 520 or similar",
+          "storage": "500 MB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 500,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "notes": "If you have any kind of dedicated desktop GPU you should be fine."
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1190000",
+    "name": "Car Mechanic Simulator 2021",
+    "url": "https://store.steampowered.com/app/1190000/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows(64-bit) 8.1 / 10",
+          "processor": "Intel Core i5 4690 / AMD Ryzen 5 1500X",
+          "memory": "8 GB RAM",
+          "graphics": "NVidia GeForce GTX 760 2GB",
+          "directx": "Version 11",
+          "storage": "35 GB available space",
+          "notes": "GAME DOES NOT SUPPORT Intel Integrated Graphics Cards"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 35000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows(64-bit) 8.1 / 10",
+          "processor": "Intel Core i5 6600K / AMD Ryzen 7 1700X",
+          "memory": "16 GB RAM",
+          "graphics": "NVidia GeForce GTX 1070 8GB",
+          "directx": "Version 11",
+          "storage": "35 GB available space",
+          "notes": "GAME DOES NOT SUPPORT Intel Integrated Graphics Cards"
+        },
+        "ram_mb": 16384,
+        "storage_mb": 35000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": [
+          {
+            "id": "gtx1070",
+            "vram": 8
+          }
+        ],
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1222140",
+    "name": "Detroit: Become Human",
+    "url": "https://store.steampowered.com/app/1222140/",
+    "status": "partial",
+    "reason": "unregistered or ambiguous CPU: Intel Core i5-2300 @ 2.8 GHz",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10 (64 bit)",
+          "processor": "Intel Core i5-2300 @ 2.8 GHz or AMD Ryzen 3 1200 @ 3.1GHz or AMD FX-8350 @ 4.2GHz",
+          "memory": "8 GB RAM",
+          "graphics": "Nvidia GeForce GTX 780 or AMD HD 7950 with 3GB VRAM minimum (Support of Vulkan 1.1 required)",
+          "storage": "55 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 55000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10 (64 bit)",
+          "processor": "Intel Core i5-6600 @ 3.3 GHz or AMD Ryzen 3 1300 X @ 3.4 GHz",
+          "memory": "12 GB RAM",
+          "graphics": "Nvidia GeForce GTX 1060 or AMD Radeon RX 580 with 4GB VRAM minimum (Support of Vulkan 1.1 required)",
+          "storage": "55 GB available space"
+        },
+        "ram_mb": 12288,
+        "storage_mb": 55000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1227690",
+    "name": "Severed Steel",
+    "url": "https://store.steampowered.com/app/1227690/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10",
+          "processor": "Dual Core",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA 750 or equivalent"
+        },
+        "ram_mb": 8192,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10",
+          "processor": "Dual Core",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA 1050 or equivalent"
+        },
+        "ram_mb": 8192,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1336490",
+    "name": "Against the Storm",
+    "url": "https://store.steampowered.com/app/1336490/",
+    "status": "partial",
+    "reason": "DirectX requirement ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows® 10 (64-bit)",
+          "processor": "Intel® Core™ i3-530 (dual-core) / AMD® Phenom™ II X4 965 (quad-core)",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA® GeForce® GTS 450 (1 GB) / AMD® Radeon™ HD 7750 (1 GB)",
+          "directx": "Version 10",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows® 11 (64-bit)",
+          "processor": "Intel® Core™ i5-2500K (quad-core) / AMD® FX-Series™ FX-8320 (quad-core)",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA® GeForce® GTX 970 (4 GB) / AMD® Radeon™ R9 290X (4 GB)",
+          "directx": "Version 12",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1377360",
+    "name": "Vampires' Melody",
+    "url": "https://store.steampowered.com/app/1377360/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows® 7 SP1",
+          "processor": "Intel Core 2 Duo E4400 or equivalent CPU",
+          "memory": "1 GB RAM",
+          "graphics": "DirectX 9.0c Compatible Graphics Card",
+          "directx": "Version 9.0c",
+          "storage": "2 GB available space",
+          "sound": "Direct X 9.0c Compatible Sound Card"
+        },
+        "ram_mb": 1024,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1388770",
+    "name": "Cruelty Squad",
+    "url": "https://store.steampowered.com/app/1388770/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "Intel Core i7-7700HQ 2.8GHz",
+          "memory": "2 GB RAM",
+          "graphics": "Nvidia Geforce GTX 1050",
+          "storage": "1000 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": [
+          {
+            "id": "gtx1050",
+            "vram": null
+          }
+        ],
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1426210",
+    "name": "It Takes Two",
+    "url": "https://store.steampowered.com/app/1426210/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 8.1 64-bit or Windows 10 64-bit",
+          "processor": "Intel Core i3-2100T or AMD FX 6100",
+          "memory": "8 GB RAM",
+          "graphics": "Nvidia GeForce GTX 660 or AMD R7 260x",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "50 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 50000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 8.1 64-bit or Windows 10 64-bit",
+          "processor": "Intel Core i5 3570K or AMD Ryzen 3 1300x",
+          "memory": "16 GB RAM",
+          "graphics": "Nvidia GeForce GTX 980 or AMD R9 290X",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "50 GB available space"
+        },
+        "ram_mb": 16384,
+        "storage_mb": 50000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1449690",
+    "name": "The Walking Dead: The Telltale Definitive Series",
+    "url": "https://store.steampowered.com/app/1449690/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 64Bit Service Pack 1",
+          "processor": "Intel Core 2 Duo 2.8GHz",
+          "memory": "3 GB RAM",
+          "graphics": "Nvidia GeForce GTS 450 2GB",
+          "directx": "Version 11",
+          "storage": "45 GB available space",
+          "sound": "DirectX 11 sound device"
+        },
+        "ram_mb": 3072,
+        "storage_mb": 45000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 64Bit Service Pack 1",
+          "processor": "Intel Core i5-2500K",
+          "memory": "3 GB RAM",
+          "graphics": "Nvidia GeForce GTX 960",
+          "directx": "Version 11",
+          "storage": "45 GB available space",
+          "sound": "DirectX 11 sound device"
+        },
+        "ram_mb": 3072,
+        "storage_mb": 45000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": [
+          {
+            "id": "gtx960",
+            "vram": null
+          }
+        ],
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-218620",
+    "name": "PAYDAY 2",
+    "url": "https://store.steampowered.com/app/218620/",
+    "status": "partial",
+    "reason": "additional compatibility requirements",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10",
+          "processor": "2 GHz Intel Dual Core 64-bit Processor",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA & AMD (1GB VRAM)",
+          "directx": "Version 11",
+          "storage": "32 GB available space",
+          "vr": "SteamVR. Standing or Room Scale. Requires installing the free VR DLC.",
+          "notes": "Requires a CPU which supports the SSE4.1 instruction set"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 32000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 11",
+          "processor": "2.3 GHz Intel Quad Core 64-bit Processor",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA & AMD (2GB VRAM)",
+          "directx": "Version 11",
+          "storage": "32 GB available space",
+          "vr": "SteamVR. Standing or Room Scale. Requires installing the free VR DLC."
+        },
+        "ram_mb": 8192,
+        "storage_mb": 32000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-219990",
+    "name": "Grim Dawn",
+    "url": "https://store.steampowered.com/app/219990/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP / Windows Vista / Windows 7 / Windows 8 / Windows 10",
+          "processor": "x86 compatible 2.3GHz or faster processor (Intel 2nd generation core i-series or equivalent)",
+          "memory": "2 GB RAM",
+          "graphics": "512MB NVIDIA GeForce 6800 series or ATI Radeon X800 series or better",
+          "directx": "Version 9.0c",
+          "storage": "5 GB available space",
+          "sound": "DirectX 9.0c compatible 16-bit sound card",
+          "notes": "4GB of memory is required to host multiplayer games"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7 / Windows 10",
+          "processor": "x86 compatible 3.2GHz or faster processor (Intel 4th generation core i-series or better)",
+          "memory": "6 GB RAM",
+          "graphics": "1.5GB NVIDIA GeForce 500 series or ATI Radeon 6000 series or better",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 6144,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-242760",
+    "name": "The Forest",
+    "url": "https://store.steampowered.com/app/242760/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "Intel Dual-Core 2.4 GHz",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA GeForce 8800GT",
+          "directx": "Version 9.0",
+          "storage": "5 GB available space",
+          "sound": "DirectX®-compatible",
+          "vr": "SteamVR or Oculus PC",
+          "notes": "32bit windows users need to ensure they have at least 4gb of ram usable on their system."
+        },
+        "ram_mb": 4096,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "Quad Core Processor",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA GeForce GTX 560",
+          "directx": "Version 9.0",
+          "storage": "5 GB available space",
+          "sound": "DirectX®-compatible"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-249130",
+    "name": "LEGO® Marvel™ Super Heroes",
+    "url": "https://store.steampowered.com/app/249130/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows®XP SP3, Windows Vista/7/8 with latest service packs and updates installed",
+          "processor": "AMD Athlon 64 X2 EE 3800+ (2*2000 Mhz) or similar Intel CPU, such as Intel Pentium Dual Core E2180 (2*2000 Mhz)",
+          "memory": "2 GB RAM",
+          "graphics": "NVIDIA GeForce 7600 GS or ATI Radeon X1950 Pro or better",
+          "directx": "Version 10",
+          "network": "Broadband Internet connection",
+          "storage": "7 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 7000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows XP/Vista/7/8",
+          "processor": "AMD or Intel Quad Core running at 4*2600 Mhz",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA GeForce GTX 480 or ATI Radeon HD 5850 or better",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "8 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-274190",
+    "name": "Broforce",
+    "url": "https://store.steampowered.com/app/274190/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows Vista or Later",
+          "processor": "Intel Core™ Duo or faster",
+          "memory": "4 GB RAM",
+          "graphics": "OpenGL 3.0 compliant video card",
+          "storage": "1300 MB available space",
+          "notes": "Gamepad highly recommended."
+        },
+        "ram_mb": 4096,
+        "storage_mb": 1300,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {},
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "Recommended: Requires a 64-bit processor and operating system",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-2990",
+    "name": "FlatOut 2",
+    "url": "https://store.steampowered.com/app/2990/",
+    "status": "partial",
+    "reason": "no recognizable labels",
+    "tiers": {
+      "minimum": {
+        "fields": {},
+        "ram_mb": 256,
+        "storage_mb": 3500,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "Windows XP/2000 XP SP2 / 2000 SP4, 256 MB RAM, 64 MB video card, 2.0 GHz Pentium® 4 or AMD® 2000+ processor, DirectX compatible sound card, 3.5 GB free hard drive space, DirectX 9.0c, TCP/IP required for LAN play, 512kbs minimum, Broadband connection required",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-323190",
+    "name": "Frostpunk",
+    "url": "https://store.steampowered.com/app/323190/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7/8/10 64-bit",
+          "processor": "3.2 GHz Dual Core Processor",
+          "memory": "4 GB RAM",
+          "graphics": "GeForce GTX 660, Radeon R7 370 or equivalent with 2 GB of video RAM",
+          "directx": "Version 11",
+          "storage": "8 GB available space",
+          "sound": "DirectX compatible",
+          "notes": "Please make sure that you have the latest VC package installed, and - if you're using Windows 7 or 8 - that you have the KB4019990 update applied."
+        },
+        "ram_mb": 4096,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7/8/10 64-bit",
+          "processor": "3.2 GHz Quad Core Processor",
+          "memory": "8 GB RAM",
+          "graphics": "GeForce 970, Radeon RX 580 or equivalent with 4GB of video RAM",
+          "directx": "Version 11",
+          "storage": "8 GB available space",
+          "sound": "DirectX compatible",
+          "notes": "Please make sure that you have the latest VC package installed, and - if you're using Windows 7 or 8 - that you have the KB4019990 update applied."
+        },
+        "ram_mb": 8192,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-379720",
+    "name": "DOOM",
+    "url": "https://store.steampowered.com/app/379720/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7/8.1/10 (64-bit versions)",
+          "processor": "Intel Core i5-2400/AMD FX-8320 or better",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA GTX 670 2GB/AMD Radeon HD 7870 2GB or better",
+          "storage": "55 GB available space",
+          "notes": "Requires Steam activation and broadband internet connection for Multiplayer and SnapMap"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 55000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7/8.1/10 (64-bit versions)",
+          "processor": "Intel Core i7-3770/AMD FX-8350 or better",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA GTX 970 4GB/AMD Radeon R9 290 4GB or better",
+          "storage": "55 GB available space",
+          "notes": "Requires Steam activation and broadband internet connection for Multiplayer and SnapMap"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 55000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-391540",
+    "name": "Undertale",
+    "url": "https://store.steampowered.com/app/391540/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP, Vista, 7, 8, or 10",
+          "memory": "2 GB RAM",
+          "graphics": "128MB",
+          "storage": "200 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 200,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows XP, Vista, 7, or 10",
+          "processor": "2GHz+",
+          "memory": "3 GB RAM",
+          "graphics": "512MB",
+          "storage": "200 MB available space"
+        },
+        "ram_mb": 3072,
+        "storage_mb": 200,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-400",
+    "name": "Portal",
+    "url": "https://store.steampowered.com/app/400/",
+    "status": "partial",
+    "reason": "unknown tier header",
+    "tiers": {
+      "minimum": {
+        "fields": {},
+        "ram_mb": 512,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "Minimum: 1.7 GHz Processor, 512MB RAM, DirectX® 8.1 level Graphics Card (Requires support for SSE), Windows® 7 (32/64-bit)/Vista/XP, Mouse, Keyboard, Internet Connection",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {},
+        "ram_mb": 1024,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "Pentium 4 processor (3.0GHz, or better), 1GB RAM, DirectX® 9 level Graphics Card, Windows® 7 (32/64-bit)/Vista/XP, Mouse, Keyboard, Internet Connection",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-535930",
+    "name": "Two Point Hospital",
+    "url": "https://store.steampowered.com/app/535930/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 64-bit",
+          "processor": "Intel Core i3 6100 or AMD FX-4350",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA Geforce GT 1030, 2GB (Legacy: NVIDIA GeForce GTX 460), AMD RX550, 2GB (Legacy: AMD Radeon HD 6850), Integrated: Intel HD Graphics 630",
+          "directx": "Version 11",
+          "storage": "6 GB available space",
+          "notes": "Microsoft no longer supports Windows 10 or older versions"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 6000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10 64-bit",
+          "processor": "Intel Core i5 6600 or AMD Ryzen 1600x",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA Geforce GTX 1060, 3 GB (Legacy: NVIDIA Geforce GTX 780, 4GB) or AMD RX 580, 4 GB (Legacy: AMD R9 290X, 4GB)",
+          "directx": "Version 11",
+          "storage": "6 GB available space",
+          "notes": "Microsoft no longer supports Windows 10 or older versions"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 6000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-571310",
+    "name": "SteamWorld Dig 2",
+    "url": "https://store.steampowered.com/app/571310/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "2 GHz, SSE2 support",
+          "memory": "1024 MB RAM",
+          "graphics": "OpenGL 2.1-compatible, 512 MB video memory, framebuffer object support. E.g. Intel HD 4600 or better.",
+          "storage": "350 MB available space",
+          "notes": "You may need to update your graphics drivers for OpenGL 2.1 support."
+        },
+        "ram_mb": 1024,
+        "storage_mb": 350,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "processor": "2 GHz dual-core",
+          "graphics": "Geforce GTX 660 / Radeon 7870 or better."
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-57300",
+    "name": "Amnesia: The Dark Descent",
+    "url": "https://store.steampowered.com/app/57300/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP/Vista/7",
+          "processor": "2.0Ghz - Low budget CPUs such as Celeron or Duron needs to be at about twice the CPU speed",
+          "memory": "2 GB",
+          "storage": "3GB",
+          "graphics": "Radeon X1000/GF 6 - Integrated graphics and very low budget cards might not work."
+        },
+        "ram_mb": 2048,
+        "storage_mb": 3000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-683320",
+    "name": "GRIS",
+    "url": "https://store.steampowered.com/app/683320/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 or later",
+          "processor": "Intel Core2 Duo E6750 (2 * 2660) or equivalent / AMD Athlon 64 X2 Dual Core 5000+ (2 * 2600) or equivalent",
+          "memory": "4 GB RAM",
+          "graphics": "Geforce GT 430 (1024 MB) / Radeon HD 5570 (1024 MB)",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-70400",
+    "name": "Recettear: An Item Shop's Tale",
+    "url": "https://store.steampowered.com/app/70400/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP/Vista/7",
+          "processor": "Pentium 4 1.7ghz or Athlon XP 1700+ (or equivalent processor)",
+          "memory": "256MB of system RAM (512 reccomended for Windows Vista and 7)",
+          "graphics": "DirectX 8.1-compatible video card of any type with at least 64 megabytes of video RAM; Nvidia and ATI tested (Intel Intregrated Graphics below X4000 series not recommended)",
+          "directx": "DirectX 8.1",
+          "storage": "700MB free HD space",
+          "sound": "DirectX 8.1-compatible sound card/motherboard chip"
+        },
+        "ram_mb": null,
+        "storage_mb": 700,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-743390",
+    "name": "DISTRAINT 2",
+    "url": "https://store.steampowered.com/app/743390/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows Vista or later",
+          "processor": "Dual Core 2.0 GHz",
+          "memory": "2 GB RAM",
+          "graphics": "512 MB card capable of shader 3.0",
+          "directx": "Version 9.0c",
+          "storage": "300 MB available space",
+          "sound": "DirectX 9c Compliant",
+          "notes": "Controller support is for Xbox 360 controller only."
+        },
+        "ram_mb": 2048,
+        "storage_mb": 300,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-813630",
+    "name": "Supraland",
+    "url": "https://store.steampowered.com/app/813630/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7",
+          "processor": "Intel Core2Duo 2.66GHz",
+          "memory": "4 GB RAM",
+          "graphics": "GTX 780",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10",
+          "processor": "Intel Core i5 6600 or AMD Ryzen 1600x",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA Geforce GTX 1060, 3 GB (Legacy: NVIDIA Geforce GTX 780, 4GB) or AMD RX 580, 4 GB (Legacy: AMD R9 290X, 4GB )",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-825630",
+    "name": "STEINS;GATE 0",
+    "url": "https://store.steampowered.com/app/825630/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows: 7/8.1/10",
+          "processor": "Intel Core i5",
+          "memory": "4 GB RAM",
+          "graphics": "Intel HD Graphics Series (With 1GB memory allocation)",
+          "directx": "Version 9.0",
+          "network": "Broadband Internet connection",
+          "storage": "15 GB available space",
+          "sound": "Direct Sound compatible sound device.",
+          "notes": "Minimum resolution: 1280x720 (Recommended: 1920x1080)"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 15000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows: 7/8.1/10 (64-bit)",
+          "processor": "Core i3 (Sandy Bridge or better)",
+          "memory": "4 GB RAM",
+          "graphics": "Geforce (VRAM 1GB or better)",
+          "directx": "Version 9.0",
+          "network": "Broadband Internet connection",
+          "storage": "15 GB available space",
+          "sound": "Direct Sound compatible sound device.",
+          "notes": "Minimum resolution: 1280x720 (Recommended: 1920x1080)"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 15000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-26T04:01:00+09:00"
+  }
+]

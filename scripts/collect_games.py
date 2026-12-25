@@ -4,6 +4,7 @@ from pathlib import Path
 from common import load,write,validate,steam_id,index_for,now
 from legacy import array
 from parse_requirements import game, Review
+from requirements_catalog import catalog_game, validate_catalog, merged_index
 def fetch(app):
     url=f'https://store.steampowered.com/api/appdetails?appids={app}&cc=kr&l=english'
     req=urllib.request.Request(url,headers={'User-Agent':'GameDealsRequirements/1.0 (public game requirements checker)','Accept':'application/json'})
@@ -19,11 +20,15 @@ def fetch(app):
     data=row['data']
     if str(data.get('steam_appid'))!=app:raise Review('response App ID mismatch')
     return data
-def collect(deals,h,games,queue,provider,max_new=10,delay=0):
+def collect(deals,h,games,queue,provider,max_new=10,delay=0,catalog=None):
     validate(h,games)
     if not isinstance(queue,dict):raise ValueError('invalid review queue')
     games=list(games);queue=dict(queue);known=index_for(games)
+    partial=None if catalog is None else list(catalog)
+    if partial is not None:validate_catalog(partial)
+    partial_ids={g['id'] for g in partial or []}
     stats={'deals':len(deals),'existing':0,'attempted':0,'added':0,'new_review':0,'deferred':0,'queued_skip':0,'unsupported':0,'duplicates':0,'transient':0}
+    if partial is not None:stats['partial_added']=0
     seen=set()
     for d in deals:
         if not isinstance(d,dict):raise ValueError('invalid DEALS row')
@@ -47,10 +52,11 @@ def collect(deals,h,games,queue,provider,max_new=10,delay=0):
         if app in known:
             stats['existing']+=1;queue.pop('steam:'+app,None);continue
         key='steam:'+app
-        if key in queue:stats['queued_skip']+=1;continue
+        if key in queue or 'steam-'+app in partial_ids:stats['queued_skip']+=1;continue
         if stats['attempted']>=max_new:stats['deferred']+=1;continue
         stats['attempted']+=1
         if delay:time.sleep(delay)
+        data=None
         try:
             data=provider(app)
             g=game(data,app,h);g['checked_at']=now()
@@ -59,12 +65,23 @@ def collect(deals,h,games,queue,provider,max_new=10,delay=0):
         except Review as e:
             queue[key]={'reason':str(e)[:350],'title':str(d.get('title',''))[:250],'url':'https://store.steampowered.com/app/'+app+'/','state':'manual','first_seen':now()}
             stats['new_review']+=1
+            if partial is not None and data is not None:
+                try:
+                    item=catalog_game(data,app,h,e);item['checked_at']=now()
+                    partial.append(item);partial_ids.add(item['id'])
+                    queue[key]['state']='partial'
+                    stats['partial_added']+=1
+                except Review:pass  # no usable source: retain manual review
         except (urllib.error.HTTPError,urllib.error.URLError,TimeoutError,OSError,json.JSONDecodeError) as e:
             stats['transient']+=1
             # Stop on throttling/transport failure; next existing run can retry safely.
             stats['stop_reason']=type(e).__name__+(' '+str(e.code) if isinstance(e,urllib.error.HTTPError) else '')
             break
     validate(h,games)
+    if partial is not None:
+        partial=[g for g in partial if g['id'] not in set(known.values())]
+        validate_catalog(partial)
+        if not stats['transient']:catalog[:]=partial
     return games,queue,stats
 def main():
     p=argparse.ArgumentParser()
@@ -78,6 +95,9 @@ def main():
     if not 1<=args.max_new<=30:p.error('max-new must be 1..30')
     root=args.root;d=root/'data'
     h=load(d/'hardware.json');games=load(d/'games.json');q=load(d/'needs_review.json')
+    catalog_path=d/'requirements-catalog.json'
+    catalog=load(catalog_path) if catalog_path.exists() else []
+    validate_catalog(catalog)
     deals=array((root/'index.html').read_text(encoding='utf-8'),'DEALS')
     if args.fixture:
         fixtures=load(args.fixture)
@@ -85,7 +105,7 @@ def main():
             if app not in fixtures:raise Review('fixture not available')
             return fixtures[app]
     else:provider=fetch
-    g,q,s=collect(deals,h,games,q,provider,args.max_new,2 if args.live else 0)
+    g,q,s=collect(deals,h,games,q,provider,args.max_new,2 if args.live else 0,catalog=catalog)
     if args.apply:
         # Never apply fixture data to the real repo by accident.
         if args.fixture:p.error('fixture mode is dry-run only')
@@ -93,7 +113,8 @@ def main():
         if s['transient']:print(json.dumps(s,ensure_ascii=False));raise SystemExit(2)
         write(d/'games.json',g);write(d/'needs_review.json',q)
         # link index is derived; version-control all changes in a single commit.
-        write(d/'game-index.json',index_for(g))
+        write(catalog_path,catalog)
+        write(d/'game-index.json',merged_index(g,catalog))
     print(json.dumps(s,ensure_ascii=False,indent=2))
     if s['transient']:raise SystemExit(2)
 if __name__=='__main__':main()
