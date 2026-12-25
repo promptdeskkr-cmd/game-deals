@@ -10,6 +10,7 @@
 
     gtag('config', 'G-RVTSQVCP76');
   </script>
+  <!-- 보존 규칙(자동 갱신 필수): 이 페이지의 상단 공통 이동 메뉴(<nav class="site-nav">), GA4(G-RVTSQVCP76) 스니펫 1회, gdc_theme 테마 스크립트, 같은 폴더의 optimize.html을 삭제·덮어쓰지 마세요. README.md 참고 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>무료·초특가 게임 달력 · 효율주의</title>
@@ -629,10 +630,46 @@
     .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .detail-actions .toggle-btn, .detail-actions .store-link { flex: 1 1 auto; justify-content: center; }
     .store-link.primary { background: var(--key); color: var(--on-key); }
+
+    /* ── 공통 상단 이동 메뉴 (index.html / optimize.html 동일 마크업·스타일) ── */
+    .site-nav {
+      display: flex;
+      gap: 6px;
+      align-self: flex-start;
+      max-width: 100%;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: var(--quiet);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 120ms ease-out, color 120ms ease-out;
+    }
+    .site-nav a:hover { color: var(--text); }
+    .site-nav a[aria-current="page"] {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .site-nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="site-nav" aria-label="사이트 이동">
+      <a href="./index.html" aria-current="page">게임 달력</a>
+      <a href="./optimize.html">최적화 가이드</a>
+    </nav>
+
     <header class="hero">
       <div class="hero-top">
         <div class="hero-title">

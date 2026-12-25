@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) · GA4 (G-RVTSQVCP76) — 이 페이지에는 정확히 1회만 넣는다. 자동 갱신 시 지우지 마세요 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVTSQVCP76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RVTSQVCP76');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>게임·윈도우 최적화 가이드 · 효율주의</title>
+  <meta name="description" content="효율주의가 공식 자료를 바탕으로 정리한 게임·윈도우 11 최적화 설정 가이드. 게임 모드·주사율·시작 앱·고성능 GPU 등 윈도우 11 가이드 9개, 게임별 가이드 3개와 내 PC 전후 FPS 변화율 비교 계산기.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="효율주의">
+  <meta property="og:title" content="게임·윈도우 최적화 가이드 · 효율주의">
+  <meta property="og:description" content="공식 자료로 정리한 윈도우 11·게임별 최적화 설정 가이드. 출처 링크와 내 PC 전후 FPS 비교 계산기 포함.">
+  <meta property="og:url" content="https://promptdeskkr-cmd.github.io/game-deals/optimize.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    /* 공통 다크 모드(gdc_theme)를 첫 페인트 전에 적용 — index.html과 같은 키·값(light/dark)을 공유한다 */
+    (function () {
+      try {
+        var t = localStorage.getItem("gdc_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <!-- 보존 규칙(자동 갱신 필수): 이 페이지와 상단 공통 이동 메뉴(<nav class="site-nav">)를 삭제·덮어쓰지 마세요. README.md 참고 -->
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --red: #C62828;
+      --red-soft: rgba(198, 40, 40, .10);
+      --amber: #A15C00;
+      --amber-soft: rgba(161, 92, 0, .12);
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, .11);
+      --blue: #1D4ED8;
+      --blue-soft: rgba(29, 78, 216, .10);
+    }
+    :root[data-theme="dark"] {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FF8A80;
+      --red-soft: rgba(255, 138, 128, .15);
+      --amber: #FFD180;
+      --amber-soft: rgba(255, 209, 128, .15);
+      --green: #86EFAC;
+      --green-soft: rgba(134, 239, 172, .14);
+      --blue: #93C5FD;
+      --blue-soft: rgba(147, 197, 253, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --red: #FF8A80;
+        --red-soft: rgba(255, 138, 128, .15);
+        --amber: #FFD180;
+        --amber-soft: rgba(255, 209, 128, .15);
+        --green: #86EFAC;
+        --green-soft: rgba(134, 239, 172, .14);
+        --blue: #93C5FD;
+        --blue-soft: rgba(147, 197, 253, .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      transition: background 160ms ease-out, color 160ms ease-out;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero {
+      background:
+        radial-gradient(120% 130% at 0% 0%, rgba(124, 58, 237, .85) 0%, rgba(124, 58, 237, 0) 55%),
+        radial-gradient(110% 120% at 100% 0%, rgba(37, 99, 235, .80) 0%, rgba(37, 99, 235, 0) 55%),
+        linear-gradient(135deg, #1B1035 0%, #171A3A 50%, #0F1C3F 100%);
+      border-radius: 20px;
+      padding: 20px;
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .14);
+      color: #FFFFFF;
+    }
+    .hero-icon .glyph { width: 24px; height: 24px; }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .74);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, .12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+    }
+    .stat-val {
+      margin-top: 2px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .stat-val small {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .75);
+      margin-left: 2px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      background: rgba(255, 255, 255, .10);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .theme-btn:active { transform: scale(.97); }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #111214;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-btn:active { transform: scale(.97); }
+
+    /* ── 공통 상단 이동 메뉴 (index.html / optimize.html 동일 마크업·스타일) ── */
+    .site-nav {
+      display: flex;
+      gap: 6px;
+      align-self: flex-start;
+      max-width: 100%;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: var(--quiet);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 120ms ease-out, color 120ms ease-out;
+    }
+    .site-nav a:hover { color: var(--text); }
+    .site-nav a[aria-current="page"] {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .site-nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      padding-top: 4px;
+    }
+    .footer-note a {
+      color: inherit;
+      font-weight: 600;
+    }
+    .glyph {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+    #theme-icon [hidden] { display: none; }
+
+#gdc-guides{background:var(--card);color:var(--text);border-radius:20px;padding:16px;display:grid;gap:12px;min-width:0}
+#gdc-guides *{box-sizing:border-box}
+#gdc-guides h2,#gdc-guides h3,#gdc-guides p{margin:0}
+#gdc-guides h2{font-size:18px;letter-spacing:-.02em}
+#gdc-guides .gd-sub{color:var(--quiet);font-size:13px;line-height:1.55}
+#gdc-guides .gd-controls{display:flex;gap:8px;flex-wrap:wrap}
+#gdc-guides button,#gdc-guides input{font:inherit;min-height:44px;border:0;border-radius:12px;background:var(--fill);color:var(--text);padding:10px 14px}
+#gdc-guides button{cursor:pointer;font-weight:650}
+#gdc-guides button[aria-pressed=true]{background:var(--key);color:var(--on-key)}
+#gdc-guides :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#gdc-guides .gd-search{width:100%}
+#gdc-guides .gd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#gdc-guides .gd-item{background:var(--fill);border-radius:14px;padding:12px;min-width:0;overflow-wrap:anywhere}
+#gdc-guides summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gdc-guides summary::-webkit-details-marker{display:none}
+#gdc-guides summary::after{content:"+";color:var(--quiet);font-size:20px;flex:none}#gdc-guides details[open]>summary::after{content:"−"}
+#gdc-guides .gd-tag{font-size:11px;padding:4px 8px;display:inline-block;border-radius:100px;background:var(--blue-soft);color:var(--blue);font-weight:650;margin-bottom:5px}
+#gdc-guides .gd-body{display:grid;gap:10px;padding-top:8px;font-size:14px;line-height:1.6}
+#gdc-guides .gd-path,#gdc-guides .gd-caution{background:var(--card);border-radius:10px;padding:10px}
+#gdc-guides .gd-caution{color:var(--amber);background:var(--amber-soft)}
+#gdc-guides ol{margin:0;padding-left:21px}#gdc-guides li+li{margin-top:5px}
+#gdc-guides .gd-source{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
+#gdc-guides .gd-meter{background:var(--fill);border-radius:14px;padding:14px;display:grid;gap:10px}
+#gdc-guides .gd-meter h3{font-size:15px}
+#gdc-guides .gd-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#gdc-guides label{display:grid;gap:4px;font-size:13px;color:var(--quiet)}
+#gdc-guides .gd-values input{min-width:0;width:100%;background:var(--card)}
+#gdc-guides output{font-weight:700;min-height:24px;color:var(--text)}
+#gdc-guides [hidden]{display:none!important}
+@media(max-width:719px){#gdc-guides .gd-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="사이트 이동">
+      <a href="./index.html">게임 달력</a>
+      <a href="./optimize.html" aria-current="page">최적화 가이드</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title">
+          <span class="hero-icon" aria-hidden="true">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </span>
+          <div>
+            <h1>최적화 가이드</h1>
+            <p class="hero-sub">효율주의 · 게임·윈도우 최적화 공식 자료 정리</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <span class="hero-note">자료 확인 2026-12-26 · 공식 출처 14개</span>
+        <div class="hero-buttons">
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
+            <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g id="theme-icon-sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </g>
+              <g id="theme-icon-moon" hidden>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </g>
+            </svg>
+            <span id="theme-label">다크 모드</span>
+          </button>
+          <a class="hero-btn" href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">효율주의 유튜브</a>
+        </div>
+      </div>
+    </header>
+
+<section id="gdc-guides" aria-labelledby="gd-heading">
+  <h2 id="gd-heading">게임·윈도우 최적화</h2>
+  <p class="gd-sub">공식 자료를 바탕으로 정리한 설정 가이드. 실제 효과는 PC와 게임 버전에 따라 달라집니다.</p>
+  <div class="gd-controls" role="group" aria-label="가이드 종류">
+    <button type="button" data-gd-cat="all" aria-pressed="true">전체</button>
+    <button type="button" data-gd-cat="windows" aria-pressed="false">윈도우 11</button>
+    <button type="button" data-gd-cat="game" aria-pressed="false">게임별</button>
+  </div>
+  <input class="gd-search" type="search" placeholder="게임명·설정·키워드 검색" aria-label="최적화 가이드 검색">
+  <p class="gd-sub" data-gd-count aria-live="polite"></p>
+  <div class="gd-grid" data-gd-grid></div>
+  <p class="gd-sub" data-gd-empty hidden>해당 가이드가 없어요. 검색어를 바꿔 보세요.</p>
+  <noscript>가이드 검색 및 표시 기능은 JavaScript가 필요합니다.</noscript>
+  <section class="gd-meter" aria-labelledby="gd-meter-heading">
+    <h3 id="gd-meter-heading">내 PC 전후 성능 비교</h3>
+    <p class="gd-sub">같은 장면·해상도·설정에서 한 가지 항목만 바꿔 반복 측정한 평균 FPS를 입력하세요. 이 기능은 FPS를 예측하지 않습니다.</p>
+    <div class="gd-values">
+      <label>변경 전 평균 FPS<input type="number" min="0.01" max="10000" step="any" inputmode="decimal" data-gd-before placeholder="예: 60"></label>
+      <label>변경 후 평균 FPS<input type="number" min="0" max="10000" step="any" inputmode="decimal" data-gd-after placeholder="예: 66"></label>
+    </div>
+    <output data-gd-result aria-live="polite">측정값을 입력하면 변화율을 계산합니다.</output>
+    <p class="gd-sub">평균 FPS뿐 아니라 1% low, 프레임타임, 발열과 입력 응답성도 함께 확인하세요. 문제가 생기면 변경 전 설정으로 복원하세요.</p>
+  </section>
+</section>
+
+    <p class="footer-note">공식 자료를 바탕으로 정리한 설정 가이드 · 실제 효과는 PC와 게임 버전에 따라 달라집니다.<br><a href="./index.html">무료·초특가 게임 달력</a> · <a href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">효율주의 유튜브</a></p>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.getElementById("gdc-guides");
+  if (!root || root.dataset.gdReady) return;
+  root.dataset.gdReady = "1";
+  const GUIDES = [
+  {
+    "id": "game-mode",
+    "category": "windows",
+    "title": "게임 모드",
+    "tag": "기본 점검",
+    "path": "설정 › 게임 › 게임 모드",
+    "steps": [
+      "현재 상태를 확인하고 일반적으로 켜 둔다.",
+      "게임 중 업데이트 방해를 줄이는 데 도움이 될 수 있다."
+    ],
+    "caution": "모든 백그라운드 앱이 종료되거나 FPS가 상승하는 것은 아니다.",
+    "sources": [
+      {
+        "label": "Microsoft / Xbox 게임 모드",
+        "url": "https://support.xbox.com/en-IE/help/games-apps/game-setup-and-play/use-game-mode-gaming-on-pc"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "refresh",
+    "category": "windows",
+    "title": "모니터 주사율",
+    "tag": "기본 점검",
+    "path": "설정 › 시스템 › 디스플레이 › 고급 디스플레이",
+    "steps": [
+      "게임용 모니터를 선택한다.",
+      "지원하는 해상도와 원하는 주사율을 확인한다."
+    ],
+    "caution": "주사율 변경이 게임의 렌더링 FPS를 직접 높이는 것은 아니다. 이상이 있으면 원래 값으로 복원한다.",
+    "sources": [
+      {
+        "label": "Microsoft 주사율 안내",
+        "url": "https://support.microsoft.com/ko-kr/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "startup",
+    "category": "windows",
+    "title": "불필요한 시작 앱 정리",
+    "tag": "기본 점검",
+    "path": "설정 › 앱 › 시작 프로그램",
+    "steps": [
+      "자동 실행이 필요 없는, 용도를 아는 앱만 선택한다.",
+      "다음 부팅 후 백그라운드 사용량을 확인한다."
+    ],
+    "caution": "보안·드라이버·업무 필수 앱은 유지한다.",
+    "sources": [
+      {
+        "label": "Microsoft 시작 앱",
+        "url": "https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "windowed",
+    "category": "windows",
+    "title": "창 모드 최적화",
+    "tag": "조건부",
+    "path": "설정 › 시스템 › 디스플레이 › 그래픽 › 기본 설정",
+    "steps": [
+      "DX10·DX11 창 또는 테두리 없는 창 모드 게임에서 최적화 상태를 확인한다.",
+      "필요시 켜고 게임을 다시 실행해 비교한다."
+    ],
+    "caution": "Auto HDR가 켜져 있으면 함께 활성화될 수 있다. 호환 문제가 생기면 해당 게임 설정을 복원한다.",
+    "sources": [
+      {
+        "label": "Microsoft 창 게임 최적화",
+        "url": "https://support.microsoft.com/ko-kr/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "gpu",
+    "category": "windows",
+    "title": "게임별 고성능 GPU 지정",
+    "tag": "조건부",
+    "path": "설정 › 시스템 › 디스플레이 › 그래픽",
+    "steps": [
+      "내장·외장 GPU가 함께 있을 때 게임이 원하는 GPU로 실행되는지 확인한다.",
+      "필요한 경우 해당 게임 옵션에서 고성능 GPU를 선택하고 저장 후 다시 실행한다."
+    ],
+    "caution": "단일 GPU 또는 이미 올바른 GPU를 이용하는 PC에는 불필요하다. 노트북 전력 소비에 유의한다.",
+    "sources": [
+      {
+        "label": "Microsoft 그래픽 기본 설정",
+        "url": "https://support.microsoft.com/ko-kr/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "hags",
+    "category": "windows",
+    "title": "하드웨어 가속 GPU 예약(HAGS)",
+    "tag": "비교 테스트",
+    "path": "설정 › 시스템 › 디스플레이 › 그래픽 › 기본 그래픽 설정",
+    "steps": [
+      "옵션이 표시되는 지원 환경에서 현재 값을 기록한다.",
+      "켜짐·꺼짐을 각각 재부팅한 후 같은 게임 장면에서 비교한다."
+    ],
+    "caution": "일률적인 ON/OFF 권장 없음. 토글이 없으면 강제로 변경하지 않는다.",
+    "sources": [
+      {
+        "label": "Microsoft DirectX 개발자 설명",
+        "url": "https://devblogs.microsoft.com/directx/hardware-accelerated-gpu-scheduling/"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "power",
+    "category": "windows",
+    "title": "전원 모드",
+    "tag": "비교 테스트",
+    "path": "설정 › 시스템 › 전원 및 배터리 › 전원 모드",
+    "steps": [
+      "기본 균형 모드에서 먼저 플레이한다.",
+      "CPU 성능이 부족할 때만 전원 연결 후 최고 성능과 비교한다."
+    ],
+    "caution": "전력·발열·배터리 소모가 늘 수 있다. 차이가 없으면 기존 설정으로 복원.",
+    "sources": [
+      {
+        "label": "Microsoft PC 성능 팁",
+        "url": "https://support.microsoft.com/en-au/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "capture",
+    "category": "windows",
+    "title": "백그라운드 게임 녹화",
+    "tag": "조건부",
+    "path": "설정 › 게임 › 캡처",
+    "steps": [
+      "과거 장면을 자동 녹화하는 옵션(발생한 상황 기록 등)을 확인한다.",
+      "사용하지 않는 경우만 끄고 비교한다."
+    ],
+    "caution": "게임 바 자체와 백그라운드 녹화는 다른 기능이다. 이미 꺼져 있으면 변경할 것이 없다.",
+    "sources": [
+      {
+        "label": "Xbox 캡처 설정",
+        "url": "https://support.xbox.com/en-US/help/games-apps/game-setup-and-play/adjust-capture-settings-windows-10"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "security",
+    "category": "windows",
+    "title": "메모리 무결성 유지",
+    "tag": "보안 유지",
+    "path": "Windows 보안 › 장치 보안 › 코어 격리",
+    "steps": [
+      "보안 기능을 게임 성능만을 이유로 해제하지 않는다.",
+      "호환 문제가 있다면 먼저 제조사 드라이버 및 Windows 업데이트 안내를 확인한다."
+    ],
+    "caution": "성능 때문에 보안을 낮추는 동작, 레지스트리 강제 변경, 보안 예외 설정은 제공하지 않는다.",
+    "sources": [
+      {
+        "label": "Microsoft 장치 보안",
+        "url": "https://support.microsoft.com/en-us/windows/security/windows-security/device-security-in-the-windows-security-app"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "wild-hearts",
+    "category": "game",
+    "title": "WILD HEARTS · 와일드 하츠",
+    "tag": "설정 시작점",
+    "path": "게임 설정 › 디스플레이 및 그래픽",
+    "steps": [
+      "프레임 목표와 해상도를 정하고 그림자·반사 등 무거운 옵션부터 한 단계씩 비교한다.",
+      "지원되는 GPU와 게임 버전에 맞는 업스케일링 옵션을 비교한다.",
+      "텍스처는 VRAM 여유에 맞추고 프레임 제한을 안정적으로 유지할 수 있는 수준부터 조정한다."
+    ],
+    "caution": "과거 5.1/7.1채널 우회 방법은 패치 이후 불필요하다. 게임 버전과 실제 옵션을 확인한다.",
+    "sources": [
+      {
+        "label": "EA 공식 그래픽 설정",
+        "url": "https://www.frostbite.com/able/resources/wild-hearts/wild-hearts/pc/graphics"
+      },
+      {
+        "label": "EA PC 패치 안내",
+        "url": "https://www.ea.com/ea-play/news/wild-hearts-patch-tuesday-february-21-2023"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "hogwarts-legacy",
+    "category": "game",
+    "title": "Hogwarts Legacy · 호그와트 레거시",
+    "tag": "설정 시작점",
+    "path": "게임 설정 › 그래픽 옵션",
+    "steps": [
+      "게임 내 벤치마크로 초기 설정을 잡는다.",
+      "레이 트레이싱을 끈 기본 성능부터 확인하고 필요한 경우 품질을 조절한다.",
+      "업스케일링은 지원 옵션의 품질 모드부터 비교하며 프레임 생성은 기본 프레임이 안정된 뒤 확인한다."
+    ],
+    "caution": "레이 트레이싱 변경 시 게임 재시작이 필요할 수 있다. 프레임 생성 숫자와 입력 응답성은 구분한다.",
+    "sources": [
+      {
+        "label": "Portkey 공식 PC FAQ",
+        "url": "https://portkeygamessupport.wbgames.com/hc/en-us/articles/13674813438355-Hogwarts-Legacy-PC-Features-FAQ"
+      },
+      {
+        "label": "Portkey 프레임 생성 가이드",
+        "url": "https://portkeygamessupport.wbgames.com/hc/en-us/articles/56796054447635-Getting-the-Best-Results-from-Frame-Generation-in-Hogwarts-Legacy"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  },
+  {
+    "id": "metro-exodus",
+    "category": "game",
+    "title": "Metro Exodus · 메트로 엑소더스",
+    "tag": "에디션 확인",
+    "path": "게임 실행 전 › 일반판 / PC Enhanced Edition 확인",
+    "steps": [
+      "먼저 설치한 에디션을 확인한다.",
+      "Enhanced Edition은 레이 트레이싱 지원 GPU가 필요하므로 일반판과 동일한 설정이라고 가정하지 않는다.",
+      "지원되는 업스케일링·그래픽 품질을 한 단계씩 바꾸며 동일 장면에서 비교한다."
+    ],
+    "caution": "Enhanced Edition에서 레이 트레이싱을 끄라는 일반 최적화 조언은 적용하지 않는다.",
+    "sources": [
+      {
+        "label": "4A Games 기술 안내",
+        "url": "https://www.4a-games.com.mt/4a-dna/in-depth-technical-dive-into-metro-exodus-pc-enhanced-edition"
+      },
+      {
+        "label": "Steam 공식 상품 안내",
+        "url": "https://store.steampowered.com/app/412020/Metro_Exodus/"
+      }
+    ],
+    "verifiedAt": "2026-12-26",
+    "measurement": "실측 없음"
+  }
+];
+  const grid = root.querySelector("[data-gd-grid]");
+  const search = root.querySelector(".gd-search");
+  const norm = s => String(s).normalize("NFKC").toLowerCase().trim();
+  let category = "all";
+  const elem = (tag, value, cls) => {
+    const e = document.createElement(tag);
+    if(value != null) e.textContent = value;
+    if(cls) e.className = cls;
+    return e;
+  };
+  for (const g of GUIDES) {
+    const item = elem("details", null, "gd-item");
+    item.dataset.guideId = g.id;
+    const summary = elem("summary");
+    const heading = elem("span", g.title);
+    summary.append(heading);
+    const body = elem("div", null, "gd-body");
+    body.append(elem("span", g.tag, "gd-tag"),elem("div", g.path, "gd-path"));
+    const ol = elem("ol"); g.steps.forEach(s => ol.append(elem("li", s))); body.append(ol);
+    body.append(elem("div", g.caution, "gd-caution"));
+    const sources = elem("div");
+    for(const src of g.sources) {
+      const a = elem("a",src.label,"gd-source");
+      a.href = src.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      sources.append(a,document.createElement("br"));
+    }
+    body.append(sources,elem("p","자료 확인 "+g.verifiedAt+" · "+g.measurement,"gd-sub"));
+    item.append(summary,body); grid.append(item);
+  }
+  function filter() {
+    const terms = norm(search.value).split(/\s+/).filter(Boolean);
+    let total = 0;
+    GUIDES.forEach(g => {
+      const hay = norm([g.title,g.tag,g.path,...g.steps,g.caution].join(" "));
+      const match = (category==="all" || category===g.category) && terms.every(t=>hay.includes(t));
+      const card = grid.querySelector('[data-guide-id="'+g.id+'"]');
+      card.hidden = !match; if(match) total++;
+    });
+    root.querySelector("[data-gd-count]").textContent = total+"개 가이드";
+    root.querySelector("[data-gd-empty]").hidden = total!==0;
+  }
+  for (const b of root.querySelectorAll("[data-gd-cat]")) b.addEventListener("click", () => {
+    category=b.dataset.gdCat;
+    for (const btn of root.querySelectorAll("[data-gd-cat]")) btn.setAttribute("aria-pressed",String(btn===b));
+    filter();
+  });
+  search.addEventListener("input",filter);
+  const before = root.querySelector("[data-gd-before]");
+  const after = root.querySelector("[data-gd-after]");
+  const output = root.querySelector("[data-gd-result]");
+  function compare() {
+    const a = before.valueAsNumber, b = after.valueAsNumber;
+    if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<0||!before.validity.valid||!after.validity.valid){
+      output.textContent="유효한 변경 전·후 FPS를 입력하세요."; return;
+    }
+    const pct=(b-a)/a*100;
+    const rounded = Number(pct.toFixed(1));
+    output.textContent=(rounded>0?"+":"")+rounded.toFixed(1)+"% · "+a.toLocaleString("ko-KR")+" → "+b.toLocaleString("ko-KR")+" FPS (사용자 입력값)";
+  }
+  before.addEventListener("input",compare); after.addEventListener("input",compare);
+  filter();
+})();
+</script>
+
+  <script>
+    (function () {
+      "use strict";
+      var SUN = "theme-icon-sun";
+      var MOON = "theme-icon-moon";
+      var toggle = document.getElementById("theme-toggle");
+      var label = document.getElementById("theme-label");
+      if (!toggle || !label) return;
+
+      function effectiveTheme() {
+        var explicit = document.documentElement.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function applyThemeLabel() {
+        var isDark = effectiveTheme() === "dark";
+        var sun = document.getElementById(SUN);
+        var moon = document.getElementById(MOON);
+        if (sun) sun.toggleAttribute("hidden", isDark);
+        if (moon) moon.toggleAttribute("hidden", !isDark);
+        label.textContent = isDark ? "라이트 모드" : "다크 모드";
+      }
+
+      toggle.addEventListener("click", function () {
+        var next = effectiveTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("gdc_theme", next); } catch (e) {}
+        applyThemeLabel();
+      });
+
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function () { applyThemeLabel(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+
+      applyThemeLabel();
+    })();
+  </script>
+</body>
+</html>
