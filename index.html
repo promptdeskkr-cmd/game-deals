@@ -703,7 +703,7 @@
         </div>
       </div>
       <div class="hero-actions">
-        <span class="hero-note">기준: 2026-12-24 10:00 KST 확인</span>
+        <span class="hero-note">기준: 2026-12-25 08:27 KST 확인</span>
         <div class="hero-buttons">
           <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
             <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
@@ -2252,7 +2252,7 @@
       return "amber";
     }
 
-    /* 필터 상태: gdc_filter(칩 탭) · gdc_platform(플랫폼, 독립 저장) · 구버전 gdc_filter 하위 호환 */
+    /* 필터 상태(5종 완전 독립 · 논리 AND): gdc_filter(칩 탭) · gdc_platform · gdc_price · gdc_genre · gdc_search */
     let currentFilter = "all";
     let platformFilter = "all";
     let priceFilter = "all";
@@ -2276,6 +2276,8 @@
       if (["all", "free", "under5000", "under10000", "ultra"].includes(pf)) priceFilter = pf;
       const gf = ssGet("gdc_genre") || "all";
       genreFilter = gf;
+      const sq = ssGet("gdc_search");
+      if (sq) searchTerm = sq;
     })();
 
     /* 할인 예정 일정: 공식 발표로 확인된 일정만 여기에 추가한다. 지어낸 날짜는 넣지 않는다.
@@ -2476,6 +2478,7 @@
       ssSet("gdc_platform", "all");
       ssSet("gdc_price", "all");
       ssSet("gdc_genre", "all");
+      ssSet("gdc_search", "");
       syncControls();
       render();
     }
@@ -2666,8 +2669,6 @@
       document.getElementById("platform-filter").addEventListener("change", e => {
         platformFilter = e.target.value;
         ssSet("gdc_platform", platformFilter);
-        if (platformFilter !== "all") currentFilter = "all";
-        ssSet("gdc_filter", currentFilter);
         syncControls();
         render();
       });
@@ -2685,6 +2686,7 @@
       });
       document.getElementById("search-input").addEventListener("input", e => {
         searchTerm = e.target.value;
+        ssSet("gdc_search", searchTerm);
         render();
       });
 
