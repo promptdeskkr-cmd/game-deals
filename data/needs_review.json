@@ -418,5 +418,96 @@
     "state": "partial",
     "first_seen": "2026-12-25T19:04:18+00:00",
     "parser_version": "1.1"
+  },
+  "deal:deathloop": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "DEATHLOOP",
+    "url": "https://store.epicgames.com/ko/p/deathloop",
+    "state": "manual",
+    "first_seen": "2026-12-25T23:24:02+00:00"
+  },
+  "steam:1252330": {
+    "reason": "OS or architecture ambiguous",
+    "title": "DEATHLOOP (스팀 비교)",
+    "url": "https://store.steampowered.com/app/1252330/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:04+00:00"
+  },
+  "deal:civilization-vi": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Sid Meier's Civilization VI (문명 VI)",
+    "url": "https://store.epicgames.com/ko/p/sid-meiers-civilization-vi",
+    "state": "manual",
+    "first_seen": "2026-12-25T23:24:04+00:00"
+  },
+  "deal:riders-republic": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Riders Republic (라이더스 리퍼블릭)",
+    "url": "https://store.epicgames.com/ko/p/riders-republic",
+    "state": "manual",
+    "first_seen": "2026-12-25T23:24:04+00:00"
+  },
+  "steam:356190": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Middle-earth: Shadow of War (섀도우 오브 워)",
+    "url": "https://store.steampowered.com/app/356190/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:07+00:00"
+  },
+  "steam:257510": {
+    "reason": "OS or architecture ambiguous",
+    "title": "The Talos Principle (탈로스 원칙)",
+    "url": "https://store.steampowered.com/app/257510/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:09+00:00"
+  },
+  "steam:555220": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Detention (귀교)",
+    "url": "https://store.steampowered.com/app/555220/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:11+00:00"
+  },
+  "steam:206440": {
+    "reason": "missing core Windows fields",
+    "title": "To the Moon (투 더 문)",
+    "url": "https://store.steampowered.com/app/206440/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:13+00:00"
+  },
+  "steam:801480": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Agent A: A puzzle in disguise",
+    "url": "https://store.steampowered.com/app/801480/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:15+00:00"
+  },
+  "steam:609320": {
+    "reason": "OS or architecture ambiguous",
+    "title": "FAR: Lone Sails",
+    "url": "https://store.steampowered.com/app/609320/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:17+00:00"
+  },
+  "steam:35720": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Trine 2: Complete Story",
+    "url": "https://store.steampowered.com/app/35720/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:19+00:00"
+  },
+  "steam:557340": {
+    "reason": "OS or architecture ambiguous",
+    "title": "My Friend Pedro",
+    "url": "https://store.steampowered.com/app/557340/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:21+00:00"
+  },
+  "steam:1062160": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Poly Bridge 2",
+    "url": "https://store.steampowered.com/app/1062160/",
+    "state": "partial",
+    "first_seen": "2026-12-25T23:24:24+00:00"
   }
 }

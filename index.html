@@ -711,7 +711,7 @@
         </div>
       </div>
       <div class="hero-actions">
-        <span class="hero-note">기준: 2026-12-25 08:27 KST 확인</span>
+        <span class="hero-note">기준: 2026-12-26 08:25 KST 확인</span>
         <div class="hero-buttons">
           <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
             <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
@@ -812,13 +812,321 @@
   <script src="./web/diagnosis-link.js"></script>
   <script>
     const EVENTS = [
-      { id: "epic-m9", title: "에픽 미스터리 무료 9탄(Sea of Stars: Sunset Edition) 마감 · 10탄 공개", date: "2026-12-26T01:00:00+09:00", label: "12월 26일 (토) 01:00" },
+      { id: "epic-m10", title: "에픽 무료 DEATHLOOP 마감 · 다음 무료 게임 공개", date: "2026-12-27T01:00:00+09:00", label: "12월 27일 (일) 01:00" },
       { id: "ff7r", title: "FF7 리메이크 인터그레이드 할인 마감", date: "2027-01-01T01:00:00+09:00", label: "1월 1일 (금) 01:00" },
       { id: "steam-winter", title: "스팀 겨울 할인 · 무료 DLC 마감", date: "2027-01-05T03:00:00+09:00", label: "1월 5일 (화) 03:00" },
       { id: "epic-holiday", title: "에픽 홀리데이 세일 마감", date: "2027-01-08T01:00:00+09:00", label: "1월 8일 (금) 01:00" }
     ];
 
     const DEALS = [
+      {
+        "id": "deathloop",
+        "title": "DEATHLOOP",
+        "store": "epic",
+        "type": "free",
+        "discount": "-100%",
+        "origPrice": "₩67,000",
+        "nowPrice": "무료",
+        "rating": "Epic 4.3 · OC 91%",
+        "verdict": "지금 사기 추천",
+        "note": "한국어 텍스트 · 청소년이용불가 · 에픽 무료 배포(한국 페이지 '받기' 노출)",
+        "deadline": "2026-12-27T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/deathloop",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 0,
+            "store": "epic"
+          }
+        ]
+      },
+      {
+        "id": "deathloop-steam",
+        "title": "DEATHLOOP (스팀 비교)",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩67,000",
+        "nowPrice": "₩13,400",
+        "rating": "스팀 최근 81% · MC 87",
+        "verdict": "보류·거르기",
+        "note": "에픽에서 무료 배포 중(12/27 01:00까지)이라 스팀 구매는 패스 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/1252330/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 13400,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "civilization-vi",
+        "title": "Sid Meier's Civilization VI (문명 VI)",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩65,000",
+        "nowPrice": "₩6,500",
+        "rating": "Epic 4.7 · OC 92%",
+        "verdict": "지금 사기 추천",
+        "note": "기본 게임 · 한국어 지원 · 에픽·스팀 동일 가격 · 12/18 이력",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/sid-meiers-civilization-vi",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 6500,
+            "store": "epic"
+          }
+        ]
+      },
+      {
+        "id": "riders-republic",
+        "title": "Riders Republic (라이더스 리퍼블릭)",
+        "store": "epic",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩45,500",
+        "nowPrice": "₩4,550",
+        "rating": "Epic 4.7 · OC 73%",
+        "verdict": "취향 타면 추천",
+        "note": "한국어 미지원 · 오픈월드 스포츠 · 12/21(-80%) 대비 할인 확대",
+        "deadline": "2027-01-08T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/riders-republic",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 4550,
+            "store": "epic"
+          }
+        ]
+      },
+      {
+        "id": "shadow-of-war",
+        "title": "Middle-earth: Shadow of War (섀도우 오브 워)",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩53,000",
+        "nowPrice": "₩5,300",
+        "rating": "스팀 한국어 75% · 최근 89%",
+        "verdict": "지금 사기 추천",
+        "note": "대체로 긍정적(한국어 1,362개) · 액션 RPG · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/356190/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 5300,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "talos-principle",
+        "title": "The Talos Principle (탈로스 원칙)",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-85%",
+        "origPrice": "₩32,000",
+        "nowPrice": "₩4,800",
+        "rating": "스팀 한국어 85% · MC 85",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 1인칭 퍼즐 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/257510/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 4800,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "detention",
+        "title": "Detention (귀교)",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩13,000",
+        "nowPrice": "₩2,600",
+        "rating": "스팀 한국어 96%",
+        "verdict": "지금 사기 추천",
+        "note": "압도적으로 긍정적 · 공포 퍼즐 어드벤처 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/555220/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 2600,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "to-the-moon",
+        "title": "To the Moon (투 더 문)",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩10,800",
+        "nowPrice": "₩2,160",
+        "rating": "스팀 한국어 89%",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 스토리 RPG · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/206440/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 2160,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "agent-a",
+        "title": "Agent A: A puzzle in disguise",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-94%",
+        "origPrice": "₩20,500",
+        "nowPrice": "₩1,230",
+        "rating": "스팀 한국어 90%",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 퍼즐 어드벤처 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/801480/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 1230,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "far-lone-sails",
+        "title": "FAR: Lone Sails",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩15,500",
+        "nowPrice": "₩1,550",
+        "rating": "스팀 한국어 89% · MC 80",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 포스트 아포칼립스 퍼즐 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/609320/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 1550,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "trine-2",
+        "title": "Trine 2: Complete Story",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩21,000",
+        "nowPrice": "₩2,100",
+        "rating": "스팀 한국어 90% · MC 84",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 협동 퍼즐 플랫폼 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/35720/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 2100,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "my-friend-pedro",
+        "title": "My Friend Pedro",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩21,500",
+        "nowPrice": "₩4,300",
+        "rating": "스팀 한국어 93% · MC 81",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 2D 액션 슈터 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/557340/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 4300,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "poly-bridge-2",
+        "title": "Poly Bridge 2",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩15,500",
+        "nowPrice": "₩3,100",
+        "rating": "스팀 한국어 93%",
+        "verdict": "지금 사기 추천",
+        "note": "매우 긍정적 · 다리 건설 퍼즐 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/1062160/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 3100,
+            "store": "steam"
+          }
+        ]
+      },
+      {
+        "id": "impostor-factory",
+        "title": "Impostor Factory",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-80%",
+        "origPrice": "₩11,000",
+        "nowPrice": "₩2,200",
+        "rating": "스팀 한국어 95% · MC 80",
+        "verdict": "지금 사기 추천",
+        "note": "압도적으로 긍정적 · 스토리 어드벤처 · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/1182620/",
+        "added": "12/26",
+        "priceHistory": [
+          {
+            "date": "2026-12-26",
+            "price": 2200,
+            "store": "steam"
+          }
+        ]
+      },
       {
         "id": "sea-of-stars-sunset",
         "title": "Sea of Stars: Sunset Edition",
@@ -860,6 +1168,11 @@
             "date": "2026-12-25",
             "price": 7980,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 7980,
+            "store": "epic"
           }
         ]
       },
@@ -880,6 +1193,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 3040,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 3040,
             "store": "epic"
           }
@@ -904,6 +1222,11 @@
             "date": "2026-12-25",
             "price": 3200,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 3200,
+            "store": "steam"
           }
         ]
       },
@@ -924,6 +1247,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 8800,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 8800,
             "store": "steam"
           }
@@ -970,6 +1298,11 @@
             "date": "2026-12-25",
             "price": 3600,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 3600,
+            "store": "epic"
           }
         ]
       },
@@ -990,6 +1323,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 4550,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 4550,
             "store": "epic"
           }
@@ -1014,6 +1352,11 @@
             "date": "2026-12-25",
             "price": 7700,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 7700,
+            "store": "epic"
           }
         ]
       },
@@ -1034,6 +1377,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 3850,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 3850,
             "store": "epic"
           }
@@ -1058,6 +1406,11 @@
             "date": "2026-12-25",
             "price": 2750,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 2750,
+            "store": "epic"
           }
         ]
       },
@@ -1078,6 +1431,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 3890,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 3890,
             "store": "steam"
           }
@@ -1102,6 +1460,11 @@
             "date": "2026-12-25",
             "price": 2200,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 2200,
+            "store": "steam"
           }
         ]
       },
@@ -1122,6 +1485,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 7200,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 7200,
             "store": "steam"
           }
@@ -1146,6 +1514,11 @@
             "date": "2026-12-25",
             "price": 4200,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 4200,
+            "store": "steam"
           }
         ]
       },
@@ -1168,6 +1541,11 @@
             "date": "2026-12-25",
             "price": 1650,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 1650,
+            "store": "steam"
           }
         ]
       },
@@ -1188,6 +1566,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 990,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 990,
             "store": "steam"
           }
@@ -1234,6 +1617,11 @@
             "date": "2026-12-25",
             "price": 3300,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 3300,
+            "store": "epic"
           }
         ]
       },
@@ -1254,6 +1642,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 1500,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 1500,
             "store": "epic"
           }
@@ -1278,6 +1671,11 @@
             "date": "2026-12-25",
             "price": 6600,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 6600,
+            "store": "epic"
           }
         ]
       },
@@ -1298,6 +1696,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 10470,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 10470,
             "store": "epic"
           }
@@ -1322,6 +1725,11 @@
             "date": "2026-12-25",
             "price": 8960,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 8960,
+            "store": "epic"
           }
         ]
       },
@@ -1342,6 +1750,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 4400,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 4400,
             "store": "steam"
           }
@@ -1366,6 +1779,11 @@
             "date": "2026-12-25",
             "price": 3070,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 3070,
+            "store": "steam"
           }
         ]
       },
@@ -1386,6 +1804,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 2600,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 2600,
             "store": "steam"
           }
@@ -1410,6 +1833,11 @@
             "date": "2026-12-25",
             "price": 2050,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 2050,
+            "store": "steam"
           }
         ]
       },
@@ -1430,6 +1858,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 4200,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 4200,
             "store": "steam"
           }
@@ -1454,6 +1887,11 @@
             "date": "2026-12-25",
             "price": 4300,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 4300,
+            "store": "steam"
           }
         ]
       },
@@ -1474,6 +1912,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 4700,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 4700,
             "store": "epic"
           }
@@ -1498,6 +1941,11 @@
             "date": "2026-12-25",
             "price": 1270,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 1270,
+            "store": "epic"
           }
         ]
       },
@@ -1520,6 +1968,11 @@
             "date": "2026-12-25",
             "price": 3150,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 3150,
+            "store": "epic"
           }
         ]
       },
@@ -1540,6 +1993,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 3990,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 3990,
             "store": "epic"
           }
@@ -1588,6 +2046,11 @@
             "date": "2026-12-25",
             "price": 0,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 0,
+            "store": "steam"
           }
         ]
       },
@@ -1608,6 +2071,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 6600,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 6600,
             "store": "epic"
           }
@@ -1632,6 +2100,11 @@
             "date": "2026-12-25",
             "price": 5990,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 5990,
+            "store": "epic"
           }
         ]
       },
@@ -1652,6 +2125,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 5900,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 5900,
             "store": "epic"
           }
@@ -1676,6 +2154,11 @@
             "date": "2026-12-25",
             "price": 4440,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 4440,
+            "store": "epic"
           }
         ]
       },
@@ -1696,6 +2179,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 2540,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 2540,
             "store": "epic"
           }
@@ -1720,6 +2208,11 @@
             "date": "2026-12-25",
             "price": 2200,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 2200,
+            "store": "steam"
           }
         ]
       },
@@ -1740,6 +2233,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 2050,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 2050,
             "store": "steam"
           }
@@ -1764,6 +2262,11 @@
             "date": "2026-12-25",
             "price": 3300,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 3300,
+            "store": "steam"
           }
         ]
       },
@@ -1784,6 +2287,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 3300,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 3300,
             "store": "steam"
           }
@@ -1808,6 +2316,11 @@
             "date": "2026-12-25",
             "price": 2500,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 2500,
+            "store": "steam"
           }
         ]
       },
@@ -1828,6 +2341,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 900,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 900,
             "store": "steam"
           }
@@ -1852,6 +2370,11 @@
             "date": "2026-12-25",
             "price": 6500,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 6500,
+            "store": "epic"
           }
         ]
       },
@@ -1872,6 +2395,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 3300,
+            "store": "epic"
+          },
+          {
+            "date": "2026-12-26",
             "price": 3300,
             "store": "epic"
           }
@@ -1896,6 +2424,11 @@
             "date": "2026-12-25",
             "price": 5300,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 5300,
+            "store": "steam"
           }
         ]
       },
@@ -1916,6 +2449,11 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": 2100,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
             "price": 2100,
             "store": "steam"
           }
@@ -1940,6 +2478,11 @@
             "date": "2026-12-25",
             "price": 4550,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 4550,
+            "store": "steam"
           }
         ]
       },
@@ -1962,6 +2505,11 @@
             "date": "2026-12-25",
             "price": 2990,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-26",
+            "price": 2990,
+            "store": "steam"
           }
         ]
       },
@@ -1982,6 +2530,12 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": null,
+            "store": "steam",
+            "text": "US$2.99"
+          },
+          {
+            "date": "2026-12-26",
             "price": null,
             "store": "steam",
             "text": "US$2.99"
@@ -2008,6 +2562,12 @@
             "price": null,
             "store": "steam",
             "text": "US$2.49"
+          },
+          {
+            "date": "2026-12-26",
+            "price": null,
+            "store": "steam",
+            "text": "US$2.49"
           }
         ]
       },
@@ -2031,6 +2591,12 @@
             "price": null,
             "store": "steam",
             "text": "US$2.49"
+          },
+          {
+            "date": "2026-12-26",
+            "price": null,
+            "store": "steam",
+            "text": "US$2.49"
           }
         ]
       },
@@ -2051,6 +2617,12 @@
         "priceHistory": [
           {
             "date": "2026-12-25",
+            "price": null,
+            "store": "steam",
+            "text": "US$0.99"
+          },
+          {
+            "date": "2026-12-26",
             "price": null,
             "store": "steam",
             "text": "US$0.99"

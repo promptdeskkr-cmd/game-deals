@@ -1182,5 +1182,444 @@
       }
     },
     "checked_at": "2026-12-26T04:01:00+09:00"
+  },
+  {
+    "id": "steam-1252330",
+    "name": "DEATHLOOP",
+    "url": "https://store.steampowered.com/app/1252330/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "64 bit Windows 10 version 1909 or higher",
+          "processor": "Intel Core i5-8400 @ 2.80GHz or AMD Ryzen 5 1600",
+          "memory": "12 GB RAM",
+          "graphics": "Nvidia GTX 1060 (6GB) or AMD Radeon RX 580 (8GB)",
+          "directx": "Version 12",
+          "storage": "30 GB available space"
+        },
+        "ram_mb": 12288,
+        "storage_mb": 30000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "64 bit Windows 10 version 1909 or higher",
+          "processor": "Intel Core i7-9700K @ 3.60GHz or AMD Ryzen 7 2700X",
+          "memory": "16 GB RAM",
+          "graphics": "Nvidia RTX 2060 (6GB) or AMD Radeon RX 5700 (8GB)",
+          "directx": "Version 12",
+          "network": "Broadband Internet connection",
+          "storage": "30 GB available space"
+        },
+        "ram_mb": 16384,
+        "storage_mb": 30000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:04+00:00"
+  },
+  {
+    "id": "steam-356190",
+    "name": "Middle-earth™: Shadow of War™",
+    "url": "https://store.steampowered.com/app/356190/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 SP1 with Platform Update",
+          "processor": "AMD FX-4350, 4.2 GHz / Intel Core i5-2300, 2.80 GHz",
+          "memory": "6 GB RAM",
+          "graphics": "AMD HD 7870, 2 GB / NVIDIA GTX 660, 2 GB",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "70 GB available space",
+          "notes": "X64 required"
+        },
+        "ram_mb": 6144,
+        "storage_mb": 70000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10 Creators Update",
+          "processor": "AMD FX-8350, 4.0 GHz / Intel Core i7-3770, 3.4 GHz",
+          "memory": "12 GB RAM",
+          "graphics": "AMD RX 480, 4 GB or RX580, 4GB / NVIDIA GTX 970, 4GB or GTX1060, 6GB",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "70 GB available space",
+          "notes": "X64 required"
+        },
+        "ram_mb": 12288,
+        "storage_mb": 70000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": [
+          {
+            "id": "rx480",
+            "vram": 4
+          },
+          {
+            "id": "rx580",
+            "vram": 4
+          },
+          {
+            "id": "gtx970",
+            "vram": 4
+          },
+          {
+            "id": "gtx1060-6",
+            "vram": 6
+          }
+        ],
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:07+00:00"
+  },
+  {
+    "id": "steam-257510",
+    "name": "The Talos Principle",
+    "url": "https://store.steampowered.com/app/257510/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "Dual-core 2.0 GHz",
+          "memory": "2 GB RAM",
+          "graphics": "DirectX 11 class GPU with 1GB VRAM (nVidia GeForce 480 GTX, AMD Radeon HD 5870)",
+          "directx": "Version 9.0c",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7 64-bit",
+          "processor": "Quad-core 3.0 GHz",
+          "memory": "4 GB RAM",
+          "graphics": "AMD RX 480 or NVIDIA GTX 970",
+          "directx": "Version 9.0c",
+          "storage": "8 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": [
+          {
+            "id": "rx480",
+            "vram": null
+          },
+          {
+            "id": "gtx970",
+            "vram": null
+          }
+        ],
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:09+00:00"
+  },
+  {
+    "id": "steam-555220",
+    "name": "Detention",
+    "url": "https://store.steampowered.com/app/555220/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7/8/10",
+          "processor": "Intel(R) Core(TM)2 Duo 2.4, AMD Athlon(TM) X2 2.8 Ghz",
+          "memory": "4 GB RAM",
+          "graphics": "Geforce 9600 GS, Radeon HD4000",
+          "directx": "Version 9.0c",
+          "storage": "3 GB available space",
+          "sound": "DirectX compatible"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 3000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7/8/10",
+          "processor": "Intel(R) Core(TM)2 Quad 2.7 Ghz, AMD Phenom(TM)II X4 3 Ghz",
+          "memory": "8 GB RAM",
+          "graphics": "GeForce GTX 260, Radeon HD 5770",
+          "directx": "Version 9.0c",
+          "storage": "3 GB available space",
+          "sound": "DirectX compatible"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 3000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:11+00:00"
+  },
+  {
+    "id": "steam-206440",
+    "name": "To the Moon",
+    "url": "https://store.steampowered.com/app/206440/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 98, XP, Vista, 7, 8, 10, 11",
+          "processor": "Intel Pentium III 800 MHz",
+          "memory": "512 MB RAM",
+          "graphics": "1024x768 High Color +",
+          "directx": "9.0"
+        },
+        "ram_mb": 512,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-25T23:24:13+00:00"
+  },
+  {
+    "id": "steam-801480",
+    "name": "Agent A: A puzzle in disguise",
+    "url": "https://store.steampowered.com/app/801480/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 64-bit",
+          "processor": "Intel i3 2.0 GHz",
+          "memory": "2 GB RAM",
+          "graphics": "1GB Shader Model 3.0 Compatible (DirectX 9.0c)",
+          "directx": "Version 9.0c",
+          "storage": "1 GB available space",
+          "sound": "DirectX 9.0 Compatible"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {},
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "Recommended: Requires a 64-bit processor and operating system",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-25T23:24:15+00:00"
+  },
+  {
+    "id": "steam-609320",
+    "name": "FAR: Lone Sails",
+    "url": "https://store.steampowered.com/app/609320/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7+ (64-bit OS required)",
+          "processor": "Intel Core 2 Quad Q6600 @ 2.4 GHz, AMD FX 8120 @ 3.1 GHz",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA GTX 460 / 650m, AMD Radeon HD6570",
+          "directx": "Version 11",
+          "storage": "3 GB available space",
+          "notes": "Not recommended for Intel HD Graphics cards."
+        },
+        "ram_mb": 4096,
+        "storage_mb": 3000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7+ (64-bit OS required)",
+          "processor": "Intel i7 920 @ 2.7 GHz, AMD Phenom II 945 @ 3.0 GHz",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA GTX 680, AMD Radeon R9-280X",
+          "directx": "Version 11",
+          "storage": "3 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 3000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:17+00:00"
+  },
+  {
+    "id": "steam-35720",
+    "name": "Trine 2: Complete Story",
+    "url": "https://store.steampowered.com/app/35720/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 10 or later",
+          "processor": "2.0 GHz dual-core",
+          "memory": "1 GB RAM",
+          "storage": "4.5 GB available space",
+          "graphics": "ATi Radeon HD 2400 or NVIDIA GeForce 7600 or better, with Shader Model 3.0 support. Does not run on the Intel graphics solutions used in 2004-2009; runs on Intel HD Graphics 3000 or better (2010 onwards).",
+          "directx": "Version 9.0c",
+          "sound": "DirectX 9.0c compatible sound card Note: Your purchase includes the macOS and Linux versions at no extra cost."
+        },
+        "ram_mb": 1024,
+        "storage_mb": 4500,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:19+00:00"
+  },
+  {
+    "id": "steam-557340",
+    "name": "My Friend Pedro",
+    "url": "https://store.steampowered.com/app/557340/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7, 8, 8.1, 10 x64",
+          "processor": "Intel Core i3-530 (2 * 2930) or equivalent",
+          "memory": "4 GB RAM",
+          "graphics": "GeForce GT 440 (1024 MB)",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7, 8, 8.1, 10 x64",
+          "processor": "Intel Core i3-4160 (2 * 3600) or equivalent",
+          "memory": "4 GB RAM",
+          "graphics": "GeForce GTX 760 (2048 MB)",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:21+00:00"
+  },
+  {
+    "id": "steam-1062160",
+    "name": "Poly Bridge 2",
+    "url": "https://store.steampowered.com/app/1062160/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "10",
+          "processor": "64-bit",
+          "memory": "4 GB RAM",
+          "graphics": "3D Capable Graphics Card",
+          "directx": "Version 10",
+          "storage": "500 MB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 500,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-25T23:24:24+00:00"
   }
 ]
