@@ -490,6 +490,145 @@
       height: 16px;
       flex: 0 0 auto;
     }
+
+    /* ── 확장 기능 (검색·필터·찜/수령·가격 이력·상세 모달) ── */
+    .dday.ended { background: var(--fill); color: var(--faint); }
+    .badge.ultra { background: var(--red-soft); color: var(--red); }
+    .badge.under5k { background: var(--green-soft); color: var(--green); }
+    .badge.claimed { background: var(--green-soft); color: var(--green); }
+    .badge.saved { background: var(--amber-soft); color: var(--amber); }
+    .badge.ended { background: var(--fill); color: var(--quiet); box-shadow: inset 0 0 0 1px var(--faint); }
+    .badge.muted { background: var(--fill); color: var(--quiet); }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--quiet); }
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background-color: var(--fill);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A9099' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 34px 0 12px;
+      cursor: pointer;
+    }
+    .select:focus { outline: none; box-shadow: 0 0 0 2px var(--key); }
+    .filter-hint { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+    .deal { cursor: pointer; }
+    .deal:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .deal.is-expired { opacity: .78; }
+    .deal.is-claimed { box-shadow: inset 0 0 0 1px var(--green); }
+    .history-note { font-size: 12px; line-height: 1.45; color: var(--quiet); }
+    .deal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; }
+    .deal-actions .store-link { margin-left: auto; }
+    .toggle-btn .glyph { width: 15px; height: 15px; }
+    .expired-box { background: var(--card); border-radius: 20px; padding: 0 16px; }
+    .expired-box[hidden] { display: none; }
+    .expired-box summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .expired-box summary::-webkit-details-marker { display: none; }
+    .expired-box summary .section-meta { font-weight: 500; }
+    .expired-box[open] summary { border-bottom: 1px solid var(--fill); margin-bottom: 12px; }
+    .expired-box .deals { padding-bottom: 16px; }
+    .upcoming-empty { background: var(--fill); border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+    .upcoming-empty strong { color: var(--text); }
+    .upcoming-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 720px) { .upcoming-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .upcoming-item { background: var(--fill); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .upcoming-title { font-size: 14px; font-weight: 700; }
+    .upcoming-meta { font-size: 12px; color: var(--quiet); }
+    .upcoming-item a { color: inherit; font-size: 12px; font-weight: 600; }
+    .empty .chip { margin-top: 10px; }
+    body.modal-open { overflow: hidden; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(12, 14, 18, .58);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 20px; } }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 640px) { .modal { border-radius: 20px; padding-bottom: 18px; } }
+    #detail-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .modal-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+    .modal-sub { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--quiet); }
+    .modal-close {
+      appearance: none;
+      border: 0;
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-close .glyph { width: 18px; height: 18px; }
+    .detail-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .detail-price .price-now { font-size: 24px; }
+    .detail-price .discount { font-size: 16px; }
+    .detail-countdown { font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--text); }
+    .detail-countdown.urgent { color: var(--red); }
+    .detail-countdown.soon { color: var(--amber); }
+    .detail-countdown.ended { color: var(--quiet); }
+    .info-list { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 13px; line-height: 1.5; }
+    .info-list dt { color: var(--quiet); font-weight: 600; white-space: nowrap; }
+    .info-list dd { margin: 0; min-width: 0; }
+    .detail-section h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+    .history-box { background: var(--fill); border-radius: 12px; overflow: hidden; }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .history-table th, .history-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--card); }
+    .history-table th { font-size: 12px; color: var(--quiet); font-weight: 600; }
+    .history-table td:last-child, .history-table th:last-child { text-align: right; }
+    .history-box .history-table tr:last-child td { border-bottom: 0; }
+    .detail-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .detail-actions .toggle-btn, .detail-actions .store-link { flex: 1 1 auto; justify-content: center; }
+    .store-link.primary { background: var(--key); color: var(--on-key); }
   </style>
 </head>
 <body>
@@ -522,8 +661,8 @@
           <div class="stat-val" id="stat-urgent">0<small>개</small></div>
         </div>
         <div class="stat">
-          <div class="stat-label">찜·수령 체크</div>
-          <div class="stat-val" id="stat-saved">0<small>개</small></div>
+          <div class="stat-label">찜 · 수령 완료</div>
+          <div class="stat-val" id="stat-saved">0<small>찜</small> 0<small>수령</small></div>
         </div>
       </div>
       <div class="hero-actions">
@@ -551,28 +690,78 @@
       <div class="calendar-list" id="calendar-list"></div>
     </section>
 
+    <section class="card" id="upcoming-section">
+      <div class="section-head">
+        <h2>할인 예정 일정</h2>
+        <span class="section-meta">공식 발표분만</span>
+      </div>
+      <div id="upcoming-list"></div>
+    </section>
+
     <section class="card">
       <div class="section-head">
         <h2>할인·무료 목록</h2>
         <span class="section-meta" id="list-count">0개</span>
       </div>
-      <div class="chips" id="filter-chips">
+      <div class="chips" id="filter-chips" aria-label="빠른 필터">
         <button class="chip active" type="button" data-filter="all">전체</button>
-        <button class="chip" type="button" data-filter="free">무료</button>
-        <button class="chip" type="button" data-filter="epic">에픽</button>
-        <button class="chip" type="button" data-filter="steam">스팀</button>
-        <button class="chip" type="button" data-filter="gog">GOG</button>
-        <button class="chip" type="button" data-filter="kr">다겜·스토브</button>
+        <button class="chip" type="button" data-filter="free">무료 영구소장</button>
+        <button class="chip" type="button" data-filter="ultra">초특가 80%+</button>
+        <button class="chip" type="button" data-filter="under5k">5,000원 이하</button>
         <button class="chip" type="button" data-filter="urgent">마감 임박</button>
-        <button class="chip" type="button" data-filter="saved">찜·수령</button>
+        <button class="chip" type="button" data-filter="saved">찜한 게임</button>
+        <button class="chip" type="button" data-filter="claimed">수령 완료</button>
       </div>
       <div class="search-row">
-        <input id="search-input" class="search" type="search" placeholder="게임명, 장르, 판정으로 검색">
+        <input id="search-input" class="search" type="search" placeholder="게임명·스토어·노트 검색 (예: 스팀, FPS, 무료)" aria-label="게임 검색">
       </div>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="platform-filter">플랫폼</label>
+          <select id="platform-filter" class="select">
+            <option value="all">전체 플랫폼</option>
+            <option value="epic">Epic</option>
+            <option value="steam">Steam</option>
+            <option value="gog">GOG</option>
+            <option value="direct">스토브·다이렉트게임즈</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="price-filter">가격대</label>
+          <select id="price-filter" class="select">
+            <option value="all">전체 가격</option>
+            <option value="free">무료</option>
+            <option value="under5000">5,000원 이하 (유료)</option>
+            <option value="under10000">10,000원 이하 (유료)</option>
+            <option value="ultra">초특가 80%+ (유료)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="genre-filter">장르</label>
+          <select id="genre-filter" class="select">
+            <option value="all">전체 장르</option>
+          </select>
+        </div>
+      </div>
+      <p class="filter-hint">‘5,000원 이하’·‘10,000원 이하’ 필터는 무료 배포를 뺀 <strong>유료 딜만</strong> 보여줘요(무료는 ‘무료 영구소장’). 장르는 각 게임 노트에 적힌 장르 표현에서만 가져와요.</p>
       <div class="deals" id="deals-grid"></div>
     </section>
 
-    <p class="footer-note">가격·마감·지역 제한 여부는 각 스토어 결제 전 다시 확인해 주세요.<br>매일 오전 10시 자동 갱신 · <a href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">효율주의 유튜브</a></p>
+    <details class="expired-box" id="expired-section" hidden>
+      <summary>
+        <span>마감 지난 게임</span>
+        <span class="section-meta" id="expired-count">0개</span>
+      </summary>
+      <div class="deals" id="expired-grid"></div>
+    </details>
+
+    <p class="footer-note">가격·마감·지역 제한 여부는 각 스토어 결제 전 다시 확인해 주세요.<br>가격 이력은 2026-12-25 확인분부터 누적 중 · 매일 오전 10시 자동 갱신 · <a href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">효율주의 유튜브</a></p>
+  </div>
+
+  <div class="modal-backdrop" id="detail-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div id="detail-body"></div>
+    </div>
   </div>
 
   <script>
@@ -597,7 +786,14 @@
         "note": "본편 + Throes of the Watchmaker DLC 포함 · 무료 마감 12/26 01:00 KST",
         "deadline": "2026-12-26T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/sea-of-stars-sunset-edition-c9cf97",
-        "added": "12/25"
+        "added": "12/25",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 0,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "hogwarts-legacy",
@@ -612,7 +808,14 @@
         "note": "기본 게임 · 한국어 텍스트 · 보유 여부 먼저 확인",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/hogwarts-legacy",
-        "added": "12/25"
+        "added": "12/25",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 7980,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "metro-exodus",
@@ -627,7 +830,14 @@
         "note": "기본 게임 · 한국어 텍스트 · 1인칭 생존 FPS",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/metro-exodus",
-        "added": "12/25"
+        "added": "12/25",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3040,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "frostpunk",
@@ -642,7 +852,14 @@
         "note": "매우 긍정적 · 생존 도시 건설 전략 · 한국어 지원",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/323190/",
-        "added": "12/25"
+        "added": "12/25",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3200,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "it-takes-two",
@@ -657,9 +874,16 @@
         "note": "압도적으로 긍정적 · 2인 협동 어드벤처 · 한국어 지원",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1426210/",
-        "added": "12/25"
+        "added": "12/25",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 8800,
+            "store": "steam"
+          }
+        ]
       },
-{
+      {
         "id": "fortune-seller",
         "title": "Fortune Seller",
         "store": "epic",
@@ -672,9 +896,16 @@
         "note": "한국 계정 수령 가능 · 카드 덱빌딩 로그라이크 · 12/25 01:00 마감",
         "deadline": "2026-12-25T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/fortune-seller-218103",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 0,
+            "store": "epic"
+          }
+        ]
       },
-{
+      {
         "id": "control",
         "title": "Control",
         "store": "epic",
@@ -687,9 +918,16 @@
         "note": "한국어 텍스트 · 초능력 3인칭 액션",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/control",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3600,
+            "store": "epic"
+          }
+        ]
       },
-{
+      {
         "id": "immortals-fenyx-rising",
         "title": "Immortals Fenyx Rising",
         "store": "epic",
@@ -702,9 +940,16 @@
         "note": "한국어 텍스트 · 그리스 신화 오픈월드",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/immortals-fenyx-rising",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4550,
+            "store": "epic"
+          }
+        ]
       },
-{
+      {
         "id": "wild-hearts",
         "title": "WILD HEARTS",
         "store": "epic",
@@ -717,9 +962,16 @@
         "note": "한국어 텍스트 · 카라쿠리 헌팅 액션",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/wild-hearts",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 7700,
+            "store": "epic"
+          }
+        ]
       },
-{
+      {
         "id": "nfs-heat-deluxe",
         "title": "Need for Speed Heat Deluxe Edition",
         "store": "epic",
@@ -732,9 +984,16 @@
         "note": "한국어 텍스트 · 주야간 스트리트 레이싱",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/need-for-speed-heat-ccbf8d",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3850,
+            "store": "epic"
+          }
+        ]
       },
-{
+      {
         "id": "battlefield-v-definitive",
         "title": "Battlefield V 디피니티브 에디션",
         "store": "epic",
@@ -747,9 +1006,16 @@
         "note": "한국어 텍스트 · 64인 제2차 세계대전 FPS",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/battlefield-v-definitive-edition",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2750,
+            "store": "epic"
+          }
+        ]
       },
-{
+      {
         "id": "the-forest",
         "title": "The Forest",
         "store": "steam",
@@ -762,9 +1028,16 @@
         "note": "매우 긍정적 · 오픈월드 생존 호러",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/242760/",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3890,
+            "store": "steam"
+          }
+        ]
       },
-{
+      {
         "id": "flatout-2",
         "title": "FlatOut 2",
         "store": "steam",
@@ -777,9 +1050,16 @@
         "note": "압도적으로 긍정적 · 파괴 레이싱 고전",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/2990/",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2200,
+            "store": "steam"
+          }
+        ]
       },
-{
+      {
         "id": "steins-gate-0",
         "title": "STEINS;GATE 0",
         "store": "steam",
@@ -792,9 +1072,16 @@
         "note": "압도적으로 긍정적 · SF 비주얼 노벨 · 한국어 미지원",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/825630/",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 7200,
+            "store": "steam"
+          }
+        ]
       },
-{
+      {
         "id": "recettear",
         "title": "Recettear: An Item Shop's Tale",
         "store": "steam",
@@ -807,9 +1094,16 @@
         "note": "압도적으로 긍정적 · 아이템샵 경영 RPG · 한국어 미지원",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/70400/",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4200,
+            "store": "steam"
+          }
+        ]
       },
-{
+      {
         "id": "coma-2",
         "title": "The Coma 2: Vicious Sisters",
         "store": "steam",
@@ -822,9 +1116,16 @@
         "note": "압도적으로 긍정적 · 한국어 지원 · 국산 공포 어드벤처",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1045720/",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 1650,
+            "store": "steam"
+          }
+        ]
       },
-{
+      {
         "id": "distraint-2",
         "title": "DISTRAINT 2",
         "store": "steam",
@@ -837,7 +1138,14 @@
         "note": "압도적으로 긍정적 · 한국어 지원 · 2D 심리 공포",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/743390/",
-        "added": "12/24"
+        "added": "12/24",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 990,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "dungeon-clawler",
@@ -852,7 +1160,14 @@
         "note": "한국 계정 수령 가능 · 인형 뽑기 로그라이크 · 12/24 01:00 마감",
         "deadline": "2026-12-24T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/dungeon-clawler-e9f16f",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 0,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "bf2042",
@@ -867,7 +1182,14 @@
         "note": "한국어 자막 · 대규모 멀티 FPS",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/battlefield-2042",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3300,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "killing-floor-2",
@@ -882,7 +1204,14 @@
         "note": "한국어 자막 · 6인 협동 좀비 FPS",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/killing-floor-2",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 1500,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "mass-effect-legendary",
@@ -897,7 +1226,14 @@
         "note": "SF RPG 명작 3부작 합본 · 한국어 미지원",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/mass-effect-legendary-edition",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 6600,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "guardians-of-the-galaxy",
@@ -912,7 +1248,14 @@
         "note": "한국어 자막 · 마블 어드벤처",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/marvels-guardians-of-the-galaxy",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 10470,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "ff7r-intergrade",
@@ -927,7 +1270,14 @@
         "note": "한국어 자막 · 1월 1일 01:00 조기 마감",
         "deadline": "2027-01-01T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/final-fantasy-vii-remake-intergrade",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 8960,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "doom",
@@ -942,7 +1292,14 @@
         "note": "매우 긍정적 · 2016 리부트 FPS",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/379720/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4400,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "supraland",
@@ -957,7 +1314,14 @@
         "note": "압도적으로 긍정적 · 퍼즐 메트로배니아",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/813630/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3070,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "severed-steel",
@@ -972,7 +1336,14 @@
         "note": "압도적으로 긍정적 · 스타일리시 FPS",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1227690/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2600,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "steamworld-dig-2",
@@ -987,7 +1358,14 @@
         "note": "압도적으로 긍정적 · 메트로배니아",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/571310/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2050,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "lego-marvel-super-heroes",
@@ -1002,7 +1380,14 @@
         "note": "압도적으로 긍정적 · 캐주얼 액션",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/249130/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4200,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "amnesia-dark-descent",
@@ -1017,7 +1402,14 @@
         "note": "압도적으로 긍정적 · 공포 명작",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/57300/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4300,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "star-wars-battlefront-2",
@@ -1032,7 +1424,14 @@
         "note": "스타워즈 대규모 멀티 FPS · 한국어 자막",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/star-wars-battlefront-2",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4700,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "chorus",
@@ -1047,7 +1446,14 @@
         "note": "우주 전투 비행 슈팅",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/chorus",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 1270,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "this-war-of-mine",
@@ -1062,7 +1468,14 @@
         "note": "전쟁 속 민간인 생존 드라마 명작",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/this-war-of-mine",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3150,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "old-world",
@@ -1077,7 +1490,14 @@
         "note": "턴제 4X 전략 명작",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/old-world",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3990,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "demonic-mahjong",
@@ -1093,7 +1513,15 @@
         "deadline": "2026-12-23T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/demonic-mahjong-b2778d",
         "blocked": true,
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": null,
+            "store": "epic",
+            "text": "한국 수령 불가"
+          }
+        ]
       },
       {
         "id": "the-holiday-express",
@@ -1108,7 +1536,14 @@
         "note": "스팀 영구 소장 무료 (Train Simulator Classic 본편 없이도 플레이·수령 안내 확인)",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/search/?term=The+Holiday+Express",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 0,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "dying-light-2",
@@ -1123,7 +1558,14 @@
         "note": "한국어 자막 · Bloody Ties DLC 포함 · 파쿠르 오픈월드",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/dying-light-2-stay-human",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 6600,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "rise-tomb-raider",
@@ -1138,7 +1580,14 @@
         "note": "액션 어드벤처 명작 · 가성비 최상",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/rise-of-the-tomb-raider",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 5990,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "lego-skywalker",
@@ -1153,7 +1602,14 @@
         "note": "한국어 자막 · 영화 9편 볼륨 수록",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/lego-star-wars-the-skywalker-saga",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 5900,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "shadow-tomb-raider",
@@ -1168,7 +1624,14 @@
         "note": "한국어 자막 · 리부트 완결편",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/shadow-of-the-tomb-raider",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4440,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "nobody-wants-to-die",
@@ -1183,7 +1646,14 @@
         "note": "한국어 자막 · 사이버펑크 추리 스토리",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/nobody-wants-to-die-fe21cd",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2540,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "portal",
@@ -1198,7 +1668,14 @@
         "note": "압도적으로 긍정적 · 1인칭 퍼즐 클래식",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/400/",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2200,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "cruelty-squad",
@@ -1213,7 +1690,14 @@
         "note": "독특한 비주얼 · 하드코어 FPS",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1388770/",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2050,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "gris",
@@ -1228,7 +1712,14 @@
         "note": "감성 수채화 아트 · 힐링 플랫포머",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/683320/",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3300,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "broforce",
@@ -1243,7 +1734,14 @@
         "note": "호쾌한 도트 협동 액션",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/274190/",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3300,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "will-you-snail",
@@ -1258,7 +1756,14 @@
         "note": "AI가 움직임 예측하는 플랫포머",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1115050/",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2500,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "vampires-melody",
@@ -1273,7 +1778,14 @@
         "note": "900원 초저가 비주얼 노벨",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1377360/",
-        "added": "12/22"
+        "added": "12/22",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 900,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "ac-valhalla",
@@ -1288,7 +1800,14 @@
         "note": "대볼륨 바이킹 오픈월드 RPG",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/assassins-creed-valhalla",
-        "added": "12/21"
+        "added": "12/21",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 6500,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "a-way-out",
@@ -1303,7 +1822,14 @@
         "note": "2인 전용 협동 탈옥 어드벤처",
         "deadline": "2027-01-08T01:00:00+09:00",
         "url": "https://store.epicgames.com/ko/p/a-way-out-635680",
-        "added": "12/21"
+        "added": "12/21",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 3300,
+            "store": "epic"
+          }
+        ]
       },
       {
         "id": "twd-definitive",
@@ -1318,7 +1844,14 @@
         "note": "전 시즌 합본 · 압도적으로 긍정적",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1449690/",
-        "added": "12/21"
+        "added": "12/21",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 5300,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "undertale",
@@ -1333,7 +1866,14 @@
         "note": "인디 RPG 전설 · 아직 안 해 봤다면 필수",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/391540/",
-        "added": "12/21"
+        "added": "12/21",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2100,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "detroit",
@@ -1348,7 +1888,14 @@
         "note": "인터랙티브 드라마 명작",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1222140/",
-        "added": "12/18"
+        "added": "12/18",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 4550,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "against-the-storm",
@@ -1363,7 +1910,14 @@
         "note": "로그라이트 도시건설 명작",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1336490/",
-        "added": "12/19"
+        "added": "12/19",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": 2990,
+            "store": "steam"
+          }
+        ]
       },
       {
         "id": "two-point-hospital",
@@ -1378,7 +1932,15 @@
         "note": "병원 경영 시뮬레이션 · 12/22 SteamDB 신 역대 최저가 (결제 전 원화 가격 확인)",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/535930/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": null,
+            "store": "steam",
+            "text": "US$2.99"
+          }
+        ]
       },
       {
         "id": "car-mechanic-2021",
@@ -1393,7 +1955,15 @@
         "note": "자동차 정비 시뮬레이션 · 12/22 SteamDB 확인 (결제 전 원화 가격 확인)",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/1190000/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": null,
+            "store": "steam",
+            "text": "US$2.49"
+          }
+        ]
       },
       {
         "id": "grim-dawn",
@@ -1408,7 +1978,15 @@
         "note": "다크 판타지 핵앤슬래시 RPG · 12/22 SteamDB 확인 (결제 전 원화 가격 확인)",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/219990/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": null,
+            "store": "steam",
+            "text": "US$2.49"
+          }
+        ]
       },
       {
         "id": "payday-2",
@@ -1423,7 +2001,15 @@
         "note": "초저가 협동 하이스트 FPS · 12/22 SteamDB 확인 (결제 전 원화 가격 확인)",
         "deadline": "2027-01-05T03:00:00+09:00",
         "url": "https://store.steampowered.com/app/218620/",
-        "added": "12/23"
+        "added": "12/23",
+        "priceHistory": [
+          {
+            "date": "2026-12-25",
+            "price": null,
+            "store": "steam",
+            "text": "US$0.99"
+          }
+        ]
       }
     ];
 
@@ -1431,34 +2017,8 @@
     const ICON_BOOKMARK = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>';
     const ICON_SUN = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
     const ICON_MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-
-    function hoursLeft(iso) {
-      return (new Date(iso).getTime() - Date.now()) / 3600000;
-    }
-
-    function ddayLabel(iso) {
-      const h = hoursLeft(iso);
-      if (h <= 0) return { text: "마감", cls: "" };
-      if (h <= 24) return { text: Math.ceil(h) + "시간 남음", cls: "urgent" };
-      const d = Math.ceil(h / 24);
-      return { text: "D-" + d, cls: d <= 3 ? "soon" : "" };
-    }
-
-    function isSaved(id) {
-      return localStorage.getItem("saved:" + id) === "1";
-    }
-
-    function toggleSaved(id) {
-      if (isSaved(id)) localStorage.removeItem("saved:" + id);
-      else localStorage.setItem("saved:" + id, "1");
-      render();
-    }
-
-    function verdictBadgeClass(verdict) {
-      if (verdict.includes("거르기") || verdict.includes("보류")) return "warn";
-      if (verdict.includes("최저가") || verdict.includes("지금 사기")) return "free";
-      return "amber";
-    }
+    function iconCheck() { return ICON_CHECK; }
+    function iconBookmark() { return ICON_BOOKMARK; }
 
     function effectiveTheme() {
       const explicit = document.documentElement.getAttribute("data-theme");
@@ -1489,9 +2049,277 @@
       if (mq.addEventListener) mq.addEventListener("change", onChange);
       else if (mq.addListener) mq.addListener(onChange);
     }
+    const RUN_THEME_INIT = true;
 
-    let currentFilter = sessionStorage.getItem("gdc_filter") || "all";
+    const ICON_X = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>';
+
+    const STORE_LABELS = { epic: "에픽", steam: "스팀", gog: "GOG", directg: "다이렉트게임즈", stove: "스토브" };
+    const GENRE_RULES = [
+      ["FPS", /FPS|슈팅/i],
+      ["RPG", /RPG/i],
+      ["액션", /액션/],
+      ["어드벤처", /어드벤처/],
+      ["퍼즐", /퍼즐/],
+      ["호러·공포", /호러|공포/],
+      ["생존", /생존/],
+      ["전략", /전략|4X|도시 ?건설/i],
+      ["시뮬레이션", /시뮬레이션|경영/],
+      ["레이싱", /레이싱/],
+      ["비주얼 노벨", /비주얼 노벨/],
+      ["협동", /협동|2인/],
+      ["메트로배니아", /메트로배니아/],
+      ["플랫포머", /플랫포머/]
+    ];
+    const PRICE_HISTORY_START = "2026-12-25";
+    const VALID_TABS = ["all", "free", "ultra", "under5k", "urgent", "saved", "claimed"];
+
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+    function storeLabel(store) { return STORE_LABELS[store] || store || "기타"; }
+    function storeCls(store) { return store === "epic" ? "epic" : (store === "gog" || store === "directg" || store === "stove") ? "amber" : "steam"; }
+
+    /* 가격 숫자 파싱: 무료=0, 원화 숫자만 숫자로, US$ 등은 null */
+    function parseWon(text) {
+      if (text == null) return null;
+      const s = String(text).trim();
+      if (s === "무료" || s === "무료 소장") return 0;
+      const m = s.replace(/,/g, "").match(/^₩\s*(\d+)\s*원?$/);
+      return m ? Number(m[1]) : null;
+    }
+    function isFreeDeal(d) { return d.type === "free" || parseWon(d.nowPrice) === 0; }
+    function discountPct(d) { const m = String(d.discount || "").match(/(\d+)/); return m ? Number(m[1]) : 0; }
+    function isUltraDeal(d) { return !isFreeDeal(d) && discountPct(d) >= 80; }
+    function wonNow(d) { return isFreeDeal(d) ? 0 : parseWon(d.nowPrice); }
+    /* 5,000원 이하 추천: 무료 배포는 제외한 유료 딜만 */
+    function isUnder(d, max) { const p = wonNow(d); return p !== null && p > 0 && p <= max; }
+
+    /* 장르: d.genres/d.genre가 있으면 그대로, 없으면 각 게임 노트에 적힌 장르 표현에서만 가져온다 */
+    function genresOf(d) {
+      if (Array.isArray(d.genres) && d.genres.length) return d.genres;
+      if (d.genre) return [d.genre];
+      const hay = (d.note || "") + " " + (d.title || "");
+      return GENRE_RULES.filter(r => r[1].test(hay)).map(r => r[0]);
+    }
+
+    /* 평점: rating에 확인된 점수/퍼센트가 있는 경우만 표시 */
+    function ratingInfo(d) {
+      const r = String(d.rating || "").trim();
+      if (!r) return null;
+      if (/Epic\s*\d|OC\s*\d|\d+(?:\.\d+)?%/.test(r)) return r;
+      return null;
+    }
+
+    /* 한국어 지원: note·rating에 적힌 내용만 */
+    function koreanInfo(d) {
+      const t = ((d.note || "") + " " + (d.rating || "")).replace(/\s+/g, " ");
+      if (/한국어\s*미지원/.test(t)) return "미지원 (확인됨)";
+      if (/한국어\s*자막/.test(t)) return "자막 지원 (확인됨)";
+      if (/한국어\s*텍스트/.test(t)) return "텍스트 지원 (확인됨)";
+      if (/한국어\s*지원/.test(t)) return "지원 (확인됨)";
+      return null;
+    }
+
+    /* 가격 이력: priceHistory: [{date, price, store}] */
+    function historyOf(d) {
+      return Array.isArray(d.priceHistory) ? d.priceHistory.filter(h => h && h.date) : [];
+    }
+    function historyNums(d) {
+      return historyOf(d).map(h => (typeof h.price === "number" ? h.price : parseWon(h.price)))
+        .filter(n => typeof n === "number" && isFinite(n));
+    }
+    /* 과거 데이터가 2개 이상 쌓였을 때만 최저 여부 자동 판정 */
+    function historyLowest(d) {
+      const nums = historyNums(d);
+      if (nums.length < 2) return null;
+      const cur = wonNow(d);
+      if (cur === null) return null;
+      const min = Math.min.apply(null, nums);
+      return { isLowest: cur <= min, min: min, days: historyOf(d).length, diff: cur - min };
+    }
+    function historyPriceLabel(h) {
+      if (h.price === 0) return "무료";
+      if (typeof h.price === "number") return "₩" + h.price.toLocaleString("ko-KR");
+      if (h.text) return h.text;
+      const p = parseWon(h.price);
+      if (p === null) return "확인 불가";
+      return p === 0 ? "무료" : "₩" + p.toLocaleString("ko-KR");
+    }
+
+    function hoursLeft(iso) {
+      return (new Date(iso).getTime() - Date.now()) / 3600000;
+    }
+
+    /* D-N / N시간 N분 실시간 표시, 마감 지난 항목은 ended */
+    function ddayLabel(iso) {
+      const ms = new Date(iso).getTime() - Date.now();
+      if (!isFinite(ms)) return { text: "일정 미정", cls: "ended" };
+      if (ms <= 0) return { text: "마감됨", cls: "ended" };
+      const mins = Math.floor(ms / 60000);
+      if (mins < 60) return { text: Math.max(1, mins) + "분 남음", cls: "urgent" };
+      const h = ms / 3600000;
+      if (h < 24) {
+        const hh = Math.floor(h);
+        const mm = Math.floor((ms - hh * 3600000) / 60000);
+        return { text: hh + "시간 " + mm + "분 남음", cls: "urgent" };
+      }
+      const d = Math.ceil(h / 24);
+      return { text: "D-" + d, cls: d <= 3 ? "soon" : "" };
+    }
+    function ddayBadgeCls(dd) {
+      return dd.cls === "urgent" ? "warn" : dd.cls === "soon" ? "amber" : dd.cls === "ended" ? "ended" : "";
+    }
+    function formatDeadline(iso) {
+      const dt = new Date(iso);
+      if (!isFinite(dt.getTime())) return "일정 미정";
+      const k = new Date(dt.getTime() + 9 * 3600000);
+      const pad = n => String(n).padStart(2, "0");
+      const wd = ["일", "월", "화", "수", "목", "금", "토"][k.getUTCDay()];
+      return k.getUTCFullYear() + "." + pad(k.getUTCMonth() + 1) + "." + pad(k.getUTCDate()) + " (" + wd + ") " + pad(k.getUTCHours()) + ":" + pad(k.getUTCMinutes()) + " KST";
+    }
+
+    /* 기존 저장 키 유지: 찜 saved:<id> = "1" / 새 키: 수령 완료 claimed:<id> = "1" */
+    function isSaved(id) { return lsGet("saved:" + id) === "1"; }
+    function isClaimed(id) { return lsGet("claimed:" + id) === "1"; }
+    function toggleSaved(id) {
+      if (isSaved(id)) lsDel("saved:" + id); else lsSet("saved:" + id, "1");
+      render();
+      if (openDetailId === id) renderDetail(id);
+    }
+    function toggleClaimed(id) {
+      if (isClaimed(id)) lsDel("claimed:" + id); else lsSet("claimed:" + id, "1");
+      render();
+      if (openDetailId === id) renderDetail(id);
+    }
+
+    function verdictBadgeClass(verdict) {
+      if (verdict.includes("거르기") || verdict.includes("보류")) return "warn";
+      if (verdict.includes("최저가") || verdict.includes("지금 사기")) return "free";
+      return "amber";
+    }
+
+    /* 필터 상태: 기존 sessionStorage 키 gdc_filter 재사용(플랫폼 값은 플랫폼 필터로 이관) */
+    let currentFilter = "all";
+    let platformFilter = "all";
+    let priceFilter = "all";
+    let genreFilter = "all";
     let searchTerm = "";
+    let openDetailId = null;
+    let lastFocusEl = null;
+    let lastDealsSignature = "";
+
+    (function restoreFilterState() {
+      const stored = ssGet("gdc_filter") || "all";
+      if (stored === "epic" || stored === "steam" || stored === "gog") platformFilter = stored;
+      else if (stored === "kr") platformFilter = "direct";
+      else if (VALID_TABS.includes(stored)) currentFilter = stored;
+
+      const pf = ssGet("gdc_price") || "all";
+      if (["all", "free", "under5000", "under10000", "ultra"].includes(pf)) priceFilter = pf;
+      const gf = ssGet("gdc_genre") || "all";
+      genreFilter = gf;
+    })();
+
+    /* 할인 예정 일정: 공식 발표로 확인된 일정만 여기에 추가한다. 지어낸 날짜는 넣지 않는다.
+       예) { id, title, store, start(ISO), end(ISO), label, sourceUrl, note } */
+    const UPCOMING_SALES = [];
+
+    function matchesFilters(d) {
+      const free = isFreeDeal(d);
+      if (currentFilter === "free" && !free) return false;
+      if (currentFilter === "ultra" && !isUltraDeal(d)) return false;
+      if (currentFilter === "under5k" && !isUnder(d, 5000)) return false;
+      if (currentFilter === "urgent") {
+        const h = hoursLeft(d.deadline);
+        if (!(h > 0 && h <= 24)) return false;
+      }
+      if (currentFilter === "saved" && !isSaved(d.id)) return false;
+      if (currentFilter === "claimed" && !isClaimed(d.id)) return false;
+
+      if (platformFilter === "epic" && d.store !== "epic") return false;
+      if (platformFilter === "steam" && d.store !== "steam") return false;
+      if (platformFilter === "gog" && d.store !== "gog") return false;
+      if (platformFilter === "direct" && d.store !== "directg" && d.store !== "stove") return false;
+
+      if (priceFilter === "free" && !free) return false;
+      if (priceFilter === "under5000" && !isUnder(d, 5000)) return false;
+      if (priceFilter === "under10000" && !isUnder(d, 10000)) return false;
+      if (priceFilter === "ultra" && !isUltraDeal(d)) return false;
+
+      if (genreFilter !== "all" && !genresOf(d).includes(genreFilter)) return false;
+
+      const q = searchTerm.trim().toLowerCase();
+      if (q) {
+        const hay = [d.title, d.verdict, d.note, d.rating, storeLabel(d.store), d.store, genresOf(d).join(" ")].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function cardHTML(d, expired) {
+      const dd = ddayLabel(d.deadline);
+      const saved = isSaved(d.id);
+      const claimed = isClaimed(d.id);
+      const free = isFreeDeal(d);
+      const ultra = isUltraDeal(d);
+      const under5 = isUnder(d, 5000);
+      const low = historyLowest(d);
+      const histCount = historyOf(d).length;
+
+      const badges = [];
+      badges.push(`<span class="badge ${storeCls(d.store)}">${esc(storeLabel(d.store))}</span>`);
+      badges.push(`<span class="badge ${verdictBadgeClass(d.verdict)}">${esc(d.verdict)}</span>`);
+      if (free) badges.push(`<span class="badge free">${d.blocked ? "무료 · 국내 차단" : "무료 영구소장"}</span>`);
+      if (ultra) badges.push(`<span class="badge ultra">초특가 ${discountPct(d)}%</span>`);
+      if (under5) badges.push(`<span class="badge under5k">5,000원 이하 추천</span>`);
+      if (low && low.isLowest) badges.push(`<span class="badge free">기록상 최저가</span>`);
+      if (claimed) badges.push(`<span class="badge claimed">수령 완료</span>`);
+      if (saved) badges.push(`<span class="badge saved">찜함</span>`);
+      if (expired) badges.push(`<span class="badge ended">마감됨</span>`);
+      else badges.push(`<span class="badge ${ddayBadgeCls(dd)}" data-countdown="${esc(d.deadline)}">${esc(dd.text)}</span>`);
+
+      const histLine = (!expired && histCount < 2)
+        ? `<div class="history-note">가격 이력 누적 중 (${histCount}일 기록 · 2일 이상 쌓이면 최저가 자동 판정)</div>`
+        : "";
+      const ratingText = d.rating ? `<span>${esc(d.rating)}</span>` : "";
+
+      return `
+          <article class="deal ${d.blocked ? "is-blocked" : ""} ${claimed ? "is-claimed" : ""} ${expired ? "is-expired" : ""}" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.title)} 상세 보기">
+            <div class="deal-top">
+              <div>
+                <h3 class="deal-title">${esc(d.title)}</h3>
+                <div class="deal-meta">
+                  ${badges.join("\n                  ")}
+                  ${ratingText}
+                </div>
+              </div>
+              <span class="discount ${free ? "free" : ""}">${esc(d.discount)}</span>
+            </div>
+            <div class="price-line">
+              <span class="price-now">${esc(d.nowPrice)}</span>
+              <span class="price-orig">${esc(d.origPrice)}</span>
+            </div>
+            <p class="verdict" style="margin:0">${esc(d.note)}</p>
+            ${histLine}
+            <div class="deal-foot">
+              <div class="deal-actions">
+                <button class="toggle-btn ${saved ? "on" : ""}" type="button" data-action="save" data-id="${esc(d.id)}" aria-pressed="${saved}">
+                  ${saved ? iconCheck() : iconBookmark()} ${saved ? "찜함" : "찜"}
+                </button>
+                <button class="toggle-btn ${claimed ? "on" : ""}" type="button" data-action="claim" data-id="${esc(d.id)}" aria-pressed="${claimed}">
+                  ${iconCheck()} ${claimed ? "수령 완료됨" : "수령 완료"}
+                </button>
+                <a class="store-link" href="${esc(d.url)}" target="_blank" rel="noopener">스토어 열기</a>
+              </div>
+            </div>
+          </article>`;
+    }
 
     function renderCalendar() {
       const box = document.getElementById("calendar-list");
@@ -1500,115 +2328,341 @@
         return `
           <div class="cal-item">
             <div>
-              <div class="cal-item-title">${ev.title}</div>
-              <div class="cal-item-date">${ev.label}</div>
+              <div class="cal-item-title">${esc(ev.title)}</div>
+              <div class="cal-item-date">${esc(ev.label)}</div>
             </div>
-            <span class="dday ${dd.cls}">${dd.text}</span>
+            <span class="dday ${dd.cls}" data-countdown="${esc(ev.date)}">${esc(dd.text)}</span>
           </div>
         `;
       }).join("");
     }
 
-    function render() {
-      const activeDeals = DEALS.filter(d => hoursLeft(d.deadline) > -12);
-      const urgentCount = activeDeals.filter(d => {
-        const h = hoursLeft(d.deadline);
-        return h > 0 && h <= 24;
-      }).length;
-      const savedCount = DEALS.filter(d => isSaved(d.id)).length;
-
-      document.getElementById("stat-total").innerHTML = activeDeals.length + "<small>개</small>";
-      document.getElementById("stat-urgent").innerHTML = urgentCount + "<small>개</small>";
-      document.getElementById("stat-saved").innerHTML = savedCount + "<small>개</small>";
-
-      const q = searchTerm.trim().toLowerCase();
-      const filtered = activeDeals.filter(d => {
-        if (currentFilter === "free" && d.type !== "free") return false;
-        if (currentFilter === "epic" && d.store !== "epic") return false;
-        if (currentFilter === "steam" && d.store !== "steam") return false;
-        if (currentFilter === "gog" && d.store !== "gog") return false;
-        if (currentFilter === "kr" && d.store !== "directg" && d.store !== "stove") return false;
-        if (currentFilter === "urgent") {
-          const h = hoursLeft(d.deadline);
-          if (!(h > 0 && h <= 24)) return false;
-        }
-        if (currentFilter === "saved" && !isSaved(d.id)) return false;
-        if (q) {
-          const hay = (d.title + " " + d.verdict + " " + d.note + " " + d.rating).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("list-count").textContent = filtered.length + "개 표시";
-
-      const grid = document.getElementById("deals-grid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">조건에 맞는 게임이 없어요.</div>`;
+    function renderUpcoming() {
+      const box = document.getElementById("upcoming-list");
+      if (!Array.isArray(UPCOMING_SALES) || !UPCOMING_SALES.length) {
+        box.innerHTML = `<div class="upcoming-empty">아직 공식 발표로 확인된 <strong>다음 할인 행사 일정</strong>이 없어요. 확인되는 대로 지어내지 않고 이곳에 추가합니다.<br>진행 중인 세일의 마감 시각은 위 <strong>핵심 마감 일정</strong>에서 볼 수 있어요.</div>`;
         return;
       }
+      box.innerHTML = `<div class="upcoming-list">` + UPCOMING_SALES.map(s => {
+        const now = Date.now();
+        const started = s.start && new Date(s.start).getTime() <= now;
+        const ended = s.end && new Date(s.end).getTime() <= now;
+        const status = ended ? "종료" : started ? "진행 중" : (s.start ? ddayLabel(s.start).text + " 시작 예정" : "");
+        return `<div class="upcoming-item">
+            <div class="upcoming-title">${esc(s.title)}</div>
+            <div class="upcoming-meta">${esc(storeLabel(s.store))}${s.label ? " · " + esc(s.label) : ""}${status ? " · " + esc(status) : ""}</div>
+            ${s.note ? `<div class="upcoming-meta">${esc(s.note)}</div>` : ""}
+            ${s.sourceUrl ? `<a href="${esc(s.sourceUrl)}" target="_blank" rel="noopener">공식 공지 보기</a>` : ""}
+          </div>`;
+      }).join("") + `</div>`;
+    }
 
-      grid.innerHTML = filtered.map(d => {
-        const dd = ddayLabel(d.deadline);
-        const saved = isSaved(d.id);
-        const storeLabel = d.store === "epic" ? "에픽" : d.store === "gog" ? "GOG" : d.store === "directg" ? "다이렉트게임즈" : d.store === "stove" ? "스토브" : "스팀";
-        const storeCls = d.store === "epic" ? "epic" : d.store === "gog" || d.store === "directg" || d.store === "stove" ? "amber" : "steam";
-        return `
-          <article class="deal ${d.blocked ? "is-blocked" : ""}">
-            <div class="deal-top">
-              <div>
-                <h3 class="deal-title">${d.title}</h3>
-                <div class="deal-meta">
-                  <span class="badge ${storeCls}">${storeLabel}</span>
-                  <span class="badge ${verdictBadgeClass(d.verdict)}">${d.verdict}</span>
-                  <span class="badge ${dd.cls === "urgent" ? "warn" : ""}">${dd.text}</span>
-                  <span>${d.rating}</span>
-                </div>
-              </div>
-              <span class="discount ${d.type === "free" ? "free" : ""}">${d.discount}</span>
-            </div>
-            <div class="price-line">
-              <span class="price-now">${d.nowPrice}</span>
-              <span class="price-orig">${d.origPrice}</span>
-            </div>
-            <p class="verdict" style="margin:0">${d.note}</p>
-            <div class="deal-foot">
-              <button class="toggle-btn ${saved ? "on" : ""}" type="button" data-id="${d.id}">
-                ${saved ? ICON_CHECK : ICON_BOOKMARK}
-                ${saved ? "찜·수령 완료" : "찜·수령 체크"}
-              </button>
-              <a class="store-link" href="${d.url}" target="_blank" rel="noopener">스토어 열기</a>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function render() {
+      const live = DEALS.filter(d => hoursLeft(d.deadline) > 0);
+      const expired = DEALS.filter(d => hoursLeft(d.deadline) <= 0);
+      lastDealsSignature = DEALS.map(d => (hoursLeft(d.deadline) > 0 ? "1" : "0")).join("");
 
-      grid.querySelectorAll(".toggle-btn").forEach(btn => {
-        btn.addEventListener("click", () => toggleSaved(btn.dataset.id));
+      const urgentCount = live.filter(d => hoursLeft(d.deadline) <= 24).length;
+      const savedCount = DEALS.filter(d => isSaved(d.id)).length;
+      const claimedCount = DEALS.filter(d => isClaimed(d.id)).length;
+
+      document.getElementById("stat-total").innerHTML = live.length + "<small>개</small>";
+      document.getElementById("stat-urgent").innerHTML = urgentCount + "<small>개</small>";
+      document.getElementById("stat-saved").innerHTML = savedCount + "<small>찜</small> " + claimedCount + "<small>수령</small>";
+
+      const liveMatched = live.filter(matchesFilters);
+      const expiredMatched = expired.filter(matchesFilters);
+      document.getElementById("list-count").textContent = liveMatched.length + "개 표시 · 마감 " + expiredMatched.length + "개";
+
+      const grid = document.getElementById("deals-grid");
+      if (liveMatched.length) {
+        grid.innerHTML = liveMatched.map(d => cardHTML(d, false)).join("");
+      } else {
+        const tail = expiredMatched.length
+          ? `<br><span class="history-note">마감된 게임 ${expiredMatched.length}개는 아래 ‘마감 지난 게임’에서 볼 수 있어요.</span>`
+          : "";
+        grid.innerHTML = `<div class="empty">조건에 맞는 진행 중 게임이 없어요.${tail}<br><button class="chip" type="button" id="reset-filters">필터 초기화</button></div>`;
+      }
+
+      const expiredSection = document.getElementById("expired-section");
+      const expiredGrid = document.getElementById("expired-grid");
+      document.getElementById("expired-count").textContent = expiredMatched.length + "개";
+      if (expiredMatched.length) {
+        expiredGrid.innerHTML = expiredMatched.map(d => cardHTML(d, true)).join("");
+        expiredSection.hidden = false;
+      } else {
+        expiredGrid.innerHTML = "";
+        expiredSection.hidden = true;
+        expiredSection.open = false;
+      }
+
+      const reset = document.getElementById("reset-filters");
+      if (reset) reset.addEventListener("click", resetFilters);
+    }
+
+    function syncControls() {
+      document.querySelectorAll("#filter-chips .chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.filter === currentFilter);
+      });
+      const pf = document.getElementById("platform-filter");
+      const pr = document.getElementById("price-filter");
+      const gf = document.getElementById("genre-filter");
+      if (pf) pf.value = platformFilter;
+      if (pr) pr.value = priceFilter;
+      if (gf) gf.value = genreFilter;
+      const si = document.getElementById("search-input");
+      if (si && si.value !== searchTerm) si.value = searchTerm;
+    }
+
+    function resetFilters() {
+      currentFilter = "all";
+      platformFilter = "all";
+      priceFilter = "all";
+      genreFilter = "all";
+      searchTerm = "";
+      ssSet("gdc_filter", "all");
+      ssSet("gdc_price", "all");
+      ssSet("gdc_genre", "all");
+      syncControls();
+      render();
+    }
+
+    function populateGenres() {
+      const set = new Set();
+      DEALS.forEach(d => genresOf(d).forEach(g => set.add(g)));
+      const sel = document.getElementById("genre-filter");
+      const genres = Array.from(set).sort((a, b) => a.localeCompare(b, "ko"));
+      genres.forEach(g => {
+        const o = document.createElement("option");
+        o.value = g;
+        o.textContent = g;
+        sel.appendChild(o);
+      });
+      if (genreFilter !== "all" && !set.has(genreFilter)) genreFilter = "all";
+    }
+
+    /* ── 상세 모달 ── */
+    function detailHTML(d) {
+      const dd = ddayLabel(d.deadline);
+      const free = isFreeDeal(d);
+      const ultra = isUltraDeal(d);
+      const under5 = isUnder(d, 5000);
+      const saved = isSaved(d.id);
+      const claimed = isClaimed(d.id);
+      const low = historyLowest(d);
+      const hist = historyOf(d);
+      const rating = ratingInfo(d);
+      const kor = koreanInfo(d);
+      const genres = genresOf(d);
+
+      const badges = [];
+      badges.push(`<span class="badge ${storeCls(d.store)}">${esc(storeLabel(d.store))}</span>`);
+      badges.push(`<span class="badge ${verdictBadgeClass(d.verdict)}">${esc(d.verdict)}</span>`);
+      if (free) badges.push(`<span class="badge free">${d.blocked ? "무료 · 국내 차단" : "무료 영구소장"}</span>`);
+      if (ultra) badges.push(`<span class="badge ultra">초특가 ${discountPct(d)}%</span>`);
+      if (under5) badges.push(`<span class="badge under5k">5,000원 이하 추천</span>`);
+      if (low && low.isLowest) badges.push(`<span class="badge free">기록상 최저가</span>`);
+      if (claimed) badges.push(`<span class="badge claimed">수령 완료</span>`);
+      if (saved) badges.push(`<span class="badge saved">찜함</span>`);
+
+      const infoRows = [];
+      infoRows.push(`<dt>장르</dt><dd>${genres.length ? esc(genres.join(", ")) : "확인된 정보 없음"}</dd>`);
+      infoRows.push(`<dt>한국어 지원</dt><dd>${kor ? esc(kor) : "확인된 정보 없음"}</dd>`);
+      if (rating) infoRows.push(`<dt>평점</dt><dd>${esc(rating)}</dd>`);
+      if (d.specs) infoRows.push(`<dt>권장 사양</dt><dd>${esc(d.specs)}</dd>`);
+      infoRows.push(`<dt>한 줄 안내</dt><dd>${esc(d.note || "")}</dd>`);
+      if (d.added) infoRows.push(`<dt>첫 확인</dt><dd>${esc(d.added)}</dd>`);
+
+      const histRows = hist.length
+        ? hist.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(storeLabel(h.store))}</td><td>${esc(historyPriceLabel(h))}</td></tr>`).join("")
+        : `<tr><td colspan="3">아직 기록된 가격 이력이 없어요.</td></tr>`;
+
+      let histNote;
+      if (hist.length < 2) {
+        histNote = `이력 누적 중 · 현재 ${hist.length}일 기록 (2일 이상 쌓이면 최저가 여부를 자동 판정해요)`;
+      } else if (low && low.isLowest) {
+        histNote = `기록상 최저가예요 · 누적 ${hist.length}일 중 가장 낮은 가격과 같아요`;
+      } else if (low) {
+        histNote = `기록상 최저가보다 ${esc("₩" + Math.abs(low.diff).toLocaleString("ko-KR"))} 높아요 · 누적 ${hist.length}일`;
+      } else {
+        histNote = `누적 ${hist.length}일 · 현재 가격을 숫자로 비교할 수 없는 통화/표시예요`;
+      }
+
+      const cdCls = dd.cls === "urgent" ? "urgent" : dd.cls === "soon" ? "soon" : dd.cls === "ended" ? "ended" : "normal";
+      const cdText = dd.cls === "ended" ? dd.text : dd.text + " · " + formatDeadline(d.deadline);
+
+      return `
+        <div class="modal-head">
+          <div>
+            <h3 class="modal-title" id="detail-title">${esc(d.title)}</h3>
+            <div class="modal-sub">${badges.join("")}</div>
+          </div>
+          <button class="modal-close" type="button" id="detail-close" aria-label="상세 닫기">${ICON_X}</button>
+        </div>
+        <div class="detail-price">
+          <span class="price-now">${esc(d.nowPrice)}</span>
+          <span class="price-orig">${esc(d.origPrice)}</span>
+          <span class="discount ${free ? "free" : ""}">${esc(d.discount)}</span>
+        </div>
+        <div class="detail-countdown ${cdCls}" id="detail-countdown" data-countdown="${esc(d.deadline)}">${esc(cdText)}</div>
+        <dl class="info-list">${infoRows.join("")}</dl>
+        <div class="detail-section">
+          <h3>가격 이력</h3>
+          <div class="history-box">
+            <table class="history-table">
+              <thead><tr><th>날짜</th><th>스토어</th><th>가격</th></tr></thead>
+              <tbody>${histRows}</tbody>
+            </table>
+          </div>
+          <p class="detail-note" style="margin-top:6px">${histNote}<br>${PRICE_HISTORY_START}부터 매일 확인된 가격만 기록해요. 과거 전체 기간의 역대 최저가와는 다를 수 있어요.</p>
+        </div>
+        <div class="detail-actions">
+          <button class="toggle-btn ${saved ? "on" : ""}" type="button" data-action="save" data-id="${esc(d.id)}" aria-pressed="${saved}">${saved ? iconCheck() : iconBookmark()} ${saved ? "찜함" : "찜하기"}</button>
+          <button class="toggle-btn ${claimed ? "on" : ""}" type="button" data-action="claim" data-id="${esc(d.id)}" aria-pressed="${claimed}">${iconCheck()} ${claimed ? "수령 완료됨" : "수령 완료 체크"}</button>
+          <a class="store-link primary" href="${esc(d.url)}" target="_blank" rel="noopener">공식 스토어에서 열기</a>
+        </div>
+        <p class="detail-note">가격·마감·지역 제한은 결제 전 공식 스토어에서 다시 확인해 주세요.</p>
+      `;
+    }
+
+    function renderDetail(id) {
+      const d = DEALS.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById("detail-body").innerHTML = detailHTML(d);
+    }
+
+    function openDetail(id) {
+      const d = DEALS.find(x => x.id === id);
+      if (!d) return;
+      if (!openDetailId) lastFocusEl = document.activeElement;
+      openDetailId = id;
+      const modal = document.getElementById("detail-modal");
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      renderDetail(id);
+      const closeBtn = document.getElementById("detail-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDetail() {
+      if (!openDetailId) return;
+      openDetailId = null;
+      const modal = document.getElementById("detail-modal");
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (lastFocusEl && typeof lastFocusEl.focus === "function") {
+        try { lastFocusEl.focus(); } catch (e) {}
+      }
+      lastFocusEl = null;
+    }
+
+    /* 30초마다 남은 시간 실시간 갱신 · 마감 상태가 바뀌면 전체 다시 그리기 */
+    function tick() {
+      document.querySelectorAll("[data-countdown]").forEach(el => {
+        const dd = ddayLabel(el.dataset.countdown);
+        if (el.id === "detail-countdown") {
+          el.textContent = dd.cls === "ended" ? dd.text : dd.text + " · " + formatDeadline(el.dataset.countdown);
+          el.className = "detail-countdown " + (dd.cls === "urgent" ? "urgent" : dd.cls === "soon" ? "soon" : dd.cls === "ended" ? "ended" : "normal");
+        } else if (el.classList.contains("dday")) {
+          el.textContent = dd.text;
+          el.className = "dday " + dd.cls;
+        } else {
+          el.textContent = dd.text;
+          el.className = "badge " + ddayBadgeCls(dd);
+        }
+      });
+      const sig = DEALS.map(d => (hoursLeft(d.deadline) > 0 ? "1" : "0")).join("");
+      if (sig !== lastDealsSignature) render();
+    }
+
+    function bindGrid(grid) {
+      if (!grid) return;
+      grid.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-action]");
+        if (btn) {
+          e.stopPropagation();
+          if (btn.dataset.action === "save") toggleSaved(btn.dataset.id);
+          else if (btn.dataset.action === "claim") toggleClaimed(btn.dataset.id);
+          return;
+        }
+        if (e.target.closest("a")) return;
+        const card = e.target.closest(".deal");
+        if (card) openDetail(card.dataset.id);
+      });
+      grid.addEventListener("keydown", e => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target.closest("button, a")) return;
+        const card = e.target.closest(".deal");
+        if (card) { e.preventDefault(); openDetail(card.dataset.id); }
       });
     }
 
-    document.querySelectorAll("#filter-chips .chip").forEach(chip => {
-      if (chip.dataset.filter === currentFilter) chip.classList.add("active");
-      else chip.classList.remove("active");
-      chip.addEventListener("click", () => {
-        currentFilter = chip.dataset.filter;
-        sessionStorage.setItem("gdc_filter", currentFilter);
-        document.querySelectorAll("#filter-chips .chip").forEach(c => {
-          c.classList.toggle("active", c.dataset.filter === currentFilter);
+    function initApp() {
+      populateGenres();
+      syncControls();
+
+      document.querySelectorAll("#filter-chips .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          currentFilter = chip.dataset.filter;
+          ssSet("gdc_filter", currentFilter);
+          syncControls();
+          render();
         });
+      });
+
+      document.getElementById("platform-filter").addEventListener("change", e => {
+        platformFilter = e.target.value;
+        ssSet("gdc_filter", platformFilter === "direct" ? "kr" : platformFilter === "all" ? "all" : platformFilter);
+        if (platformFilter !== "all") currentFilter = "all";
+        syncControls();
         render();
       });
-    });
+      document.getElementById("price-filter").addEventListener("change", e => {
+        priceFilter = e.target.value;
+        ssSet("gdc_price", priceFilter);
+        syncControls();
+        render();
+      });
+      document.getElementById("genre-filter").addEventListener("change", e => {
+        genreFilter = e.target.value;
+        ssSet("gdc_genre", genreFilter);
+        syncControls();
+        render();
+      });
+      document.getElementById("search-input").addEventListener("input", e => {
+        searchTerm = e.target.value;
+        render();
+      });
 
-    document.getElementById("search-input").addEventListener("input", e => {
-      searchTerm = e.target.value;
+      const modal = document.getElementById("detail-modal");
+      modal.addEventListener("click", e => {
+        if (e.target === e.currentTarget) { closeDetail(); return; }
+        if (e.target.closest("#detail-close")) { closeDetail(); return; }
+        const btn = e.target.closest("#detail-body button[data-action]");
+        if (btn) {
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          if (action === "save") toggleSaved(id);
+          else if (action === "claim") toggleClaimed(id);
+          const again = document.querySelector('#detail-body button[data-action="' + action + '"]');
+          if (again) again.focus();
+        }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && openDetailId) closeDetail();
+      });
+
+      bindGrid(document.getElementById("deals-grid"));
+      bindGrid(document.getElementById("expired-grid"));
+
+      if (RUN_THEME_INIT) initTheme();
+      renderCalendar();
+      renderUpcoming();
       render();
-    });
+      setInterval(tick, 30000);
+    }
 
-    initTheme();
-    renderCalendar();
-    render();
+    initApp();
   </script>
 </body>
 </html>
