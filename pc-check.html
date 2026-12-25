@@ -433,6 +433,9 @@
     .linkrow { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
     .linkrow a { color: var(--blue); font-weight: 600; }
     #detailTitle:focus { outline: none; }
+    #detail[hidden] { display: none; }
+    .target-badge { display: inline-block; margin: 10px 0 0; padding: 5px 11px; border-radius: 99px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; line-height: 1.5; }
+    .target-badge[hidden] { display: none; }
     .source p { margin: 8px 0; }
     .source p:first-of-type { margin-top: 0; }
     @media (max-width: 650px) {
@@ -519,6 +522,7 @@
       <section class="panel" id="detail" aria-labelledby="detailTitle">
         <h2 id="detailTitle" tabindex="-1">게임별 공식 사양</h2>
         <p class="sub" id="detailInfo"></p>
+        <p class="target-badge" id="detailTarget" hidden></p>
         <div class="detail-grid" id="requirements"></div>
         <h3>항목별 확인</h3>
         <div id="checks" aria-live="polite"></div>
@@ -630,15 +634,18 @@
     function readSpec(){return {cpu:$('cpu').value,gpu:$('gpu').value,ram:num($('ram').value),vram:num($('vram').value),space:num($('space').value),disk:$('disk').value,res:$('res').value};}
     function reqView(label,r){
       const box=e('div',undefined,'req');box.append(e('h3',label));const dl=e('dl');
-      for(const [k,v] of [['CPU',r.cpu.map(id=>by(CPU,id).name).join(' / ')],['GPU',r.gpu.map(a=>by(GPU,a.id).name+(a.vram!==null?' (VRAM '+a.vram+'GB 이상)':'')).join(' / ')],['RAM',r.ram+'GB'],['저장 공간',r.storage+'GB'],['저장장치',r.disk==='ssd'?'SSD 필요':r.disk==='preferred'?'SSD 권장, HDD 지원':'공식 표 별도 지정 없음'],['공식 목표',r.target||'해상도·FPS 목표 미표기']]){dl.append(e('dt',k),e('dd',v));}
+      for(const [k,v] of [['CPU',r.cpu.map(id=>by(CPU,id).name).join(' / ')],['GPU',r.gpu.map(a=>by(GPU,a.id).name+(a.vram!==null?' (VRAM '+a.vram+'GB 이상)':'')).join(' / ')],['RAM',r.ram+'GB'],['저장 공간',r.storage+'GB'],['저장장치',r.disk==='ssd'?'SSD 필요':r.disk==='preferred'?'SSD 권장, HDD 지원':'공식 표 별도 지정 없음']].concat(r.target?[['공식 목표',r.target]]:[])){dl.append(e('dt',k),e('dd',v));}
       box.append(dl);return box;
     }
+    let visible=[];
     function showList(){
       const search=$('search').value.trim().toLowerCase(),filter=$('filter').value;
       const rows=GAMES.filter(g=>(g.name+' '+g.en).toLowerCase().includes(search)).map(g=>({g,c:spec?classify(spec,g):null})).filter(x=>filter==='all'||x.c?.status===filter);
+      visible=rows;
+      if(rows.length&&!rows.some(x=>x.g.id===selected))selected=rows[0].g.id;
       const list=$('games');list.replaceChildren();
       let sum=rows.length+'개 게임 · '+(spec?'입력 사양 기준':'사양을 입력한 후 비교해 주세요.');
-      if(spec&&spec.res!=='1080')sum+=' · 공식 표 목표는 1080p 기준이라 '+(spec.res==='1440'?'QHD':'4K')+'는 별도 확인이 필요해요.';
+      if($('res').value!=='1080')sum+=' · 공식 요구 사양만으로 QHD·4K 성능을 판단할 수 없습니다.';
       $('summary').textContent=sum;
       if(!rows.length){list.append(e('p','조건에 맞는 게임이 없어요.','empty'));return;}
       for(const {g,c} of rows){
@@ -651,8 +658,14 @@
       }
     }
     function showDetail(){
+      const panel=$('detail');
+      if(!visible.length){panel.hidden=true;return;}
+      panel.hidden=false;
       const g=by(GAMES,selected)||GAMES[0];
       $('detailTitle').textContent=g.name+' · 공식 사양';$('detailInfo').textContent=g.note;$('source').href=g.url;
+      const targetParts=[g.min.target?'최소 '+g.min.target:'',g.rec.target?'권장 '+g.rec.target:''].filter(Boolean),targetEl=$('detailTarget');
+      if(targetParts.length){targetEl.textContent='공식 해상도·FPS 목표 · '+targetParts.join(' / ');targetEl.hidden=false;}
+      else{targetEl.textContent='';targetEl.hidden=true;}
       $('requirements').replaceChildren(reqView('최소 사양',g.min),reqView('권장 사양',g.rec));
       const checks=$('checks'),acts=$('actions');checks.replaceChildren();acts.replaceChildren();const c=spec?classify(spec,g):null;
       if(!c){checks.append(e('p','내 PC 사양을 입력하면 항목별 비교가 표시돼요.','sub'));acts.append(e('li','CPU, GPU, RAM과 설치 공간을 확인해 주세요.'));}
@@ -666,19 +679,19 @@
           if(!acts.children.length)add('공식 요구 사양을 확인하고 실제 게임 설정에서 비교해 주세요.');
         }
       }
-      $('setting').textContent=(spec&&spec.res!=='1080'?'목표 '+(spec.res==='1440'?'QHD':'4K')+'는 공식 표만으로 적합 여부를 판단할 수 없어요. ':'')+(g.rec.target?'공식 권장 목표: '+g.rec.target+'. ':'공식 권장 표에 구체적인 FPS 목표가 없어요. ')+'실제 게임에서는 낮은 설정부터 시작해 프레임타임과 1% low를 보며 조절하세요. RT는 별도 확인 대상이에요.';
+      $('setting').textContent=($('res').value!=='1080'?'공식 요구 사양만으로 QHD·4K 성능을 판단할 수 없습니다. ':'')+(g.rec.target?'공식 권장 목표: '+g.rec.target+'. ':'공식 권장 표에 구체적인 FPS 목표가 없어요. ')+'실제 게임에서는 낮은 설정부터 시작해 프레임타임과 1% low를 보며 조절하세요. RT는 별도 확인 대상이에요.';
     }
     function render(){showList();showDetail();}
     fillParts($('cpu'),CPU);fillParts($('gpu'),GPU);
     try{const id=new URLSearchParams(location.search).get('game');if(GAMES.some(g=>g.id===id))selected=id;}catch{}
     $('run').addEventListener('click',()=>{spec=readSpec();render();});
     for(const id of ['cpu','gpu','ram','vram','space','disk','res']){
-      const h=()=>{if(spec!==null){spec=readSpec();render();}};
+      const h=()=>{if(spec!==null){spec=readSpec();render();}else if(id==='res')render();};
       $(id).addEventListener('input',h);$(id).addEventListener('change',h);
     }
     $('space').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('run').click();}});
     $('reset').addEventListener('click',()=>{for(const id of ['cpu','gpu','ram','vram','space','disk','search'])$(id).value='';$('res').value='1080';$('filter').value='all';spec=null;render();});
-    $('search').addEventListener('input',showList);$('filter').addEventListener('change',showList);
+    $('search').addEventListener('input',render);$('filter').addEventListener('change',render);
     render();
   </script>
 
