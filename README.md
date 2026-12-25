@@ -101,6 +101,6 @@
 - **기존 6종 보존**: `data/games.json`의 첫 6개(호그와트 레거시·와일드 하츠·메트로 엑소더스·엘든 링·발더스 게이트 3·사이버펑크 2077)와 `data/hardware.json`의 CPU 23·GPU 35는 `pc-check.html`에서 추출한 검증 데이터다. **삭제·수정 금지**. 신규 게임은 `id: steam-<appid>`로 뒤에 덧붙는다.
 - **실행**: `python3 scripts/collect_games.py --root . [--live --max-new 10] [--apply]` — 기본은 dry-run(저장 없음). `--apply` 는 검증 통과한 `data/games.json`·`data/needs_review.json`·`data/game-index.json` 세 파일만 원자적으로 쓴다. 네트워크 오류·429/403이 나면 `data/` 를 바꾸지 않고 종료 코드 2로 멈춘다(우회·재시도 없음).
 - **로딩**: `pc-check.html`은 페이지 내 기존 6종과 `CPU`·`GPU`를 그대로 두고, `web/diagnosis-loader.js`가 `data/games.json`의 스키마 검증을 통과한 신규 게임(`review_state: auto_parsed`)만 추가한다. JSON이 없거나 실패하면 기존 6종만 표시된다.
-- **테스트**: `python3 -m unittest discover -s tests -v` (21건) · `node tests/test_web.cjs` (8 assertions).
+- **테스트**: `python3 -m unittest discover -s tests -v` (22건) · `node tests/test_web.cjs` (8 assertions).
 
 유실됐다면 위 "공유하는 것"의 마크업·규칙대로 복원한다. 스케줄·프론트매터(`meta.json`, `action.md` frontmatter)는 이 문서와 무관하게 변경하지 않는다.
