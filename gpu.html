@@ -221,6 +221,7 @@
     /* ── 공통 상단 이동 메뉴 (index.html / optimize.html / gpu.html 동일 마크업·스타일) ── */
     .site-nav {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       align-self: flex-start;
       max-width: 100%;
@@ -248,6 +249,10 @@
       color: var(--on-key);
     }
     .site-nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .site-nav { border-radius: 20px; }
+      .site-nav a { padding: 0 11px; font-size: 13px; min-height: 38px; }
+    }
     .footer-note {
       text-align: center;
       font-size: 12px;
@@ -401,6 +406,7 @@
       <a href="./index.html">게임 달력</a>
       <a href="./optimize.html">최적화 가이드</a>
       <a href="./gpu.html" aria-current="page">GPU 비교</a>
+      <a href="./pc-check.html">내 PC 구동 진단</a>
     </nav>
 
     <header class="hero">

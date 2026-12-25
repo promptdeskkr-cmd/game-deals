@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) · GA4 (G-RVTSQVCP76) — 이 페이지에는 정확히 1회만 넣는다. 자동 갱신 시 지우지 마세요 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVTSQVCP76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RVTSQVCP76');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>내 PC 게임 구동 진단 · 효율주의</title>
+  <meta name="description" content="공식 게임 요구 사양과 내 PC 부품(CPU·GPU·RAM·VRAM·저장장치)을 비교해 권장·최소 충족 여부를 참고 판정하는 도구입니다. 실제 FPS나 실행을 보장하지 않아요.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="효율주의">
+  <meta property="og:title" content="내 PC 게임 구동 진단 · 효율주의">
+  <meta property="og:description" content="내 부품을 선택하고 게임 공식 요구 사양과 비교해요. 실제 FPS나 실행을 보장하는 도구가 아니에요.">
+  <meta property="og:url" content="https://promptdeskkr-cmd.github.io/game-deals/pc-check.html">
+  <meta name="twitter:card" content="summary">
+  <script>
+    /* 공통 다크 모드(gdc_theme)를 첫 페인트 전에 적용 — index.html/optimize.html/gpu.html과 같은 키·값(light/dark)을 공유한다 */
+    (function () {
+      try {
+        var t = localStorage.getItem("gdc_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <!-- 보존 규칙(자동 갱신 필수): 이 페이지와 상단 공통 이동 메뉴(<nav class="site-nav">)를 삭제·덮어쓰지 마세요. README.md 참고 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --red: #C62828;
+      --red-soft: rgba(198, 40, 40, .10);
+      --amber: #A15C00;
+      --amber-soft: rgba(161, 92, 0, .12);
+      --green: #166534;
+      --green-soft: rgba(22, 101, 52, .11);
+      --blue: #1D4ED8;
+      --blue-soft: rgba(29, 78, 216, .10);
+      --track: #E5E7EB;
+      --shadow: 0 3px 18px rgba(48, 38, 92, .05);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #FF8A80;
+      --red-soft: rgba(255, 138, 128, .15);
+      --amber: #FFD180;
+      --amber-soft: rgba(255, 209, 128, .15);
+      --green: #86EFAC;
+      --green-soft: rgba(134, 239, 172, .14);
+      --blue: #93C5FD;
+      --blue-soft: rgba(147, 197, 253, .14);
+      --track: rgba(255, 255, 255, .12);
+      --shadow: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --red: #FF8A80;
+        --red-soft: rgba(255, 138, 128, .15);
+        --amber: #FFD180;
+        --amber-soft: rgba(255, 209, 128, .15);
+        --green: #86EFAC;
+        --green-soft: rgba(134, 239, 172, .14);
+        --blue: #93C5FD;
+        --blue-soft: rgba(147, 197, 253, .14);
+        --track: rgba(255, 255, 255, .12);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      transition: background 160ms ease-out, color 160ms ease-out;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero {
+      background:
+        radial-gradient(120% 130% at 0% 0%, rgba(124, 58, 237, .85) 0%, rgba(124, 58, 237, 0) 55%),
+        radial-gradient(110% 120% at 100% 0%, rgba(37, 99, 235, .80) 0%, rgba(37, 99, 235, 0) 55%),
+        linear-gradient(135deg, #1B1035 0%, #171A3A 50%, #0F1C3F 100%);
+      border-radius: 20px;
+      padding: 20px;
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .14);
+      color: #FFFFFF;
+    }
+    .hero-icon .glyph { width: 24px; height: 24px; }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .74);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      background: rgba(255, 255, 255, .10);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .theme-btn:active { transform: scale(.97); }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #111214;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-btn:active { transform: scale(.97); }
+
+    /* ── 공통 상단 이동 메뉴 (index.html / optimize.html / gpu.html 동일 마크업·스타일) ── */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-self: flex-start;
+      max-width: 100%;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: var(--quiet);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 120ms ease-out, color 120ms ease-out;
+    }
+    .site-nav a:hover { color: var(--text); }
+    .site-nav a[aria-current="page"] {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .site-nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .site-nav { border-radius: 20px; }
+      .site-nav a { padding: 0 11px; font-size: 13px; min-height: 38px; }
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      padding-top: 4px;
+    }
+    .footer-note a {
+      color: inherit;
+      font-weight: 600;
+    }
+    .glyph {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+    #theme-icon [hidden] { display: none; }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      min-width: 0;
+      box-shadow: var(--shadow);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -.02em; }
+    .panel h3 { margin: 0 0 8px; font-size: 15px; }
+    .sub { font-size: 13px; line-height: 1.55; color: var(--quiet); margin: 10px 0 0; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      min-width: 0;
+    }
+    button, select, input {
+      font: inherit;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      padding: 10px 12px;
+    }
+    button { cursor: pointer; font-weight: 650; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    label select, label input { width: 100%; min-width: 0; font-weight: 600; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pick {
+      padding: 13px;
+      background: var(--fill);
+      border-radius: 14px;
+      min-width: 0;
+    }
+    .pick label + label { margin-top: 8px; }
+    .pick input { background: var(--card); }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .metric {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--fill);
+      min-width: 0;
+    }
+    .metric small { display: block; color: var(--quiet); font-size: 12px; }
+    .metric strong {
+      display: block;
+      font-size: clamp(17px, 3vw, 24px);
+      line-height: 1.35;
+      color: var(--blue);
+      overflow-wrap: anywhere;
+      margin: 3px 0;
+    }
+    .metric span { display: block; font-size: 12px; color: var(--quiet); overflow-wrap: anywhere; }
+    .notice { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+    .notice.error { color: var(--red); font-weight: 600; }
+    .note {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--fill);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--quiet);
+    }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; }
+    .filters label { flex: 1; min-width: 125px; }
+    .filters button { flex: none; }
+    .list { display: grid; gap: 8px; }
+    .gpu {
+      display: grid;
+      grid-template-columns: minmax(130px, 1.1fr) minmax(110px, 1.4fr) 78px minmax(105px, .8fr);
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--fill);
+    }
+    .gpu.base { background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+    .gpu-name { font-size: 14px; font-weight: 750; min-width: 0; }
+    .gpu-name small { display: block; color: var(--quiet); font-size: 12px; font-weight: 500; }
+    .bar { height: 9px; border-radius: 8px; background: var(--track); overflow: hidden; margin-top: 4px; }
+    .fill { height: 100%; background: var(--blue); border-radius: 8px; min-width: 1px; }
+    .gpu-score { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; }
+    .gpu-score small { font-size: 11px; color: var(--quiet); font-weight: 500; }
+    .fps { font-weight: 750; text-align: right; font-size: 14px; }
+    .fps small { display: block; color: var(--quiet); font-size: 11px; font-weight: 500; }
+    .add { font-size: 12px; padding: 7px 8px; min-height: 40px; background: var(--card); color: var(--blue); font-weight: 700; }
+    .empty { text-align: center; padding: 20px; color: var(--quiet); }
+    .stat { font-size: 13px; color: var(--quiet); margin-bottom: 8px; }
+    .source { font-size: 13px; color: var(--quiet); overflow-wrap: anywhere; }
+    .source p { margin: 8px 0; }
+    .source p:first-of-type { margin-top: 0; }
+    .source a { color: var(--blue); }
+    @media (max-width: 650px) {
+      .hero { padding: 18px 16px; }
+      .panel { padding: 14px; }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls label:last-child { grid-column: 1 / -1; }
+      .pair { gap: 8px; }
+      .pick { padding: 10px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric:last-child { grid-column: 1 / -1; }
+      .gpu { grid-template-columns: minmax(0, 1fr) 76px; gap: 6px 10px; }
+      .gpu-name { grid-column: 1; }
+      .fps { grid-row: 1; grid-column: 2; }
+      .gpu-bar { grid-column: 1; grid-row: 2; }
+      .add { grid-column: 2; grid-row: 2; min-width: 0; }
+      .filters label { min-width: 90px; }
+      .metric strong { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+
+    /* ── 내 PC 구동 진단 전용 ── */
+    .inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .inputs .wide { grid-column: span 2; }
+    .inputs select, .inputs input { width: 100%; min-width: 0; font-weight: 600; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .primary { background: var(--key); color: var(--on-key); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .game { background: var(--fill); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .game.selected { background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+    .game .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .game h3 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+    .game p { margin: 0; }
+    .game .sub { margin: 0; font-size: 12px; }
+    .game button { margin-top: 6px; text-align: left; background: var(--card); color: var(--blue); font-weight: 700; min-height: 40px; }
+    .status { display: inline-flex; align-self: start; padding: 4px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+    .status.ok { background: var(--green-soft); color: var(--green); }
+    .status.warn { background: var(--amber-soft); color: var(--amber); }
+    .status.bad { background: var(--red-soft); color: var(--red); }
+    .status.muted { background: var(--card); color: var(--quiet); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .req { border-radius: 14px; background: var(--fill); padding: 13px; min-width: 0; }
+    .req h3 { font-size: 15px; margin: 0 0 4px; }
+    .req dl { margin: 0; font-size: 13px; }
+    .req dt { font-weight: 700; margin-top: 8px; color: var(--text); }
+    .req dd { margin: 2px 0 0; color: var(--quiet); overflow-wrap: anywhere; }
+    .checkrow { padding: 9px 0; box-shadow: inset 0 -1px 0 var(--fill); }
+    .checkrow:last-child { box-shadow: none; }
+    .checkrow strong { font-size: 13px; }
+    .checkrow span { font-size: 13px; color: var(--quiet); display: block; }
+    .result-list { margin: 0; padding-left: 19px; font-size: 13px; line-height: 1.6; }
+    .result-list li { margin: 4px 0; }
+    .linkrow { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
+    .linkrow a { color: var(--blue); font-weight: 600; }
+    #detailTitle:focus { outline: none; }
+    .source p { margin: 8px 0; }
+    .source p:first-of-type { margin-top: 0; }
+    @media (max-width: 650px) {
+      .inputs { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .inputs .wide { grid-column: 1 / -1; }
+      .cards, .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style><body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="사이트 이동">
+      <a href="./index.html">게임 달력</a>
+      <a href="./optimize.html">최적화 가이드</a>
+      <a href="./gpu.html">GPU 비교</a>
+      <a href="./pc-check.html" aria-current="page">내 PC 구동 진단</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title">
+          <span class="hero-icon" aria-hidden="true">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M8 20h8"></path>
+              <path d="M12 16v4"></path>
+              <path d="M8 10.5l2.5 2.5L16 7.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h1>내 PC 게임 구동 진단</h1>
+            <p class="hero-sub">효율주의 · 게임 공식 요구 사양과 내 PC 부품 비교 · 실제 FPS나 실행을 보장하는 도구가 아니에요</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <span class="hero-note">자료 확인 2026-12-26 · Steam 공식 요구 사양 · PassMark 참고</span>
+        <div class="hero-buttons">
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
+            <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g id="theme-icon-sun">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </g>
+              <g id="theme-icon-moon" hidden>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </g>
+            </svg>
+            <span id="theme-label">다크 모드</span>
+          </button>
+          <a class="hero-btn" href="./index.html">게임 달력</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="pc-heading">
+        <h2 id="pc-heading">내 PC 사양</h2>
+        <p class="sub">Windows 10/11 64비트 데스크톱 PC 기준이에요. 작업 관리자 → 성능에서 CPU, GPU, 메모리를 확인할 수 있어요.</p>
+        <div class="inputs">
+          <label class="wide">CPU<select id="cpu"></select></label>
+          <label>시스템 RAM (GB)<select id="ram"><option value="">선택</option><option>4</option><option>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option><option>96</option><option>128</option></select></label>
+          <label class="wide">GPU<select id="gpu"></select></label>
+          <label>전용 VRAM (GB)<select id="vram"><option value="">모름 / 선택</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>11</option><option>12</option><option>16</option><option>20</option><option>24</option><option>32</option></select></label>
+          <label>설치할 저장장치<select id="disk"><option value="">모름 / 선택</option><option value="ssd">SSD</option><option value="hdd">HDD</option></select></label>
+          <label>남은 저장 공간 (GB)<input id="space" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="예: 200"></label>
+          <label>목표 해상도<select id="res"><option value="1080">FHD · 1080p</option><option value="1440">QHD · 1440p</option><option value="2160">4K · 2160p</option></select></label>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="run">사양 비교</button>
+          <button type="button" id="reset">입력 초기화</button>
+        </div>
+        <p class="sub">입력한 사양은 이 페이지 안에서만 사용하며 자동 수집하거나 저장하지 않아요. 목표 해상도를 바꿔도 게임 공식 요구 사양 자체는 바뀌지 않아요.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">게임별 진단 결과</h2>
+        <div class="filters">
+          <label>게임 검색<input id="search" type="search" placeholder="게임 이름"></label>
+          <label>결과 필터<select id="filter"><option value="all">전체</option><option value="rec">권장 사양 참고 충족</option><option value="min">최소 사양 참고 충족</option><option value="review">추가 확인 필요</option><option value="low">최소 미달 가능</option></select></label>
+        </div>
+        <p id="summary" class="sub" aria-live="polite"></p>
+        <div id="games" class="cards" style="margin-top:12px"></div>
+      </section>
+
+      <section class="panel" id="detail" aria-labelledby="detailTitle">
+        <h2 id="detailTitle" tabindex="-1">게임별 공식 사양</h2>
+        <p class="sub" id="detailInfo"></p>
+        <div class="detail-grid" id="requirements"></div>
+        <h3>항목별 확인</h3>
+        <div id="checks" aria-live="polite"></div>
+        <h3 style="margin-top:12px">다음 조치</h3>
+        <ul class="result-list" id="actions"></ul>
+        <div class="note" id="setting"></div>
+        <div class="linkrow">
+          <a id="source" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">공식 스토어 요구 사양</a>
+          <a href="./optimize.html">최적화 가이드</a>
+          <a href="./gpu.html">GPU 성능 비교</a>
+        </div>
+      </section>
+
+      <section class="panel source" aria-labelledby="method-heading">
+        <h2 id="method-heading">판정 방식과 출처</h2>
+        <p>공식 사양에 기재된 모델은 직접 대조하고, 그 외 등록된 모델은 PassMark CPU Mark(멀티스레드) 및 G3D Mark 점수를 참고해요. 공식 대안 중 동일 제조사 모델을 우선 비교하며, 다른 모델에는 15%의 여유 구간을 적용해 경계값을 ‘추가 확인’으로 표시해요. 이 여유 구간은 사이트 자체 정책이지 게임사의 기준이 아니에요. CPU 단일 스레드, 명령어, 드라이버, GPU 기능, 노트북 전력 제한, 발열, 게임 최적화까지 판정하지는 못해요.</p>
+        <p>공식 요구 사양은 Steam의 게임별 Windows 표기(2026-12-26 확인)를 옮긴 것이고, 게임 버전·업데이트에 따라 달라질 수 있어요. 벤치마크 점수는 공개 PassMark 목록과 개별 모델 페이지에서 확인한 자료의 스냅샷이며 실제 변경될 수 있어요. RX 470은 통합 점수만 있어 직접 일치 외에는 비교하지 않아요.</p>
+        <p><a href="https://www.cpubenchmark.net/cpu-list/" target="_blank" rel="noopener noreferrer">Intel CPU Mark</a> · <a href="https://www.cpubenchmark.net/cpu-list/amd" target="_blank" rel="noopener noreferrer">AMD CPU Mark</a> · <a href="https://www.videocardbenchmark.net/gpu_list.php" target="_blank" rel="noopener noreferrer">GPU G3D Mark</a></p>
+        <p>정확한 모델이 목록에 없거나 입력이 부족하면 판정 보류가 정상이에요. 운영체제·DirectX·드라이버·게임 버전 등 별도 요구 사항은 공식 페이지에서 확인해 주세요. 이 도구는 특정 게임의 FPS나 GPU 병목률을 추정하지 않으며, 게임이 실행된다는 것을 보장하지 않아요.</p>
+      </section>
+    </main>
+
+    <p class="footer-note">효율주의 · PC 게임 구동 사양 확인 · 자료 확인 2026-12-26<br><a href="./index.html">무료·초특가 게임 달력</a> · <a href="./optimize.html">최적화 가이드</a> · <a href="./gpu.html">GPU 비교</a> · <a href="https://www.youtube.com/@promptdeskkr" target="_blank" rel="noopener">효율주의 유튜브</a></p>
+  </div>
+
+  <script>
+    'use strict';
+    // Numeric benchmark facts: PassMark CPU Mark and G3D Mark (source links above).
+    // The comparison is an explicitly approximate proxy, never a game FPS prediction or a guarantee that a game runs.
+    const CPU=[
+    ['i5-4440','Intel Core i5-4440','Intel',4804],['i5-4690','Intel Core i5-4690','Intel',5595],['i5-6600','Intel Core i5-6600','Intel',6073],['i5-8400','Intel Core i5-8400','Intel',9235],['i5-12400f','Intel Core i5-12400F','Intel',19511],['i5-14400f','Intel Core i5-14400F','Intel',25367],['i7-4770k','Intel Core i7-4770K','Intel',7152],['i7-6700','Intel Core i7-6700','Intel',8033],['i7-8700','Intel Core i7-8700','Intel',12731],['i7-8700k','Intel Core i7-8700K','Intel',13554],['i7-12700','Intel Core i7-12700','Intel',29722],['fx8350','AMD FX-8350','AMD',6097],['r3-3300x','AMD Ryzen 3 3300X','AMD',12577],['r5-1400','AMD Ryzen 5 1400','AMD',7749],['r5-1600','AMD Ryzen 5 1600','AMD',12251],['r5-2600','AMD Ryzen 5 2600','AMD',13114],['r5-3600','AMD Ryzen 5 3600','AMD',17642],['r5-3600x','AMD Ryzen 5 3600X','AMD',18108],['r5-5600x','AMD Ryzen 5 5600X','AMD',21821],['r5-7500f','AMD Ryzen 5 7500F','AMD',26488],['r7-7800x3d','AMD Ryzen 7 7800X3D','AMD',34284],['r7-9800x3d','AMD Ryzen 7 9800X3D','AMD',39915],['snapdragon','Snapdragon X Elite (ARM)','ARM',null]
+    ].map(([id,name,brand,score])=>({id,name,brand,score}));
+    const GPU=[
+    ['gtx670','GTX 670','NVIDIA',5370],['gtx960','GTX 960','NVIDIA',6152],['gtx970','GTX 970','NVIDIA',9634],['gtx1050','GTX 1050','NVIDIA',5057],['gtx1060-3','GTX 1060 3GB','NVIDIA',9858],['gtx1060-6','GTX 1060 6GB','NVIDIA',10007],['gtx1070','GTX 1070','NVIDIA',13510],['gtx1080ti','GTX 1080 Ti','NVIDIA',18598],['gtx1650','GTX 1650','NVIDIA',7859],['rtx2060','RTX 2060','NVIDIA',14068],['rtx2060s','RTX 2060 SUPER','NVIDIA',16449],['rtx2070','RTX 2070','NVIDIA',16057],['rtx3060-12','RTX 3060 12GB','NVIDIA',16692],['rtx3060ti','RTX 3060 Ti','NVIDIA',20203],['rtx4060','RTX 4060','NVIDIA',19474],['rtx5060','RTX 5060','NVIDIA',20569],['rtx5060ti16','RTX 5060 Ti 16GB','NVIDIA',22642],['rtx5070','RTX 5070','NVIDIA',28690],['rtx5070ti','RTX 5070 Ti','NVIDIA',32339],['rtx5080','RTX 5080','NVIDIA',35662],['rtx5090','RTX 5090','NVIDIA',39054],['hd7870','Radeon HD 7870','AMD',4573],['rx470','RX 470','AMD',null],['rx480','RX 480','AMD',8523],['rx580','RX 580','AMD',8780],['rx5500xt','RX 5500 XT','AMD',9039],['rx5700xt','RX 5700 XT','AMD',16007],['vega56','RX Vega 56','AMD',12907],['rx9060xt16','RX 9060 XT 16GB','AMD',20151],['rx9070xt','RX 9070 XT','AMD',26937],['a380','Arc A380','Intel',6348],['a580','Arc A580','Intel',12065],['a770','Arc A770','Intel',13390],['b580','Arc B580','Intel',16093],['adreno','Adreno X1 (ARM)','ARM',null]
+    ].map(([id,name,brand,score])=>({id,name,brand,score}));
+    const gpuReq=(id,vram=null)=>({id,vram});
+    const req=(cpu,gpu,ram,storage,disk,target='')=>({cpu,gpu,ram,storage,disk,target});
+    // Official Windows requirements from Steam store pages (checked 2026-12-26). Keys match index.html PC_CHECK_GAMES.
+    const GAMES=[
+    {id:'hogwarts',name:'호그와트 레거시',en:'Hogwarts Legacy',url:'https://store.steampowered.com/app/990080/',min:req(['i5-6600','r5-1400'],[gpuReq('gtx960',4),gpuReq('rx470',4)],16,85,'preferred','720p · 30 FPS · 낮음'),rec:req(['i7-8700','r5-3600'],[gpuReq('gtx1080ti'),gpuReq('rx5700xt'),gpuReq('a770')],16,85,'ssd','1080p · 60 FPS · 높음'),note:'공식 권장 대상은 1080p 높음 설정. 더 높은 해상도와 RT는 별도 실측이 필요해요.'},
+    {id:'wildhearts',name:'와일드 하츠',en:'WILD HEARTS',url:'https://store.steampowered.com/app/1938010/',min:req(['i5-8400','r5-2600'],[gpuReq('gtx1060-6',6),gpuReq('rx5500xt',8)],12,80,'any','1080p · 30 FPS · 가장 낮음'),rec:req(['i7-8700k','r5-3600'],[gpuReq('rtx2070',8),gpuReq('rx5700xt',8)],16,80,'any','1080p · 60 FPS · 일반'),note:'공식 네트워크 및 사운드 요구 사항도 확인해 주세요.'},
+    {id:'metro',name:'메트로 엑소더스',en:'Metro Exodus (기본판)',url:'https://store.steampowered.com/app/412020/',min:req(['i5-4440'],[gpuReq('gtx670'),gpuReq('gtx1050'),gpuReq('hd7870')],8,59,'any'),rec:req(['i7-4770k'],[gpuReq('gtx1070'),gpuReq('rtx2060'),gpuReq('vega56')],8,59,'any'),note:'기본판 전용. Enhanced Edition은 별도 RT GPU 요구 사양이므로 이 결과를 적용하지 마세요.'},
+    {id:'elden',name:'엘든 링',en:'ELDEN RING',url:'https://store.steampowered.com/app/1245620/',min:req(['i5-8400','r3-3300x'],[gpuReq('gtx1060-3',3),gpuReq('rx580',4)],12,60,'any'),rec:req(['i7-8700k','r5-3600x'],[gpuReq('gtx1070',8),gpuReq('vega56',8)],16,60,'any'),note:'공식 표에 해상도·FPS 목표가 명시되어 있지 않아 예측값을 제공하지 않아요.'},
+    {id:'bg3',name:'발더스 게이트 3',en:"Baldur's Gate 3",url:'https://store.steampowered.com/app/1086940/',min:req(['i5-4690','fx8350','snapdragon'],[gpuReq('gtx970',4),gpuReq('rx480',4),gpuReq('a380',4),gpuReq('adreno',4)],8,150,'ssd'),rec:req(['i7-8700k','r5-3600'],[gpuReq('rtx2060s',8),gpuReq('rx5700xt',8),gpuReq('a580',8)],16,150,'ssd'),note:'SSD 필수. 이 도구는 x86 데스크톱만 판정하며 공식 표의 ARM 기기는 참고 표기만 해요.'},
+    {id:'cyberpunk',name:'사이버펑크 2077',en:'Cyberpunk 2077',url:'https://store.steampowered.com/app/1091500/',min:req(['i7-6700','r5-1600'],[gpuReq('gtx1060-6',6),gpuReq('rx580',8),gpuReq('a380')],12,70,'ssd'),rec:req(['i7-12700','r7-7800x3d'],[gpuReq('rtx2060s'),gpuReq('rx5700xt'),gpuReq('a770')],16,70,'ssd'),note:'기본 공식 Windows 표 기준. RT·패스 트레이싱 및 고해상도 별도 사양은 여기에서 판정하지 않아요.'}
+    ];
+    const by=(a,id)=>a.find(x=>x.id===id);
+    const $=id=>document.getElementById(id);
+    const result=(code,text)=>({code,text});
+    function checkModel(id,models,alts,isGPU=false,vram=null){
+      if(!id)return result('unknown','모델을 선택해 주세요');
+      if(id==='other')return result('unknown','목록에 없는 모델 · 공식 사양 직접 확인 필요');
+      const model=by(models,id);if(!model||model.brand==='ARM')return result('unknown','등록된 데스크톱 모델 확인 필요');
+      const candidates=alts.map(a=>typeof a==='string'?{id:a,vram:null}:a).map(a=>({...a,part:by(models,a.id)})).filter(a=>a.part&&a.part.brand!=='ARM');
+      const exact=candidates.find(a=>a.id===id);
+      if(exact){
+        if(isGPU&&exact.vram!==null){
+          if(vram===null)return result('unknown','공식 동일 모델 · 전용 VRAM 입력 필요');
+          if(vram<exact.vram)return result('bad','공식 동일 모델이나 전용 VRAM '+exact.vram+'GB 이상 필요');
+        }
+        return result('ok','공식 요구 목록과 모델 일치');
+      }
+      const same=candidates.filter(a=>a.part.brand===model.brand&&a.part.score!==null);
+      const pool=same.length?same:candidates.filter(a=>a.part.score!==null);
+      if(model.score===null||!pool.length)return result('unknown','비교 가능한 벤치마크 부족');
+      // Use an explicitly listed alternative; do not claim cross-vendor feature compatibility.
+      const enough=pool.filter(a=>model.score>=a.part.score*1.15);
+      if(enough.length){
+        if(isGPU){
+          const eligible=enough.filter(a=>a.vram===null||(vram!==null&&vram>=a.vram));
+          if(!eligible.length){
+            const need=Math.min(...enough.filter(a=>a.vram!==null).map(a=>a.vram));
+            return vram===null?result('unknown','성능 지표는 높지만 공식 VRAM 조건 확인 필요'):result('bad','성능 지표는 높지만 공식 VRAM 조건('+need+'GB 이상) 미달');
+          }
+          if(!same.length)return result('unknown','타 제조사 성능 지표는 높지만 호환성 확인 필요');
+        }
+        return result('approx','공식 대안보다 벤치마크 점수 15% 이상 높음 (참고)');
+      }
+      if(model.score<Math.min(...pool.map(a=>a.part.score))*.85)return result('bad','공식 대안보다 벤치마크 점수가 낮음 (참고)');
+      return result('unknown','성능 지표가 경계에 있어 실측·추가 확인 필요');
+    }
+    function num(v){if(v===''||v===null||v===undefined)return null;const n=Number(v);return Number.isFinite(n)&&Number.isInteger(n)&&n>=0&&n<=100000?n:null;}
+    function quantity(actual,min,unit){if(actual===null)return result('unknown','값을 입력해 주세요 (0~100,000 사이 정수)');return actual>=min?result('ok',actual+unit+' / 필요 '+min+unit):result('bad',actual+unit+' / 필요 '+min+unit+' · 부족');}
+    function checkDisk(disk,r){
+      if(r==='any')return result('ok','공식 표에 SSD 필수 조건 없음');
+      if(disk==='ssd')return result('ok','SSD 사용');
+      if(r==='preferred')return result('ok',disk==='hdd'?'HDD 지원 · SSD 권장':'SSD 권장 · HDD 지원 (저장장치 미입력)');
+      if(!disk)return result('unknown','SSD 여부 확인 필요');
+      return result('bad','공식 SSD 조건 미충족');
+    }
+    function tier(spec,r){return {CPU:checkModel(spec.cpu,CPU,r.cpu),GPU:checkModel(spec.gpu,GPU,r.gpu,true,spec.vram),RAM:quantity(spec.ram,r.ram,'GB'),저장공간:quantity(spec.space,r.storage,'GB'),저장장치:checkDisk(spec.disk,r.disk)};}
+    function classify(spec,g){
+      const min=tier(spec,g.min),rec=tier(spec,g.rec);
+      const pass=o=>Object.values(o).every(s=>s.code==='ok'||s.code==='approx');
+      const bad=o=>Object.values(o).some(s=>s.code==='bad');
+      let status;
+      if(bad(min))status='low';
+      else if(pass(rec))status='rec';
+      else if(pass(min))status='min';
+      else status='review';
+      return {min,rec,status};
+    }
+    const labels={rec:'권장 사양 참고 충족',min:'최소 사양 참고 충족',review:'추가 확인 필요',low:'최소 미달 가능'};
+    const styles={rec:'ok',min:'warn',review:'muted',low:'bad'};
+    let spec=null;let selected=GAMES[0].id;
+    function e(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+    function option(select,id,name){const n=e('option',name);n.value=id;select.append(n);}
+    function fillParts(select,parts){option(select,'','모델 선택');for(const x of parts.filter(x=>x.brand!=='ARM'))option(select,x.id,x.name);option(select,'other','기타 / 목록에 없음');}
+    function readSpec(){return {cpu:$('cpu').value,gpu:$('gpu').value,ram:num($('ram').value),vram:num($('vram').value),space:num($('space').value),disk:$('disk').value,res:$('res').value};}
+    function reqView(label,r){
+      const box=e('div',undefined,'req');box.append(e('h3',label));const dl=e('dl');
+      for(const [k,v] of [['CPU',r.cpu.map(id=>by(CPU,id).name).join(' / ')],['GPU',r.gpu.map(a=>by(GPU,a.id).name+(a.vram!==null?' (VRAM '+a.vram+'GB 이상)':'')).join(' / ')],['RAM',r.ram+'GB'],['저장 공간',r.storage+'GB'],['저장장치',r.disk==='ssd'?'SSD 필요':r.disk==='preferred'?'SSD 권장, HDD 지원':'공식 표 별도 지정 없음'],['공식 목표',r.target||'해상도·FPS 목표 미표기']]){dl.append(e('dt',k),e('dd',v));}
+      box.append(dl);return box;
+    }
+    function showList(){
+      const search=$('search').value.trim().toLowerCase(),filter=$('filter').value;
+      const rows=GAMES.filter(g=>(g.name+' '+g.en).toLowerCase().includes(search)).map(g=>({g,c:spec?classify(spec,g):null})).filter(x=>filter==='all'||x.c?.status===filter);
+      const list=$('games');list.replaceChildren();
+      let sum=rows.length+'개 게임 · '+(spec?'입력 사양 기준':'사양을 입력한 후 비교해 주세요.');
+      if(spec&&spec.res!=='1080')sum+=' · 공식 표 목표는 1080p 기준이라 '+(spec.res==='1440'?'QHD':'4K')+'는 별도 확인이 필요해요.';
+      $('summary').textContent=sum;
+      if(!rows.length){list.append(e('p','조건에 맞는 게임이 없어요.','empty'));return;}
+      for(const {g,c} of rows){
+        const box=e('article',undefined,'game'+(g.id===selected?' selected':''));
+        const row=e('div',undefined,'row');row.append(e('h3',g.name),e('span',c?labels[c.status]:'진단 전','status '+(c?styles[c.status]:'muted')));
+        box.append(row,e('p',g.en,'sub'),e('p','RAM '+g.min.ram+'GB / 권장 '+g.rec.ram+'GB · '+g.min.storage+'GB 공간','sub'));
+        const btn=e('button','공식 사양 · 상세 보기');btn.type='button';btn.setAttribute('aria-label',g.name+' 공식 사양 상세 보기');
+        btn.addEventListener('click',()=>{selected=g.id;showList();showDetail();$('detailTitle').focus();});
+        box.append(btn);list.append(box);
+      }
+    }
+    function showDetail(){
+      const g=by(GAMES,selected)||GAMES[0];
+      $('detailTitle').textContent=g.name+' · 공식 사양';$('detailInfo').textContent=g.note;$('source').href=g.url;
+      $('requirements').replaceChildren(reqView('최소 사양',g.min),reqView('권장 사양',g.rec));
+      const checks=$('checks'),acts=$('actions');checks.replaceChildren();acts.replaceChildren();const c=spec?classify(spec,g):null;
+      if(!c){checks.append(e('p','내 PC 사양을 입력하면 항목별 비교가 표시돼요.','sub'));acts.append(e('li','CPU, GPU, RAM과 설치 공간을 확인해 주세요.'));}
+      else{
+        const add=(s)=>acts.append(e('li',s));const rs=c.status==='rec'?c.rec:c.min;
+        for(const [key,st] of Object.entries(rs)){const row=e('div',undefined,'checkrow');const lab=e('strong',key+' · '+({ok:'조건 확인',approx:'지표상 상회',unknown:'확인 필요',bad:'부족 가능'}[st.code]));row.append(lab,e('span',st.text));checks.append(row);}
+        if(c.status==='rec')add('입력한 항목은 권장 표에 부합하거나 성능 지표상 상회해요. 게임별 호환성과 실제 체감은 별도로 확인하세요.');
+        else{
+          for(const [key,st] of Object.entries(c.min)){if(st.code==='bad')add(key+' 최소 조건부터 확인하세요.');else if(st.code==='unknown')add(key+' 모델·용량 및 공식 요구 사양을 추가 확인하세요.');}
+          if(c.status==='min')for(const [key,st] of Object.entries(c.rec)){if(st.code!=='ok'&&st.code!=='approx')add(key+' 권장 조건 '+(st.code==='bad'?'미달 가능':'추가 확인')+': '+st.text);}
+          if(!acts.children.length)add('공식 요구 사양을 확인하고 실제 게임 설정에서 비교해 주세요.');
+        }
+      }
+      $('setting').textContent=(spec&&spec.res!=='1080'?'목표 '+(spec.res==='1440'?'QHD':'4K')+'는 공식 표만으로 적합 여부를 판단할 수 없어요. ':'')+(g.rec.target?'공식 권장 목표: '+g.rec.target+'. ':'공식 권장 표에 구체적인 FPS 목표가 없어요. ')+'실제 게임에서는 낮은 설정부터 시작해 프레임타임과 1% low를 보며 조절하세요. RT는 별도 확인 대상이에요.';
+    }
+    function render(){showList();showDetail();}
+    fillParts($('cpu'),CPU);fillParts($('gpu'),GPU);
+    try{const id=new URLSearchParams(location.search).get('game');if(GAMES.some(g=>g.id===id))selected=id;}catch{}
+    $('run').addEventListener('click',()=>{spec=readSpec();render();});
+    for(const id of ['cpu','gpu','ram','vram','space','disk','res']){
+      const h=()=>{if(spec!==null){spec=readSpec();render();}};
+      $(id).addEventListener('input',h);$(id).addEventListener('change',h);
+    }
+    $('space').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('run').click();}});
+    $('reset').addEventListener('click',()=>{for(const id of ['cpu','gpu','ram','vram','space','disk','search'])$(id).value='';$('res').value='1080';$('filter').value='all';spec=null;render();});
+    $('search').addEventListener('input',showList);$('filter').addEventListener('change',showList);
+    render();
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+      var SUN = "theme-icon-sun";
+      var MOON = "theme-icon-moon";
+      var toggle = document.getElementById("theme-toggle");
+      var label = document.getElementById("theme-label");
+      if (!toggle || !label) return;
+
+      function effectiveTheme() {
+        var explicit = document.documentElement.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function applyThemeLabel() {
+        var isDark = effectiveTheme() === "dark";
+        var sun = document.getElementById(SUN);
+        var moon = document.getElementById(MOON);
+        if (sun) sun.toggleAttribute("hidden", isDark);
+        if (moon) moon.toggleAttribute("hidden", !isDark);
+        label.textContent = isDark ? "라이트 모드" : "다크 모드";
+      }
+
+      toggle.addEventListener("click", function () {
+        var next = effectiveTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("gdc_theme", next); } catch (e) {}
+        applyThemeLabel();
+      });
+
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function () { applyThemeLabel(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+
+      applyThemeLabel();
+    })();
+  </script>
+</body>
+</html>

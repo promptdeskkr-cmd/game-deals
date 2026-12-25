@@ -10,7 +10,7 @@
 
     gtag('config', 'G-RVTSQVCP76');
   </script>
-  <!-- 보존 규칙(자동 갱신 필수): 이 페이지의 상단 공통 이동 메뉴(<nav class="site-nav">), GA4(G-RVTSQVCP76) 스니펫 1회, gdc_theme 테마 스크립트, 같은 폴더의 optimize.html을 삭제·덮어쓰지 마세요. README.md 참고 -->
+  <!-- 보존 규칙(자동 갱신 필수): 이 페이지의 상단 공통 이동 메뉴(<nav class="site-nav">), GA4(G-RVTSQVCP76) 스니펫 1회, gdc_theme 테마 스크립트, 같은 폴더의 optimize.html·gpu.html·pc-check.html을 삭제·덮어쓰지 마세요. README.md 참고 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>무료·초특가 게임 달력 · 효율주의</title>
@@ -630,10 +630,12 @@
     .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .detail-actions .toggle-btn, .detail-actions .store-link { flex: 1 1 auto; justify-content: center; }
     .store-link.primary { background: var(--key); color: var(--on-key); }
+    .store-link.pc-check-link { background: var(--blue-soft); color: var(--blue); }
 
     /* ── 공통 상단 이동 메뉴 (index.html / optimize.html 동일 마크업·스타일) ── */
     .site-nav {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       align-self: flex-start;
       max-width: 100%;
@@ -661,6 +663,10 @@
       color: var(--on-key);
     }
     .site-nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .site-nav { border-radius: 20px; }
+      .site-nav a { padding: 0 11px; font-size: 13px; min-height: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -669,6 +675,7 @@
       <a href="./index.html" aria-current="page">게임 달력</a>
       <a href="./optimize.html">최적화 가이드</a>
       <a href="./gpu.html">GPU 비교</a>
+      <a href="./pc-check.html">내 PC 구동 진단</a>
     </nav>
 
     <header class="hero">
@@ -2498,6 +2505,21 @@
       if (genreFilter !== "all" && !set.has(genreFilter)) genreFilter = "all";
     }
 
+    /* ── pc-check.html 등록 게임 정확 일치 매칭 (pc-check.html GAMES.en 기준 · 부분 일치 없음) ── */
+    const PC_CHECK_GAMES = [
+      { key: "hogwarts", names: ["hogwarts legacy"] },
+      { key: "wildhearts", names: ["wild hearts"] },
+      { key: "metro", names: ["metro exodus"] },
+      { key: "elden", names: ["elden ring"] },
+      { key: "bg3", names: ["baldur's gate 3", "baldurs gate 3"] },
+      { key: "cyberpunk", names: ["cyberpunk 2077"] }
+    ];
+    function pcCheckKey(d) {
+      const base = String(d.title || "").replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, " ").trim().toLowerCase();
+      const hit = PC_CHECK_GAMES.find(g => g.names.includes(base));
+      return hit ? hit.key : null;
+    }
+
     /* ── 상세 모달 ── */
     function detailHTML(d) {
       const dd = ddayLabel(d.deadline);
@@ -2511,6 +2533,7 @@
       const rating = ratingInfo(d);
       const kor = koreanInfo(d);
       const genres = genresOf(d);
+      const pcKey = pcCheckKey(d);
 
       const badges = [];
       badges.push(`<span class="badge ${storeCls(d.store)}">${esc(storeLabel(d.store))}</span>`);
@@ -2576,6 +2599,7 @@
         <div class="detail-actions">
           <button class="toggle-btn ${saved ? "on" : ""}" type="button" data-action="save" data-id="${esc(d.id)}" aria-pressed="${saved}">${saved ? iconCheck() : iconBookmark()} ${saved ? "찜함" : "찜하기"}</button>
           <button class="toggle-btn ${claimed ? "on" : ""}" type="button" data-action="claim" data-id="${esc(d.id)}" aria-pressed="${claimed}">${iconCheck()} ${claimed ? "수령 완료됨" : "수령 완료 체크"}</button>
+          ${pcKey ? `<a class="store-link pc-check-link" href="./pc-check.html?game=${esc(pcKey)}">내 PC 구동 진단</a>` : ""}
           <a class="store-link primary" href="${esc(d.url)}" target="_blank" rel="noopener">공식 스토어에서 열기</a>
         </div>
         <p class="detail-note">가격·마감·지역 제한은 결제 전 공식 스토어에서 다시 확인해 주세요.</p>
