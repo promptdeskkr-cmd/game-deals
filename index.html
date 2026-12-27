@@ -2779,7 +2779,7 @@
       ["플랫포머", /플랫포머/]
     ];
     const PRICE_HISTORY_START = "2026-12-25";
-    const VALID_TABS = ["all", "free", "ultra", "under5k", "urgent", "saved", "claimed"];
+    const VALID_TABS = Array.from(document.querySelectorAll("#filter-chips [data-filter]"), chip => chip.dataset.filter);
 
     function esc(v) {
       return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2945,7 +2945,7 @@
       else if (stored === "kr") platformFilter = "direct";
 
       const pf = ssGet("gdc_price") || "all";
-      if (["all", "free", "under5000", "under10000", "ultra"].includes(pf)) priceFilter = pf;
+      if (Array.from(document.querySelectorAll("#price-filter option")).some(option => option.value === pf)) priceFilter = pf;
       const gf = ssGet("gdc_genre") || "all";
       genreFilter = gf;
       const sq = ssGet("gdc_search");
