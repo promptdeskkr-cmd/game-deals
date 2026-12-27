@@ -509,5 +509,33 @@
     "url": "https://store.steampowered.com/app/1062160/",
     "state": "partial",
     "first_seen": "2026-12-25T23:24:24+00:00"
+  },
+  "deal:unbeatable": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "UNBEATABLE",
+    "url": "https://store.epicgames.com/ko/p/unbeatable-e0ea49",
+    "state": "manual",
+    "first_seen": "2026-12-27T06:07:08+00:00"
+  },
+  "deal:memoria-gog": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Memoria",
+    "url": "https://www.gog.com/en/game/memoria",
+    "state": "manual",
+    "first_seen": "2026-12-27T06:07:08+00:00"
+  },
+  "steam:534380": {
+    "reason": "unregistered or ambiguous CPU: Intel Core i3-9100",
+    "title": "Dying Light 2 Stay Human: Reloaded Edition",
+    "url": "https://store.steampowered.com/app/534380/",
+    "state": "partial",
+    "first_seen": "2026-12-27T06:07:10+00:00"
+  },
+  "steam:1182620": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Impostor Factory",
+    "url": "https://store.steampowered.com/app/1182620/",
+    "state": "partial",
+    "first_seen": "2026-12-27T06:07:12+00:00"
   }
 }

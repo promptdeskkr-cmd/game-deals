@@ -711,7 +711,7 @@
         </div>
       </div>
       <div class="hero-actions">
-        <span class="hero-note">기준: 2026-12-26 08:25 KST 확인</span>
+        <span class="hero-note">기준: 2026-12-27 15:07 KST 확인</span>
         <div class="hero-buttons">
           <button class="theme-btn" id="theme-toggle" type="button" aria-label="라이트/다크 모드 전환">
             <svg class="glyph" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
@@ -812,13 +812,80 @@
   <script src="./web/diagnosis-link.js"></script>
   <script>
     const EVENTS = [
-      { id: "epic-m10", title: "에픽 무료 DEATHLOOP 마감 · 다음 무료 게임 공개", date: "2026-12-27T01:00:00+09:00", label: "12월 27일 (일) 01:00" },
+      { id: "epic-m11", title: "에픽 무료 UNBEATABLE 마감 · 다음 무료 게임 공개", date: "2026-12-28T01:00:00+09:00", label: "12월 28일 (월) 01:00" },
+      { id: "gog-memoria", title: "GOG 무료 Memoria 마감", date: "2026-12-28T23:00:00+09:00", label: "12월 28일 (월) 23:00" },
       { id: "ff7r", title: "FF7 리메이크 인터그레이드 할인 마감", date: "2027-01-01T01:00:00+09:00", label: "1월 1일 (금) 01:00" },
       { id: "steam-winter", title: "스팀 겨울 할인 · 무료 DLC 마감", date: "2027-01-05T03:00:00+09:00", label: "1월 5일 (화) 03:00" },
       { id: "epic-holiday", title: "에픽 홀리데이 세일 마감", date: "2027-01-08T01:00:00+09:00", label: "1월 8일 (금) 01:00" }
     ];
 
     const DEALS = [
+      {
+        "id": "unbeatable",
+        "title": "UNBEATABLE",
+        "store": "epic",
+        "type": "free",
+        "discount": "-100%",
+        "origPrice": "₩29,800",
+        "nowPrice": "무료",
+        "rating": "리듬 어드벤처",
+        "verdict": "지금 사기 추천",
+        "note": "에픽 무료 배포(한국 스토어 KR API 확인: 2026-12-27 01:00 ~ 12-28 01:00 KST) · 본편 무료(추가 콘텐츠 별도) · 정가 ₩29,800 보도 기준",
+        "deadline": "2026-12-28T01:00:00+09:00",
+        "url": "https://store.epicgames.com/ko/p/unbeatable-e0ea49",
+        "added": "12/27",
+        "priceHistory": [
+          {
+            "date": "2026-12-27",
+            "price": 0,
+            "store": "epic"
+          }
+        ]
+      },
+      {
+        "id": "memoria-gog",
+        "title": "Memoria",
+        "store": "gog",
+        "type": "free",
+        "discount": "-100%",
+        "origPrice": "$19.99",
+        "nowPrice": "무료",
+        "rating": "DRM-Free 어드벤처",
+        "verdict": "지금 사기 추천",
+        "note": "GOG 무료 배포 보도(12/28 23:00 KST 마감, 마케팅 메일 동의 조건·영어 음성, 한국어 미지원 확인 필요)",
+        "deadline": "2026-12-28T23:00:00+09:00",
+        "url": "https://www.gog.com/en/game/memoria",
+        "added": "12/27",
+        "priceHistory": [
+          {
+            "date": "2026-12-27",
+            "price": 0,
+            "store": "gog"
+          }
+        ]
+      },
+      {
+        "id": "dying-light-2-reloaded",
+        "title": "Dying Light 2 Stay Human: Reloaded Edition",
+        "store": "steam",
+        "type": "sale",
+        "discount": "-90%",
+        "origPrice": "₩66,000",
+        "nowPrice": "₩6,600",
+        "rating": "스팀 겨울 세일",
+        "verdict": "지금 사기 추천",
+        "note": "스팀 한국 상점 실측(12/27 ₩66,000→₩6,600, -90%) · 오픈월드 액션 RPG · 한국어 지원",
+        "deadline": "2027-01-05T03:00:00+09:00",
+        "url": "https://store.steampowered.com/app/534380/",
+        "added": "12/27",
+        "priceHistory": [
+          {
+            "date": "2026-12-27",
+            "price": 6600,
+            "store": "steam"
+          }
+        ]
+      },
       {
         "id": "deathloop",
         "title": "DEATHLOOP",
@@ -860,6 +927,11 @@
             "date": "2026-12-26",
             "price": 13400,
             "store": "steam"
+          },
+          {
+            "date": "2026-12-27",
+            "price": 13400,
+            "store": "steam"
           }
         ]
       },
@@ -882,6 +954,11 @@
             "date": "2026-12-26",
             "price": 6500,
             "store": "epic"
+          },
+          {
+            "date": "2026-12-27",
+            "price": 6500,
+            "store": "steam"
           }
         ]
       },
@@ -2508,6 +2585,11 @@
           },
           {
             "date": "2026-12-26",
+            "price": 2990,
+            "store": "steam"
+          },
+          {
+            "date": "2026-12-27",
             "price": 2990,
             "store": "steam"
           }
