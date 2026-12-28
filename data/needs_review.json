@@ -537,5 +537,82 @@
     "url": "https://store.steampowered.com/app/1182620/",
     "state": "partial",
     "first_seen": "2026-12-27T06:07:12+00:00"
+  },
+  "deal:monument-valley-3": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Monument Valley 3",
+    "url": "https://store.epicgames.com/ko/p/monument-valley-3-e8f642",
+    "state": "manual",
+    "first_seen": "2026-12-28T01:44:55+00:00"
+  },
+  "steam:612880": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Wolfenstein II: The New Colossus",
+    "url": "https://store.steampowered.com/app/612880/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:44:57+00:00"
+  },
+  "steam:1082430": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Before Your Eyes",
+    "url": "https://store.steampowered.com/app/1082430/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:44:59+00:00"
+  },
+  "steam:960170": {
+    "reason": "OS or architecture ambiguous",
+    "title": "DJMAX RESPECT V",
+    "url": "https://store.steampowered.com/app/960170/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:01+00:00"
+  },
+  "steam:1054490": {
+    "reason": "OS or architecture ambiguous",
+    "title": "WINGSPAN (윙스팬)",
+    "url": "https://store.steampowered.com/app/1054490/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:04+00:00"
+  },
+  "steam:239140": {
+    "reason": "missing core Windows fields",
+    "title": "Dying Light",
+    "url": "https://store.steampowered.com/app/239140/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:06+00:00"
+  },
+  "steam:8930": {
+    "reason": "missing core Windows fields",
+    "title": "Sid Meier's Civilization® V",
+    "url": "https://store.steampowered.com/app/8930/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:08+00:00"
+  },
+  "steam:361420": {
+    "reason": "additional compatibility requirements",
+    "title": "ASTRONEER",
+    "url": "https://store.steampowered.com/app/361420/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:11+00:00"
+  },
+  "steam:203160": {
+    "reason": "missing core Windows fields",
+    "title": "Tomb Raider Game of the Year",
+    "url": "https://store.steampowered.com/app/203160/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:13+00:00"
+  },
+  "steam:1142710": {
+    "reason": "OS or architecture ambiguous",
+    "title": "토탈워: 워해머 3",
+    "url": "https://store.steampowered.com/app/1142710/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:15+00:00"
+  },
+  "steam:433340": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Slime Rancher",
+    "url": "https://store.steampowered.com/app/433340/",
+    "state": "partial",
+    "first_seen": "2026-12-28T01:45:17+00:00"
   }
 }

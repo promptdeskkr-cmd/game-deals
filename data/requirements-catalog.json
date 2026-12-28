@@ -1696,5 +1696,450 @@
       }
     },
     "checked_at": "2026-12-27T06:07:12+00:00"
+  },
+  {
+    "id": "steam-612880",
+    "name": "Wolfenstein II: The New Colossus",
+    "url": "https://store.steampowered.com/app/612880/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Win7, 8.1, or 10 (64-Bit versions)",
+          "processor": "AMD FX-8350/Ryzen 5 1400 or Intel Core i5-3570/i7-3770",
+          "memory": "8 GB RAM",
+          "graphics": "Nvidia GTX 770 4GB/AMD Radeon R9 290 4GB or better",
+          "storage": "55 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 55000,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Win7, 8.1, or 10 64-Bit",
+          "processor": "AMD FX-9370/Ryzen 5 1600X or Intel Core i7-4770",
+          "memory": "16 GB RAM",
+          "graphics": "Nvidia GTX 1060 6GB/AMD Radeon RX 470 4GB or better",
+          "storage": "55 GB available space"
+        },
+        "ram_mb": 16384,
+        "storage_mb": 55000,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:44:57+00:00"
+  },
+  {
+    "id": "steam-1082430",
+    "name": "Before Your Eyes",
+    "url": "https://store.steampowered.com/app/1082430/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 64-bit and above",
+          "processor": "AMD Athlon X4 880K 4Ghz or Intel Pentium G4500 3.5Ghz",
+          "memory": "8 GB RAM",
+          "graphics": "Intel HD Graphics 520 or AMD Radeon Vega Integrated Graphics",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10 64-bit",
+          "processor": "AMD Ryzen 1500X 3.5Ghz or equivalent",
+          "memory": "8 GB RAM",
+          "graphics": "AMD RX 480, NVIDIA GTX 970, 4 GB of Video Memory and above",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:44:59+00:00"
+  },
+  {
+    "id": "steam-960170",
+    "name": "DJMAX RESPECT V",
+    "url": "https://store.steampowered.com/app/960170/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10, 11 (64 bit)",
+          "processor": "Intel Core i5-3570 or AMD FX-6350",
+          "memory": "8 GB RAM",
+          "graphics": "Intel HD Graphics 530, Geforce GT 730, Radeon HD 5670",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "120 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 120000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10, 11 (64 bit)",
+          "processor": "Intel Core i5-6600 or AMD Ryzen 5 1400",
+          "memory": "16 GB RAM",
+          "graphics": "Intel UHD Graphics 630, Geforce GTS 450, Radeon HD 5750",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "120 GB available space"
+        },
+        "ram_mb": 16384,
+        "storage_mb": 120000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": [
+          "i5-6600",
+          "r5-1400"
+        ],
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:45:01+00:00"
+  },
+  {
+    "id": "steam-1054490",
+    "name": "Wingspan",
+    "url": "https://store.steampowered.com/app/1054490/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Microsoft® Windows® 7 / 8 / 10 64 Bit",
+          "processor": "i5-2430M",
+          "memory": "4 GB RAM",
+          "graphics": "Nvidia GT540",
+          "storage": "2 GB available space",
+          "sound": "DirectX compatible"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:45:04+00:00"
+  },
+  {
+    "id": "steam-239140",
+    "name": "Dying Light",
+    "url": "https://store.steampowered.com/app/239140/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows® 7 64-bit / Windows® 8 64-bit / Windows® 8.1 64-bit",
+          "processor": "Intel® Core™ i5-2500 @3.3 GHz / AMD FX-8320 @3.5 GHz",
+          "memory": "4 GB RAM DDR3",
+          "storage": "40 GB free space",
+          "graphics": "NVIDIA® GeForce® GTX 560 / AMD Radeon™ HD 6870 (1GB VRAM)",
+          "directx": "Version 11",
+          "sound": "DirectX® compatible",
+          "notes": "Laptop versions of graphics cards may work but are NOT officially supported. Windows-compatible keyboard, mouse, optional controller (Xbox 360 Controller for Windows recommended)"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows® 7 64-bit / Windows® 8 64-bit / Windows® 8.1 64-bit",
+          "processor": "Intel® Core™ i5-4670K @3.4 GHz / AMD FX-8350 @4.0 GHz",
+          "memory": "8 GB RAM DDR3",
+          "storage": "40 GB free space",
+          "graphics": "NVIDIA® GeForce® GTX 780 / AMD Radeon™ R9 290 (2GB VRAM)",
+          "directx": "Version 11",
+          "sound": "DirectX® compatible",
+          "notes": "Laptop versions of graphics cards may work but are NOT officially supported. Windows-compatible keyboard, mouse, optional controller (Xbox 360 Controller for Windows recommended)"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-28T01:45:06+00:00"
+  },
+  {
+    "id": "steam-8930",
+    "name": "Sid Meier's Civilization® V",
+    "url": "https://store.steampowered.com/app/8930/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows® Vista SP2/ Windows® 7",
+          "processor": "Intel Core 2 Duo 1.8 GHz or AMD Athlon X2 64 2.0 GHz",
+          "memory": "2GB RAM",
+          "graphics": "256 MB ATI HD2600 XT or better, 256 MB nVidia 7900 GS or better, or Core i3 or better integrated graphics",
+          "directx": "DirectX® version 9.0c",
+          "storage": "8 GB Free",
+          "sound": "DirectX 9.0c-compatible sound card Note: Optimized for the touch-screen Ultrabook™ device"
+        },
+        "ram_mb": 2048,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows® Vista SP2/ Windows® 7",
+          "processor": "1.8 GHz Quad Core CPU",
+          "memory": "4 GB RAM",
+          "graphics": "512 MB ATI 4800 series or better, 512 MB nVidia 9800 series or better",
+          "directx": "DirectX® version 11",
+          "storage": "8 GB Free",
+          "sound": "DirectX 9.0c-compatible sound card Note: Optimized for the touch-screen Ultrabook™ device"
+        },
+        "ram_mb": 4096,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-28T01:45:08+00:00"
+  },
+  {
+    "id": "steam-361420",
+    "name": "ASTRONEER",
+    "url": "https://store.steampowered.com/app/361420/",
+    "status": "partial",
+    "reason": "additional compatibility requirements",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10 (64-bit)",
+          "processor": "X64 Dual Core CPU, 2+ GHz",
+          "memory": "4 GB RAM",
+          "graphics": "Discrete Non Mobile GPU with 1 GB Ram",
+          "directx": "Version 11",
+          "storage": "2 GB available space",
+          "sound": "Any",
+          "notes": "Internet connection required for online multiplayer"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 11 (64-bit)",
+          "processor": "X64 Quad Core CPU, 3+ GHz",
+          "memory": "8 GB RAM",
+          "graphics": "Discrete Non Mobile GPU with 2 GB RAM",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "4 GB available space",
+          "sound": "Any"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:45:11+00:00"
+  },
+  {
+    "id": "steam-203160",
+    "name": "Tomb Raider Game of the Year",
+    "url": "https://store.steampowered.com/app/203160/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP Service Pack 3, Windows Vista,7,8 (32bit/64bit)",
+          "processor": "Dual core CPU: AMD Athlon64 X2 2.1 Ghz (4050+), Intel Core2 Duo 1.86 Ghz (E6300)",
+          "memory": "1GB Memory (2GB on Vista)",
+          "graphics": "DirectX 9 graphics card with 512Mb Video RAM: AMD Radeon HD 2600 XT, nVidia 8600",
+          "directx": "9.0c",
+          "storage": "12 GB HD space Other Requirements:Broadband Internet connection"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows Vista, Windows 7 or Windows 8",
+          "processor": "Quad core CPU: AMD Phenom II X4 955, Intel Core i5-750",
+          "memory": "4 GB RAM",
+          "graphics": "DirectX 11 graphics card with 1GB Video RAM: AMD Radeon HD 5870, nVidia GTX 480",
+          "directx": "11",
+          "storage": "12 GB HD space Other Requirements:Broadband Internet connection"
+        },
+        "ram_mb": 4096,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-28T01:45:13+00:00"
+  },
+  {
+    "id": "steam-1142710",
+    "name": "Total War: WARHAMMER III",
+    "url": "https://store.steampowered.com/app/1142710/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 64-bit",
+          "processor": "Intel i3/Ryzen 3 series",
+          "memory": "6 GB RAM",
+          "graphics": "Nvidia GTX 900/AMD RX 400 series | Intel Iris Xe Graphics",
+          "directx": "Version 11",
+          "storage": "120 GB available space",
+          "notes": "This game may be updated over time and have paid for and free. additional content released for it. Please be aware that this may increase the minimum requirements for running the game above the specification stated here. Microsoft no longer supports Windows 10 or older versions."
+        },
+        "ram_mb": 6144,
+        "storage_mb": 120000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 10 64-bit",
+          "processor": "Intel i5/Ryzen 5 series",
+          "memory": "8 GB RAM",
+          "graphics": "Nvidia GeForce GTX 1660 Ti/AMD RX 5600-XT/Intel Arc A750",
+          "directx": "Version 11",
+          "storage": "120 GB available space",
+          "notes": "8GB Memory if using integrated GPU. Microsoft no longer supports Windows 10 or older versions."
+        },
+        "ram_mb": 8192,
+        "storage_mb": 120000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:45:15+00:00"
+  },
+  {
+    "id": "steam-433340",
+    "name": "Slime Rancher",
+    "url": "https://store.steampowered.com/app/433340/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7+",
+          "processor": "2.2GHz Dual Core",
+          "memory": "4 GB RAM",
+          "graphics": "512MB VRAM",
+          "directx": "Version 11",
+          "storage": "1 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-28T01:45:17+00:00"
   }
 ]
