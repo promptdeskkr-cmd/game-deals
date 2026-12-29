@@ -614,5 +614,82 @@
     "url": "https://store.steampowered.com/app/433340/",
     "state": "partial",
     "first_seen": "2026-12-28T01:45:17+00:00"
+  },
+  "deal:alien-isolation": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Alien: Isolation",
+    "url": "https://store.epicgames.com/ko/p/alien-isolation",
+    "state": "manual",
+    "first_seen": "2026-12-29T01:22:21+00:00"
+  },
+  "steam:357070": {
+    "reason": "OS or architecture ambiguous",
+    "title": "UBERMOSH",
+    "url": "https://store.steampowered.com/app/357070/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:23+00:00"
+  },
+  "steam:438480": {
+    "reason": "missing core Windows fields",
+    "title": "Rock 'N' Roll Defense",
+    "url": "https://store.steampowered.com/app/438480/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:25+00:00"
+  },
+  "steam:303390": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Dead Bits",
+    "url": "https://store.steampowered.com/app/303390/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:28+00:00"
+  },
+  "steam:618140": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Barro",
+    "url": "https://store.steampowered.com/app/618140/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:30+00:00"
+  },
+  "steam:539720": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Razortron 2000",
+    "url": "https://store.steampowered.com/app/539720/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:32+00:00"
+  },
+  "steam:1836120": {
+    "reason": "missing core Windows fields",
+    "title": "QUICKERFLAK",
+    "url": "https://store.steampowered.com/app/1836120/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:34+00:00"
+  },
+  "steam:562360": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Planes, Bullets and Vodka",
+    "url": "https://store.steampowered.com/app/562360/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:37+00:00"
+  },
+  "steam:636150": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Cyberhunt",
+    "url": "https://store.steampowered.com/app/636150/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:39+00:00"
+  },
+  "steam:412880": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Drift Streets Japan",
+    "url": "https://store.steampowered.com/app/412880/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:41+00:00"
+  },
+  "steam:1239260": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Barro F",
+    "url": "https://store.steampowered.com/app/1239260/",
+    "state": "partial",
+    "first_seen": "2026-12-29T01:22:44+00:00"
   }
 }

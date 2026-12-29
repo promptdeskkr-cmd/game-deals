@@ -2141,5 +2141,362 @@
       }
     },
     "checked_at": "2026-12-28T01:45:17+00:00"
+  },
+  {
+    "id": "steam-357070",
+    "name": "UBERMOSH",
+    "url": "https://store.steampowered.com/app/357070/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP",
+          "processor": "1.6Ghz+",
+          "memory": "2048 MB RAM",
+          "graphics": "512MB",
+          "storage": "390 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 390,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "processor": "2.2Ghz",
+          "graphics": "1024MB"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-29T01:22:23+00:00"
+  },
+  {
+    "id": "steam-438480",
+    "name": "Rock 'N' Roll Defense",
+    "url": "https://store.steampowered.com/app/438480/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP or Superior",
+          "processor": "2 Ghz",
+          "memory": "1 GB RAM",
+          "storage": "1 GB available space"
+        },
+        "ram_mb": 1024,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows XP or Superior",
+          "processor": "Dual Core 2,2 Ghz",
+          "memory": "2 GB RAM",
+          "storage": "1 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-29T01:22:25+00:00"
+  },
+  {
+    "id": "steam-303390",
+    "name": "Dead Bits",
+    "url": "https://store.steampowered.com/app/303390/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7/8/8.1/10 or compatible",
+          "processor": "2.0 GHz",
+          "memory": "2 GB RAM",
+          "graphics": "NVIDIA GeForce GT 240 (or better)",
+          "storage": "1 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-29T01:22:28+00:00"
+  },
+  {
+    "id": "steam-618140",
+    "name": "Barro",
+    "url": "https://store.steampowered.com/app/618140/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 SP1+",
+          "processor": "SSE2 instruction set support",
+          "memory": "2 GB RAM",
+          "graphics": "Graphics card with DX10 (shader model 4.0) capabilities",
+          "storage": "2 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-29T01:22:30+00:00"
+  },
+  {
+    "id": "steam-539720",
+    "name": "Razortron 2000",
+    "url": "https://store.steampowered.com/app/539720/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Microsoft® Windows® 7 or Later",
+          "processor": "Core I3 or better",
+          "memory": "2 GB RAM",
+          "graphics": "Compatible with DirectX 10",
+          "directx": "Version 10",
+          "storage": "500 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 500,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-29T01:22:32+00:00"
+  },
+  {
+    "id": "steam-1836120",
+    "name": "QUICKERFLAK",
+    "url": "https://store.steampowered.com/app/1836120/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows",
+          "processor": "2.0+ ghz",
+          "graphics": "Geforce 1050 or superior, Radeon RX470 or superior",
+          "directx": "Version 9.0c",
+          "storage": "250 MB available space"
+        },
+        "ram_mb": null,
+        "storage_mb": 250,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-29T01:22:34+00:00"
+  },
+  {
+    "id": "steam-562360",
+    "name": "Planes, Bullets and Vodka",
+    "url": "https://store.steampowered.com/app/562360/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Microsoft® Windows® XP or later",
+          "processor": "Dual Core 2.0 GHZ or Better",
+          "memory": "512 MB RAM MB RAM",
+          "graphics": "Compatible with DirectX 9",
+          "directx": "Version 9.0",
+          "storage": "150 MB available space"
+        },
+        "ram_mb": null,
+        "storage_mb": 150,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Microsoft® Windows® 7 or later",
+          "processor": "Dual Core 3.0 GHZ or higher",
+          "memory": "2 GB RAM",
+          "graphics": "Compatible with DirectX 9 or later",
+          "directx": "Version 9.0",
+          "storage": "150 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 150,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-29T01:22:37+00:00"
+  },
+  {
+    "id": "steam-636150",
+    "name": "Cyberhunt",
+    "url": "https://store.steampowered.com/app/636150/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Microsoft® Windows® XP or later",
+          "processor": "Dual Core 2.0 GHZ or Better",
+          "memory": "512 MB RAM",
+          "graphics": "Compatible with DirectX 9",
+          "directx": "Version 9.0",
+          "storage": "50 MB available space"
+        },
+        "ram_mb": 512,
+        "storage_mb": 50,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Microsoft® Windows® 7 or later",
+          "processor": "Dual Core 3.0 GHZ or higher",
+          "memory": "2 GB RAM",
+          "graphics": "Compatible with DirectX 9 or later",
+          "directx": "Version 9.0",
+          "storage": "50 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 50,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-29T01:22:39+00:00"
+  },
+  {
+    "id": "steam-412880",
+    "name": "Drift Streets Japan",
+    "url": "https://store.steampowered.com/app/412880/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "Intel Celeron, Pentium 4",
+          "memory": "1024 MB RAM",
+          "graphics": "Nvidia Geforce GTX275",
+          "directx": "Version 9.0",
+          "storage": "1 GB available space",
+          "notes": "Recommended DX11"
+        },
+        "ram_mb": 1024,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "processor": "Intel Pentium i3+",
+          "memory": "2048 MB RAM",
+          "graphics": "Nvidia Geforce GTX750",
+          "directx": "Version 11",
+          "storage": "1 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-29T01:22:41+00:00"
+  },
+  {
+    "id": "steam-1239260",
+    "name": "Barro F",
+    "url": "https://store.steampowered.com/app/1239260/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 SP1+",
+          "processor": "SSE2 instruction set support",
+          "memory": "2 GB RAM",
+          "graphics": "Graphics card with DX10 (shader model 4.0) capabilities",
+          "storage": "2 GB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-29T01:22:44+00:00"
   }
 ]
