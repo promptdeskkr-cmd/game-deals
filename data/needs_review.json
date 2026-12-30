@@ -691,5 +691,82 @@
     "url": "https://store.steampowered.com/app/1239260/",
     "state": "partial",
     "first_seen": "2026-12-29T01:22:44+00:00"
+  },
+  "deal:the-survivalists": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "The Survivalists",
+    "url": "https://store.epicgames.com/ko/p/the-survivalists-a43bfc",
+    "state": "manual",
+    "first_seen": "2026-12-30T01:18:07+00:00"
+  },
+  "steam:549100": {
+    "reason": "missing core Windows fields",
+    "title": "Gravnewton",
+    "url": "https://store.steampowered.com/app/549100/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:09+00:00"
+  },
+  "steam:398710": {
+    "reason": "missing core Windows fields",
+    "title": "Timberman",
+    "url": "https://store.steampowered.com/app/398710/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:12+00:00"
+  },
+  "steam:432350": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Epic Battle Fantasy 5",
+    "url": "https://store.steampowered.com/app/432350/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:14+00:00"
+  },
+  "steam:2763670": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Arctic Eggs",
+    "url": "https://store.steampowered.com/app/2763670/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:16+00:00"
+  },
+  "steam:1675830": {
+    "reason": "OS or architecture ambiguous",
+    "title": "1000xRESIST",
+    "url": "https://store.steampowered.com/app/1675830/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:18+00:00"
+  },
+  "steam:1044620": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Aokana - Four Rhythms Across the Blue",
+    "url": "https://store.steampowered.com/app/1044620/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:21+00:00"
+  },
+  "steam:568090": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Tattletail",
+    "url": "https://store.steampowered.com/app/568090/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:23+00:00"
+  },
+  "steam:553310": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Lethal League Blaze",
+    "url": "https://store.steampowered.com/app/553310/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:25+00:00"
+  },
+  "steam:559210": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Rakuen",
+    "url": "https://store.steampowered.com/app/559210/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:27+00:00"
+  },
+  "steam:1148760": {
+    "reason": "OS or architecture ambiguous",
+    "title": "I Was a Teenage Exocolonist",
+    "url": "https://store.steampowered.com/app/1148760/",
+    "state": "partial",
+    "first_seen": "2026-12-30T01:18:30+00:00"
   }
 }

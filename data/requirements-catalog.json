@@ -2498,5 +2498,364 @@
       }
     },
     "checked_at": "2026-12-29T01:22:44+00:00"
+  },
+  {
+    "id": "steam-549100",
+    "name": "Gravnewton",
+    "url": "https://store.steampowered.com/app/549100/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows Xp, Vista, 7, 8, 10",
+          "processor": "2.6 Ghz+",
+          "memory": "2 GB RAM",
+          "directx": "Version 10",
+          "storage": "50 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 50,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows Xp, Vista, 7, 8, 10",
+          "processor": "3.0 Ghz",
+          "memory": "4 GB RAM",
+          "directx": "Version 10",
+          "storage": "100 MB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 100,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-30T01:18:09+00:00"
+  },
+  {
+    "id": "steam-398710",
+    "name": "Timberman",
+    "url": "https://store.steampowered.com/app/398710/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "1.0 GHz Processor",
+          "memory": "2 GB RAM",
+          "graphics": "DirectX compatible graphics"
+        },
+        "ram_mb": 2048,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-30T01:18:12+00:00"
+  },
+  {
+    "id": "steam-432350",
+    "name": "Epic Battle Fantasy 5",
+    "url": "https://store.steampowered.com/app/432350/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "2.3 GHz Dual Core (or better for higher settings)",
+          "memory": "2 GB RAM",
+          "graphics": "Doesn't matter much",
+          "storage": "400 MB available space",
+          "notes": "Game can be played with mouse only"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 400,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:14+00:00"
+  },
+  {
+    "id": "steam-2763670",
+    "name": "Arctic Eggs",
+    "url": "https://store.steampowered.com/app/2763670/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 and up",
+          "processor": "ntel® Core™ i5-3470 or newer",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA GeForce GT 1030 or newer",
+          "storage": "1 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:16+00:00"
+  },
+  {
+    "id": "steam-1675830",
+    "name": "1000xRESIST",
+    "url": "https://store.steampowered.com/app/1675830/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10, 11",
+          "processor": "Intel Core i5",
+          "memory": "8 GB RAM",
+          "graphics": "GTX 1650 3GB VRAM",
+          "storage": "10 GB available space",
+          "sound": "Realtek Audio"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 10000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": [
+          {
+            "id": "gtx1650",
+            "vram": 3
+          }
+        ],
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10, 11",
+          "processor": "Intel Core i7",
+          "memory": "16 GB RAM",
+          "graphics": "GTX 1060 6GB VRAM",
+          "sound": "Realtek Audio"
+        },
+        "ram_mb": 16384,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-30T01:18:18+00:00"
+  },
+  {
+    "id": "steam-1044620",
+    "name": "Aokana - Four Rhythms Across the Blue",
+    "url": "https://store.steampowered.com/app/1044620/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 or newer",
+          "processor": "1.3 GHz",
+          "memory": "4 GB RAM",
+          "graphics": "1GB VRAM",
+          "directx": "Version 11",
+          "storage": "11 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 11000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:21+00:00"
+  },
+  {
+    "id": "steam-568090",
+    "name": "Tattletail",
+    "url": "https://store.steampowered.com/app/568090/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 or higher",
+          "processor": "2.0 GHz Dual Core Processor",
+          "memory": "2 GB RAM",
+          "graphics": "Video card with 512MB of VRAM",
+          "directx": "Version 9.0",
+          "storage": "300 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 300,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:23+00:00"
+  },
+  {
+    "id": "steam-553310",
+    "name": "Lethal League Blaze",
+    "url": "https://store.steampowered.com/app/553310/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7",
+          "processor": "Intel Core i3 2.5GHz or AMD Phenom 2.5GHz",
+          "memory": "4 GB RAM",
+          "graphics": "NVIDIA GeForce GTX 460 or ATI Radeon HD 5850",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "4 GB available space",
+          "notes": "Intel onboard video cards are not recommended"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10",
+          "processor": "Intel Core i5 3.2GHz or AMD 4.0GHz or better",
+          "memory": "8 GB RAM",
+          "graphics": "NVIDIA GeForce GTX 760 or AMD R9 270X or better",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "4 GB available space",
+          "notes": "Intel onboard video cards are not recommended"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:25+00:00"
+  },
+  {
+    "id": "steam-559210",
+    "name": "Rakuen",
+    "url": "https://store.steampowered.com/app/559210/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP, Vista, 7, 8, 10",
+          "processor": "Intel Pentium III 800 MHz",
+          "memory": "512 MB RAM",
+          "graphics": "1024x768 High Color +",
+          "directx": "Version 9.0",
+          "storage": "250 MB available space"
+        },
+        "ram_mb": 512,
+        "storage_mb": 250,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:27+00:00"
+  },
+  {
+    "id": "steam-1148760",
+    "name": "I Was a Teenage Exocolonist",
+    "url": "https://store.steampowered.com/app/1148760/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 (SP1+), Windows 10 and Windows 11",
+          "processor": "x86, x64 architecture with SSE2 instruction set support.",
+          "memory": "4 GB RAM",
+          "graphics": "DX10, DX11, DX12 capable.",
+          "directx": "Version 10",
+          "storage": "2 GB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 10 (64bit) and up",
+          "processor": "Intel Core i5-4690k / AMD Athlon 3000G",
+          "memory": "8 GB RAM",
+          "graphics": "Nvidia GTX 970 4GB / AMD R9 290 4GB",
+          "directx": "Version 11",
+          "storage": "5 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 5000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-30T01:18:30+00:00"
   }
 ]
