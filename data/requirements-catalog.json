@@ -2857,5 +2857,371 @@
       }
     },
     "checked_at": "2026-12-30T01:18:30+00:00"
+  },
+  {
+    "id": "steam-1123450",
+    "name": "Chicory: A Colorful Tale",
+    "url": "https://store.steampowered.com/app/1123450/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "8+",
+          "processor": "Toaster or better",
+          "memory": "1 GB RAM",
+          "graphics": "Pretty good",
+          "directx": "Version 9.0",
+          "storage": "2 GB available space",
+          "sound": "Absolutely, yes",
+          "notes": "This game is heckin' good"
+        },
+        "ram_mb": 1024,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "processor": "We strongly recommend you use a computer rather than a toaster"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-31T01:18:18+00:00"
+  },
+  {
+    "id": "steam-370360",
+    "name": "TIS-100",
+    "url": "https://store.steampowered.com/app/370360/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP / Vista / 7 / 8 / 10",
+          "processor": "2.0 GHz",
+          "memory": "2 GB RAM",
+          "storage": "100 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 100,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-31T01:18:21+00:00"
+  },
+  {
+    "id": "steam-248310",
+    "name": "Freedom Planet",
+    "url": "https://store.steampowered.com/app/248310/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP/Windows Vista/Windows 7/Windows 8",
+          "processor": "Dual-Core 2.0 GHz or better",
+          "memory": "1 GB RAM",
+          "graphics": "ATI Radeon X1300/NVidia GeForce 6600 GT or better",
+          "directx": "Version 9.0c",
+          "storage": "400 MB available space",
+          "sound": "DirectX-Compatible Sound Card",
+          "notes": "We recommend trying the demo before purchasing to ensure that your system will run the game without errors."
+        },
+        "ram_mb": 1024,
+        "storage_mb": 400,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:23+00:00"
+  },
+  {
+    "id": "steam-760890",
+    "name": "Hello Charlotte EP3: Childhood's End",
+    "url": "https://store.steampowered.com/app/760890/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Microsoft® Windows® XP / Vista / 7 (32-bit/64-bit)",
+          "processor": "Intel® Pentium® 4 2.0 GHz",
+          "memory": "500 MB RAM",
+          "graphics": "1024 x 768 pixels desktop resolution",
+          "storage": "500 MB available space",
+          "sound": "DirectX compatible sound card"
+        },
+        "ram_mb": 500,
+        "storage_mb": 500,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:25+00:00"
+  },
+  {
+    "id": "steam-1407420",
+    "name": "Milo and the Magpies",
+    "url": "https://store.steampowered.com/app/1407420/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Microsoft® Windows® XP/Vista/7,8, 10 or later",
+          "processor": "1.8 Ghz Processor",
+          "memory": "1 GB RAM",
+          "graphics": "Direct X 9.0c compatible video card",
+          "directx": "Version 9.0c",
+          "storage": "100 MB available space"
+        },
+        "ram_mb": 1024,
+        "storage_mb": 100,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:27+00:00"
+  },
+  {
+    "id": "steam-2128270",
+    "name": "Path of Achra",
+    "url": "https://store.steampowered.com/app/2128270/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows Vista",
+          "memory": "512 MB RAM",
+          "graphics": "Open GL 3.3+",
+          "storage": "512 MB available space"
+        },
+        "ram_mb": 512,
+        "storage_mb": 512,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows Vista",
+          "memory": "1 GB RAM",
+          "graphics": "Open GL 3.3+",
+          "storage": "512 MB available space"
+        },
+        "ram_mb": 1024,
+        "storage_mb": 512,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2026-12-31T01:18:30+00:00"
+  },
+  {
+    "id": "steam-1286710",
+    "name": "Hylics 2",
+    "url": "https://store.steampowered.com/app/1286710/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "2 Ghz or better",
+          "memory": "8 GB RAM",
+          "graphics": "Monitor Resolution 1280x720 or higher. 16:9 aspect ratio for fullscreen",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 10",
+          "processor": "2.5 Ghz or better",
+          "memory": "8 GB RAM",
+          "graphics": "Monitor Resolution 2560x1280 or higher. 16:9 aspect ratio for fullscreen",
+          "storage": "4 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 4000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:32+00:00"
+  },
+  {
+    "id": "steam-1130410",
+    "name": "Cyber Hook",
+    "url": "https://store.steampowered.com/app/1130410/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows XP, 7, 8 or 10",
+          "processor": "Dual Core 2 Ghz CPU",
+          "memory": "2 GB RAM",
+          "graphics": "Graphics card with DX10 capabilites",
+          "directx": "Version 10",
+          "storage": "1300 MB available space"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1300,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10",
+          "processor": "Dual Core 2 Ghz CPU",
+          "memory": "4 GB RAM",
+          "graphics": "Geforce GTX 970 or AMD Radeon R9 290",
+          "directx": "Version 11",
+          "network": "Broadband Internet connection",
+          "storage": "1300 MB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 1300,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:34+00:00"
+  },
+  {
+    "id": "steam-261180",
+    "name": "Lethal League",
+    "url": "https://store.steampowered.com/app/261180/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP",
+          "processor": "Core 2 Duo or equivalent - 1.5 GHz or higher",
+          "memory": "1 GB RAM",
+          "graphics": "NVidia Geforce FX, 6x00, 7x00, 8x00, 9x00 and GTX 2x0 and newer. ATI Radeon 9x00, Xx00, X1x00, HD2x00 and HD3x00 series and newer. Intel® HD Graphics",
+          "storage": "1 GB available space",
+          "notes": "Videocard must support GLSL to run the game. Be sure to use updated video drivers."
+        },
+        "ram_mb": 1024,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7",
+          "processor": "Core 2 Duo or equivalent - 2.0 GHz or higher",
+          "memory": "2 GB RAM",
+          "graphics": "NVidia Geforce FX, 6x00, 7x00, 8x00, 9x00 and GTX 2x0 and newer. ATI Radeon 9x00, Xx00, X1x00, HD2x00 and HD3x00 series and newer. Intel® HD Graphics",
+          "storage": "1 GB available space",
+          "notes": "Videocard must support GLSL to run the game. Be sure to use updated video drivers."
+        },
+        "ram_mb": 2048,
+        "storage_mb": 1000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:36+00:00"
+  },
+  {
+    "id": "steam-1999520",
+    "name": "CATO: Buttered Cat",
+    "url": "https://store.steampowered.com/app/1999520/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 SP1+ (or later)",
+          "processor": "Intel or AMD Dual Core at 2 GHz or better",
+          "memory": "4 GB RAM",
+          "graphics": "Intel Graphics 4400 or better",
+          "directx": "Version 11",
+          "storage": "800 MB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 800,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2026-12-31T01:18:38+00:00"
   }
 ]

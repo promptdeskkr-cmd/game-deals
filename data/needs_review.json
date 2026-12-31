@@ -768,5 +768,82 @@
     "url": "https://store.steampowered.com/app/1148760/",
     "state": "partial",
     "first_seen": "2026-12-30T01:18:30+00:00"
+  },
+  "deal:another-crabs-treasure": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "Another Crab's Treasure",
+    "url": "https://store.epicgames.com/ko/p/another-crabs-treasure-643c46",
+    "state": "manual",
+    "first_seen": "2026-12-31T01:18:16+00:00"
+  },
+  "steam:1123450": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Chicory: A Colorful Tale",
+    "url": "https://store.steampowered.com/app/1123450/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:18+00:00"
+  },
+  "steam:370360": {
+    "reason": "missing core Windows fields",
+    "title": "TIS-100",
+    "url": "https://store.steampowered.com/app/370360/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:21+00:00"
+  },
+  "steam:248310": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Freedom Planet",
+    "url": "https://store.steampowered.com/app/248310/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:23+00:00"
+  },
+  "steam:760890": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Hello Charlotte EP3: Childhood's End",
+    "url": "https://store.steampowered.com/app/760890/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:25+00:00"
+  },
+  "steam:1407420": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Milo and the Magpies",
+    "url": "https://store.steampowered.com/app/1407420/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:27+00:00"
+  },
+  "steam:2128270": {
+    "reason": "missing core Windows fields",
+    "title": "Path of Achra",
+    "url": "https://store.steampowered.com/app/2128270/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:30+00:00"
+  },
+  "steam:1286710": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Hylics 2",
+    "url": "https://store.steampowered.com/app/1286710/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:32+00:00"
+  },
+  "steam:1130410": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Cyber Hook",
+    "url": "https://store.steampowered.com/app/1130410/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:34+00:00"
+  },
+  "steam:261180": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Lethal League",
+    "url": "https://store.steampowered.com/app/261180/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:36+00:00"
+  },
+  "steam:1999520": {
+    "reason": "OS or architecture ambiguous",
+    "title": "CATO: Buttered Cat",
+    "url": "https://store.steampowered.com/app/1999520/",
+    "state": "partial",
+    "first_seen": "2026-12-31T01:18:38+00:00"
   }
 }
