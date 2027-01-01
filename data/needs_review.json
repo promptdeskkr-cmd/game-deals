@@ -845,5 +845,82 @@
     "url": "https://store.steampowered.com/app/1999520/",
     "state": "partial",
     "first_seen": "2026-12-31T01:18:38+00:00"
+  },
+  "deal:payday-3": {
+    "reason": "non-Steam or unsupported store URL; no title matching",
+    "title": "PAYDAY 3",
+    "url": "https://store.epicgames.com/ko/p/payday-3",
+    "state": "manual",
+    "first_seen": "2027-01-01T01:17:36+00:00"
+  },
+  "steam:1250220": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Fallen Region",
+    "url": "https://store.steampowered.com/app/1250220/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:38+00:00"
+  },
+  "steam:230270": {
+    "reason": "OS or architecture ambiguous",
+    "title": "N++ (NPLUSPLUS)",
+    "url": "https://store.steampowered.com/app/230270/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:40+00:00"
+  },
+  "steam:2719060": {
+    "reason": "missing core Windows fields",
+    "title": "Mirage Feathers",
+    "url": "https://store.steampowered.com/app/2719060/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:42+00:00"
+  },
+  "steam:92800": {
+    "reason": "missing core Windows fields",
+    "title": "SpaceChem",
+    "url": "https://store.steampowered.com/app/92800/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:44+00:00"
+  },
+  "steam:1217390": {
+    "reason": "OS or architecture ambiguous",
+    "title": "썸썸 편의점",
+    "url": "https://store.steampowered.com/app/1217390/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:47+00:00"
+  },
+  "steam:843390": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Vertigo 2",
+    "url": "https://store.steampowered.com/app/843390/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:49+00:00"
+  },
+  "steam:1586800": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Lil Gator Game",
+    "url": "https://store.steampowered.com/app/1586800/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:51+00:00"
+  },
+  "steam:2318310": {
+    "reason": "missing core Windows fields",
+    "title": "Class of '09: The Re-Up",
+    "url": "https://store.steampowered.com/app/2318310/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:53+00:00"
+  },
+  "steam:2088840": {
+    "reason": "missing core Windows fields",
+    "title": "Picayune Dreams",
+    "url": "https://store.steampowered.com/app/2088840/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:55+00:00"
+  },
+  "steam:2608270": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Intravenous 2",
+    "url": "https://store.steampowered.com/app/2608270/",
+    "state": "partial",
+    "first_seen": "2027-01-01T01:17:57+00:00"
   }
 }

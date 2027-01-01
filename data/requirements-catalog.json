@@ -3223,5 +3223,401 @@
       }
     },
     "checked_at": "2026-12-31T01:18:38+00:00"
+  },
+  {
+    "id": "steam-1250220",
+    "name": "Fallen Region",
+    "url": "https://store.steampowered.com/app/1250220/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 / 8 / 10",
+          "processor": "Intel Core i5 or Better",
+          "memory": "8 GB RAM",
+          "graphics": "GeForce GTX 470 / Radeon HD 5850 or Better",
+          "storage": "8 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 / 8 / 10",
+          "processor": "Intel Core i5 or Better",
+          "memory": "8 GB RAM",
+          "graphics": "GeForce GTX 670 / Radeon HD 7770 or Better",
+          "storage": "8 GB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2027-01-01T01:17:38+00:00"
+  },
+  {
+    "id": "steam-230270",
+    "name": "N++ (NPLUSPLUS)",
+    "url": "https://store.steampowered.com/app/230270/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "32-bit Windows Vista",
+          "processor": "Core i3 / AMD A6 2.4Ghz",
+          "memory": "2 GB RAM",
+          "graphics": "512MB VRAM NVIDIA GeForce 8xxx series / ATI Radeon HD 3xxx series. OpenGL 3.3 support",
+          "storage": "650 MB available space",
+          "notes": "Integrated Intel graphics are not supported. Intel HD 4000-series or better should work, but may have issues. The game may run on Windows XP, but we have not been able to test it."
+        },
+        "ram_mb": 2048,
+        "storage_mb": 650,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "64-bit Windows 7",
+          "processor": "Core i5 / AMD FX 2.4Ghz",
+          "memory": "4 GB RAM",
+          "graphics": "1024MB VRAM NVIDIA GeForce GTX 4xx series / ATI Radeon HD 5xxx series. OpenGL 3.3 support",
+          "storage": "650 MB available space",
+          "notes": "Integrated Intel graphics are not supported. Intel HD 4000-series or better should work, but may have issues. The game may run on Windows XP, but we have not been able to test it."
+        },
+        "ram_mb": 4096,
+        "storage_mb": 650,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2027-01-01T01:17:40+00:00"
+  },
+  {
+    "id": "steam-2719060",
+    "name": "Mirage Feathers",
+    "url": "https://store.steampowered.com/app/2719060/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 10",
+          "processor": "AMD Ryzen5 5560U",
+          "memory": "8 GB RAM",
+          "directx": "Version 10",
+          "storage": "800 MB available space",
+          "notes": "Tested on a 5560U handheld console"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 800,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2027-01-01T01:17:42+00:00"
+  },
+  {
+    "id": "steam-92800",
+    "name": "SpaceChem",
+    "url": "https://store.steampowered.com/app/92800/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows XP SP3 / Vista / 7 / 8 / 10",
+          "processor": "2.0 GHz Processor",
+          "memory": "1GB RAM Hard Disk Space: 300MB",
+          "graphics": "frame buffer support recommended"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2027-01-01T01:17:44+00:00"
+  },
+  {
+    "id": "steam-1217390",
+    "name": "Some Some Convenience Store",
+    "url": "https://store.steampowered.com/app/1217390/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows® XP or higher",
+          "processor": "Intel Pentium 3 or higher",
+          "memory": "256 MB RAM",
+          "graphics": "32MB or greater graphics card",
+          "storage": "800 MB available space",
+          "sound": "Direct Sound"
+        },
+        "ram_mb": 256,
+        "storage_mb": 800,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows® XP or higher",
+          "processor": "Intel Core2 Duo or higher",
+          "graphics": "64MB or greater graphics card",
+          "storage": "800 MB available space",
+          "sound": "Direct Sound"
+        },
+        "ram_mb": null,
+        "storage_mb": 800,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2027-01-01T01:17:47+00:00"
+  },
+  {
+    "id": "steam-843390",
+    "name": "Vertigo 2",
+    "url": "https://store.steampowered.com/app/843390/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 7 or higher",
+          "processor": "Intel i5 4690k",
+          "memory": "4 GB RAM",
+          "graphics": "NVidia 970 or AMD equivalent",
+          "storage": "8 GB available space",
+          "vr": "SteamVR"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "os": "Windows 7 or higher",
+          "processor": "Intel i5 4690k",
+          "memory": "4 GB RAM",
+          "graphics": "NVidia 1080ti",
+          "storage": "8 GB available space",
+          "vr": "SteamVR"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 8000,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2027-01-01T01:17:49+00:00"
+  },
+  {
+    "id": "steam-1586800",
+    "name": "Lil Gator Game",
+    "url": "https://store.steampowered.com/app/1586800/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 or later",
+          "processor": "3.0 GHz processor",
+          "memory": "4 GB RAM",
+          "graphics": "GeForce GT 740 (2048 MB) or equivalent | Radeon HD 5770 (1024 MB)",
+          "storage": "500 MB available space"
+        },
+        "ram_mb": 4096,
+        "storage_mb": 500,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 7 or later",
+          "processor": "3.5 GHz processor",
+          "memory": "8 GB RAM",
+          "graphics": "GeForce GTX 460 (1024 MB) or equivalent | Radeon HD 7770 (1024 MB",
+          "storage": "500 MB available space"
+        },
+        "ram_mb": 8192,
+        "storage_mb": 500,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2027-01-01T01:17:51+00:00"
+  },
+  {
+    "id": "steam-2318310",
+    "name": "Class of '09: The Re-Up",
+    "url": "https://store.steampowered.com/app/2318310/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows Vista or higher",
+          "processor": "2.0 GHz Core 2 Duo",
+          "memory": "2 GB RAM",
+          "graphics": "Open GL 2.0 or DirectX 9.0c"
+        },
+        "ram_mb": 2048,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "legacy_or_unclear",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      },
+      "recommended": {
+        "fields": {},
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "unspecified",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "Recommended: Requires a 64-bit processor and operating system",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2027-01-01T01:17:53+00:00"
+  },
+  {
+    "id": "steam-2088840",
+    "name": "Picayune Dreams",
+    "url": "https://store.steampowered.com/app/2088840/",
+    "status": "partial",
+    "reason": "missing core Windows fields",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "os": "Windows 10",
+          "processor": "Intel Pentium 4 processor or later that's SSE2 capable",
+          "notes": "Requires a 64-bit processor and operating system"
+        },
+        "ram_mb": null,
+        "storage_mb": null,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": true
+      }
+    },
+    "checked_at": "2027-01-01T01:17:55+00:00"
+  },
+  {
+    "id": "steam-2608270",
+    "name": "Intravenous 2",
+    "url": "https://store.steampowered.com/app/2608270/",
+    "status": "partial",
+    "reason": "OS or architecture ambiguous",
+    "tiers": {
+      "minimum": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10, 64-bit",
+          "processor": "Intel Core i3-2125, AMD Phenom II X4 960 or equivalent",
+          "memory": "2 GB RAM",
+          "graphics": "512 MB VRAM, Radeon Vega 7/GTX 1030/Intel Iris 550 or equivalent",
+          "directx": "Version 9.0c",
+          "storage": "2 GB available space",
+          "notes": "1920x1080 Normal settings, 60+ FPS"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      },
+      "recommended": {
+        "fields": {
+          "header": "Requires a 64-bit processor and operating system",
+          "os": "Windows 10, 64-bit",
+          "processor": "Ryzen 3 3300X or equivalent",
+          "memory": "2 GB RAM",
+          "graphics": "512 MB VRAM, RX 460/GTX 1050/Iris Xe DG1 or equivalent",
+          "directx": "Version 9.0c",
+          "storage": "2 GB available space",
+          "notes": "1920x1080 High settings, 144+ FPS"
+        },
+        "ram_mb": 2048,
+        "storage_mb": 2000,
+        "disk": null,
+        "os_status": "modern_listed",
+        "cpu_ids": null,
+        "gpu_models": null,
+        "legacy_text": "",
+        "has_unparsed": false
+      }
+    },
+    "checked_at": "2027-01-01T01:17:57+00:00"
   }
 ]
