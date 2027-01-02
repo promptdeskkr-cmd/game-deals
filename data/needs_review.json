@@ -922,5 +922,75 @@
     "url": "https://store.steampowered.com/app/2608270/",
     "state": "partial",
     "first_seen": "2027-01-01T01:17:57+00:00"
+  },
+  "steam:315810": {
+    "reason": "OS or architecture ambiguous",
+    "title": "eden*",
+    "url": "https://store.steampowered.com/app/315810/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:02+00:00"
+  },
+  "steam:1648390": {
+    "reason": "additional compatibility requirements",
+    "title": "ScooterFlow",
+    "url": "https://store.steampowered.com/app/1648390/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:05+00:00"
+  },
+  "steam:2070550": {
+    "reason": "OS or architecture ambiguous",
+    "title": "A Castle Full of Cats",
+    "url": "https://store.steampowered.com/app/2070550/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:07+00:00"
+  },
+  "steam:1887400": {
+    "reason": "OS or architecture ambiguous",
+    "title": "ANTONBLAST",
+    "url": "https://store.steampowered.com/app/1887400/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:09+00:00"
+  },
+  "steam:33100": {
+    "reason": "missing core Windows fields",
+    "title": "Alien Shooter",
+    "url": "https://store.steampowered.com/app/33100/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:11+00:00"
+  },
+  "steam:1304680": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Voidigo",
+    "url": "https://store.steampowered.com/app/1304680/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:14+00:00"
+  },
+  "steam:504210": {
+    "reason": "OS or architecture ambiguous",
+    "title": "SHENZHEN I/O",
+    "url": "https://store.steampowered.com/app/504210/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:16+00:00"
+  },
+  "steam:1808680": {
+    "reason": "missing core Windows fields",
+    "title": "Snufkin: Melody of Moominvalley",
+    "url": "https://store.steampowered.com/app/1808680/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:19+00:00"
+  },
+  "steam:1639790": {
+    "reason": "OS or architecture ambiguous",
+    "title": "Northern Journey",
+    "url": "https://store.steampowered.com/app/1639790/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:21+00:00"
+  },
+  "steam:1776970": {
+    "reason": "OS or architecture ambiguous",
+    "title": "月に寄りそう乙女の作法",
+    "url": "https://store.steampowered.com/app/1776970/",
+    "state": "partial",
+    "first_seen": "2027-01-02T01:31:23+00:00"
   }
 }
